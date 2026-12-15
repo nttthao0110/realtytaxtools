@@ -20,13 +20,14 @@ const parse = (s) => parseFloat(String(s||"").replace(/[^0-9.]/g,""))||0;
 const pct = (v) => `${(v*100).toFixed(1)}%`;
 
 // ── TAX MATH ─────────────────────────────────────────────────────────────────
+// Underpayment rate (§6621): 2026 = 7% Q1, 6% Q2, 7% Q3–Q4; 8% for Q1 2027 (Rev. Rul. 2026-25)
 const IRS_RATE=0.07, AI_FACTORS=[4,2.4,1.5,1], AI_PCT=[0.225,0.45,0.675,0.90];
 // 2026 IRS Tax Brackets (Rev. Proc. 2025-32)
 const BRACKETS={
   single:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]],
   mfj:   [[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[Infinity,.37]],
   mfs:   [[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[384350,.35],[Infinity,.37]],
-  hoh:   [[17700,.10],[67450,.12],[105700,.22],[201775,.24],[256200,.32],[640600,.35],[Infinity,.37]],
+  hoh:   [[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[Infinity,.37]],
 };
 const STD_DED={single:16100,mfj:32200,mfs:16100,hoh:24150};
 // 2026 Long-Term Capital Gains Brackets (Rev. Proc. 2025-32)
@@ -48,6 +49,58 @@ function cgTax(gain,status){
   let tax=0,prev=0;
   for(const [cap,rate] of b){if(gain<=prev)break;tax+=(Math.min(gain,cap)-prev)*rate;prev=cap;}
   return Math.round(tax);
+}
+// 2026 self-employment tax: 12.4% OASDI up to the $184,500 wage base (reduced by W-2 wages), 2.9% Medicare on all
+const SS_WAGE_BASE=184500;
+function seTaxCalc(netSE,w2=0){
+  const base=Math.max(0,netSE)*0.9235;
+  const ssRoom=Math.max(0,SS_WAGE_BASE-Math.max(0,w2));
+  return Math.round(Math.min(base,ssRoom)*0.124+base*0.029);
+}
+// LTCG tax stacked on top of ordinary taxable income (0/15/20% breakpoints use total taxable income)
+function cgTaxStacked(gain,ordinaryTaxable,status){
+  const b=CG_BRACKETS[status]||CG_BRACKETS.single;
+  let tax=0,prev=0,remaining=Math.max(0,gain);
+  for(const [cap,rate] of b){
+    const room=Math.max(0,cap-Math.max(prev,ordinaryTaxable));
+    const g=Math.min(remaining,room);
+    tax+=g*rate; remaining-=g; prev=cap;
+    if(remaining<=0)break;
+  }
+  return Math.round(tax);
+}
+// Tax on taxable income using the 2026 ordinary brackets (no deduction applied)
+function bracketTax(taxable,status,rateCap=1){
+  const b=BRACKETS[status]||BRACKETS.single;
+  let tax=0,prev=0;
+  for(const [cap,rate] of b){if(taxable<=prev)break;tax+=(Math.min(taxable,cap)-prev)*Math.min(rate,rateCap);prev=cap;}
+  return tax;
+}
+const NIIT_THRESH={single:200000,mfj:250000,mfs:125000,hoh:200000};
+// Federal tax on a property sale, stacked on top of other income (AGI before the sale).
+// Order: ordinary income → unrecaptured §1250 gain (ordinary rates, capped at 25%) → LTCG (0/15/20%).
+// Short-term sale: entire gain taxed at ordinary rates. NIIT 3.8% applies either way.
+function propertySaleTax({gain,unrecap1250=0,agi=0,fs="single",longTerm=true}){
+  gain=Math.max(0,gain);
+  const std=STD_DED[fs]||16100;
+  const ordTaxable=Math.max(0,agi-std);
+  let unusedDed=Math.max(0,std-agi);
+  let recapture=0,recaptureTax=0,capitalGain=0,cgT=0,shortTermTax=0;
+  if(!longTerm){
+    const g=Math.max(0,gain-unusedDed);
+    shortTermTax=Math.round(bracketTax(ordTaxable+g,fs)-bracketTax(ordTaxable,fs));
+  }else{
+    recapture=Math.min(Math.max(0,unrecap1250),gain);
+    capitalGain=gain-recapture;
+    const r=Math.max(0,recapture-unusedDed); unusedDed=Math.max(0,unusedDed-recapture);
+    const c=Math.max(0,capitalGain-unusedDed);
+    recaptureTax=Math.round(bracketTax(ordTaxable+r,fs,0.25)-bracketTax(ordTaxable,fs,0.25));
+    cgT=cgTaxStacked(c,ordTaxable+r,fs);
+  }
+  const thr=NIIT_THRESH[fs]||200000;
+  const niit=agi+gain>thr?Math.round(Math.min(gain,agi+gain-thr)*0.038):0;
+  const total=recaptureTax+cgT+shortTermTax+niit;
+  return{recapture,recaptureTax,capitalGain,cgT,shortTermTax,niit,total};
 }
 function getThreshold(fs){return fs==="mfs"?75000:150000;}
 
@@ -147,7 +200,7 @@ const LANG={
       bio3:"Todo en este sitio es gratuito. Mi objetivo es simple: ayudarle a conservar más de lo que gana.",
       credentials:"Credenciales y Experiencia",
       cred1:"CPA certificada", cred2:"Especialista en impuestos inmobiliarios",
-      cred3:"Propietaria de inmuebles en alquiler", cred4:"Bilingüe (inglés y español)",
+      cred3:"Propietaria de inmuebles en alquiler", cred4:"Bilingüe (inglés y vietnamita)",
       contact:"¿Tiene alguna pregunta?", contactSub:"Use el formulario de contacto a continuación.",
     },
     contact:{
@@ -186,7 +239,7 @@ Positive cash flow improves your monthly financial position and can be reinveste
 **2. Mortgage Paydown**
 Every monthly mortgage payment reduces your loan balance. Part of each payment covers interest, but another portion pays down principal — and if your tenants' rent is covering the payment, they're the ones reducing your loan over time.
 
-In the early years of a typical 30-year loan, most of the payment goes to interest, so principal reduction starts modest and accelerates later. On our $280,000 loan, roughly $4,000 to $5,000 of principal might be paid down in the first year, with that figure growing each year as the balance shrinks. Mortgage paydown is easy to overlook because it happens quietly in the background — but over a decade or two it can become a meaningful source of equity that has nothing to do with the market going up.
+In the early years of a typical 30-year loan, most of the payment goes to interest, so principal reduction starts modest and accelerates later. On our $280,000 loan, roughly $3,100 to $3,500 of principal might be paid down in the first year at a 6–6.5% rate, with that figure growing each year as the balance shrinks. Mortgage paydown is easy to overlook because it happens quietly in the background — but over a decade or two it can become a meaningful source of equity that has nothing to do with the market going up.
 
 **3. Appreciation**
 Property values don't rise every year, and no one can reliably predict the market. Over long periods, though, many markets have appreciated due to factors like population growth, inflation, limited housing supply, economic development, and rising replacement costs.
@@ -212,9 +265,9 @@ How much benefit you actually get depends on factors such as your income level, 
 Most investments offer a single source of return. Rental property is different because several wealth-building factors can work at once. Picture a property that generates positive monthly cash flow, has its mortgage paid down by tenants, appreciates over time, was purchased below market value, and produces valuable tax deductions. Any one alone might seem ordinary. Together, they can meaningfully improve long-term returns — and it's a big reason many investors keep building portfolios over decades rather than chasing short-term gains.
 
 **A Worked Example**
-Let's total the first year for our $350,000 example property. Cash flow contributes about $3,000. Mortgage principal paid down adds roughly $4,500. Appreciation, in this illustration, adds $10,000. Tax benefits from depreciation and deductions vary by your situation. That's an annual subtotal of around $17,500 or more — before tax benefits.
+Let's total the first year for our $350,000 example property. Cash flow contributes about $3,000. Mortgage principal paid down adds roughly $3,300. Appreciation, in this illustration, adds $10,000. Tax benefits from depreciation and deductions vary by your situation. That's an annual subtotal of around $16,300 or more — before tax benefits.
 
-Separately, buying right created a one-time $15,000 equity cushion at purchase. Notice the structure: the first four engines are recurring — they show up year after year. Buying right is listed separately because it's a one-time cushion captured at closing, not an annual return, so it shouldn't be stacked into the yearly figure. Even though the monthly cash flow is modest, the property's total economic benefit in year one is several times larger once every engine is counted — and the recurring engines keep compounding in the years that follow.
+Separately, buying right created a one-time $15,000 equity cushion at purchase. Notice the structure: the other four engines (cash flow, mortgage paydown, appreciation, and tax benefits) are recurring — they show up year after year. Buying right is listed separately because it's a one-time cushion captured at closing, not an annual return, so it shouldn't be stacked into the yearly figure. Even though the monthly cash flow is modest, the property's total economic benefit in year one is several times larger once every engine is counted — and the recurring engines keep compounding in the years that follow.
 
 All figures here are illustrative examples, not projections. Your actual results depend on your specific property, loan terms, market, and tax situation.
 
@@ -236,7 +289,7 @@ Dòng tiền dương cải thiện tình hình tài chính hàng tháng của b�
 **2. Trả Dần Nợ Vay**
 Mỗi khoản trả nợ vay hàng tháng làm giảm số dư nợ của bạn. Một phần của mỗi khoản trả là tiền lãi, nhưng một phần khác trả vào gốc — và nếu tiền thuê của người thuê đang trang trải khoản này, thì chính họ đang giảm nợ vay cho bạn theo thời gian.
 
-Trong những năm đầu của khoản vay 30 năm thông thường, phần lớn khoản trả là tiền lãi, nên việc trả gốc bắt đầu khiêm tốn và tăng dần về sau. Với khoản vay $280,000 của chúng ta, khoảng $4,000 đến $5,000 tiền gốc có thể được trả trong năm đầu, và con số này tăng mỗi năm khi số dư giảm. Việc trả dần nợ dễ bị bỏ qua vì nó diễn ra âm thầm — nhưng qua một hoặc hai thập kỷ, nó có thể trở thành nguồn vốn chủ sở hữu đáng kể không liên quan gì đến việc thị trường tăng giá.
+Trong những năm đầu của khoản vay 30 năm thông thường, phần lớn khoản trả là tiền lãi, nên việc trả gốc bắt đầu khiêm tốn và tăng dần về sau. Với khoản vay $280,000 của chúng ta, khoảng $3,100 đến $3,500 tiền gốc có thể được trả trong năm đầu với lãi suất 6–6,5%, và con số này tăng mỗi năm khi số dư giảm. Việc trả dần nợ dễ bị bỏ qua vì nó diễn ra âm thầm — nhưng qua một hoặc hai thập kỷ, nó có thể trở thành nguồn vốn chủ sở hữu đáng kể không liên quan gì đến việc thị trường tăng giá.
 
 **3. Tăng Giá Trị**
 Giá trị bất động sản không tăng mỗi năm, và không ai có thể dự đoán chính xác thị trường. Tuy nhiên, qua các giai đoạn dài, nhiều thị trường đã tăng giá do các yếu tố như tăng dân số, lạm phát, nguồn cung nhà ở hạn chế, phát triển kinh tế, và chi phí thay thế tăng.
@@ -262,9 +315,9 @@ Mức lợi ích thực tế bạn nhận được phụ thuộc vào các yếu
 Hầu hết các khoản đầu tư chỉ mang lại một nguồn lợi nhuận. Bất động sản cho thuê thì khác vì nhiều yếu tố tạo tài sản có thể hoạt động cùng lúc. Hãy tưởng tượng một bất động sản tạo ra dòng tiền dương hàng tháng, được người thuê trả dần nợ, tăng giá theo thời gian, được mua dưới giá thị trường, và tạo ra các khoản khấu trừ thuế có giá trị. Mỗi yếu tố riêng lẻ có thể trông bình thường. Nhưng cùng nhau, chúng có thể cải thiện đáng kể lợi nhuận dài hạn — và đó là lý do lớn khiến nhiều nhà đầu tư tiếp tục xây dựng danh mục qua nhiều thập kỷ thay vì theo đuổi lợi nhuận ngắn hạn.
 
 **Một Ví Dụ Cụ Thể**
-Hãy tính tổng năm đầu tiên cho bất động sản ví dụ $350,000 của chúng ta. Dòng tiền đóng góp khoảng $3,000. Trả gốc nợ vay thêm khoảng $4,500. Tăng giá, trong minh họa này, thêm $10,000. Lợi ích thuế từ khấu hao và các khoản khấu trừ thay đổi tùy tình huống của bạn. Đó là tổng phụ hàng năm khoảng $17,500 trở lên — trước lợi ích thuế.
+Hãy tính tổng năm đầu tiên cho bất động sản ví dụ $350,000 của chúng ta. Dòng tiền đóng góp khoảng $3,000. Trả gốc nợ vay thêm khoảng $3,300. Tăng giá, trong minh họa này, thêm $10,000. Lợi ích thuế từ khấu hao và các khoản khấu trừ thay đổi tùy tình huống của bạn. Đó là tổng phụ hàng năm khoảng $16,300 trở lên — trước lợi ích thuế.
 
-Riêng biệt, mua đúng đã tạo ra khoản đệm vốn chủ sở hữu $15,000 một lần khi mua. Lưu ý cấu trúc: bốn động cơ đầu tiên là lặp lại — chúng xuất hiện năm này qua năm khác. Mua đúng được liệt kê riêng vì nó là khoản đệm một lần khi mua, không phải lợi nhuận hàng năm, nên không nên cộng vào con số hàng năm. Dù dòng tiền hàng tháng khiêm tốn, tổng lợi ích kinh tế của bất động sản trong năm đầu lớn hơn nhiều lần khi tính tất cả các động cơ — và các động cơ lặp lại tiếp tục tích lũy trong những năm sau.
+Riêng biệt, mua đúng đã tạo ra khoản đệm vốn chủ sở hữu $15,000 một lần khi mua. Lưu ý cấu trúc: bốn động cơ còn lại (dòng tiền, trả gốc, tăng giá và lợi ích thuế) là lặp lại — chúng xuất hiện năm này qua năm khác. Mua đúng được liệt kê riêng vì nó là khoản đệm một lần khi mua, không phải lợi nhuận hàng năm, nên không nên cộng vào con số hàng năm. Dù dòng tiền hàng tháng khiêm tốn, tổng lợi ích kinh tế của bất động sản trong năm đầu lớn hơn nhiều lần khi tính tất cả các động cơ — và các động cơ lặp lại tiếp tục tích lũy trong những năm sau.
 
 Tất cả các con số ở đây là ví dụ minh họa, không phải dự báo. Kết quả thực tế của bạn phụ thuộc vào bất động sản cụ thể, điều khoản vay, thị trường, và tình hình thuế của bạn.
 
@@ -286,7 +339,7 @@ El flujo de caja positivo mejora su posición financiera mensual y puede reinver
 **2. Amortización de la Hipoteca**
 Cada pago mensual de la hipoteca reduce el saldo de su préstamo. Parte de cada pago cubre los intereses, pero otra parte reduce el capital — y si la renta de sus inquilinos cubre el pago, son ellos quienes reducen su préstamo con el tiempo.
 
-En los primeros años de un préstamo típico a 30 años, la mayor parte del pago se destina a intereses, así que la reducción del capital comienza modesta y se acelera después. En nuestro préstamo de $280,000, aproximadamente $4,000 a $5,000 de capital podrían pagarse en el primer año, y esa cifra crece cada año a medida que el saldo disminuye. La amortización es fácil de pasar por alto porque ocurre silenciosamente — pero a lo largo de una o dos décadas puede convertirse en una fuente significativa de plusvalía que no tiene nada que ver con la subida del mercado.
+En los primeros años de un préstamo típico a 30 años, la mayor parte del pago se destina a intereses, así que la reducción del capital comienza modesta y se acelera después. En nuestro préstamo de $280,000, aproximadamente $3,100 a $3,500 de capital podrían pagarse en el primer año con una tasa de 6–6.5%, y esa cifra crece cada año a medida que el saldo disminuye. La amortización es fácil de pasar por alto porque ocurre silenciosamente — pero a lo largo de una o dos décadas puede convertirse en una fuente significativa de plusvalía que no tiene nada que ver con la subida del mercado.
 
 **3. Apreciación**
 El valor de las propiedades no sube cada año, y nadie puede predecir el mercado con certeza. Sin embargo, durante períodos largos, muchos mercados se han apreciado debido a factores como el crecimiento de la población, la inflación, la oferta limitada de vivienda, el desarrollo económico, y el aumento de los costos de reposición.
@@ -312,9 +365,9 @@ Cuánto beneficio recibe realmente depende de factores como su nivel de ingresos
 La mayoría de las inversiones ofrecen una sola fuente de rendimiento. Las propiedades de alquiler son diferentes porque varios factores de creación de riqueza pueden funcionar a la vez. Imagine una propiedad que genera flujo de caja mensual positivo, tiene su hipoteca pagada por los inquilinos, se aprecia con el tiempo, fue comprada por debajo del valor de mercado, y produce valiosas deducciones fiscales. Cada uno por sí solo puede parecer ordinario. Juntos, pueden mejorar significativamente los rendimientos a largo plazo — y es una gran razón por la que muchos inversores siguen construyendo carteras durante décadas en lugar de perseguir ganancias a corto plazo.
 
 **Un Ejemplo Práctico**
-Sumemos el primer año para nuestra propiedad de ejemplo de $350,000. El flujo de caja aporta unos $3,000. La amortización del capital añade aproximadamente $4,500. La apreciación, en esta ilustración, añade $10,000. Los beneficios fiscales de la depreciación y las deducciones varían según su situación. Eso es un subtotal anual de alrededor de $17,500 o más — antes de los beneficios fiscales.
+Sumemos el primer año para nuestra propiedad de ejemplo de $350,000. El flujo de caja aporta unos $3,000. La amortización del capital añade aproximadamente $3,300. La apreciación, en esta ilustración, añade $10,000. Los beneficios fiscales de la depreciación y las deducciones varían según su situación. Eso es un subtotal anual de alrededor de $16,300 o más — antes de los beneficios fiscales.
 
-Por separado, comprar bien creó un colchón de plusvalía único de $15,000 en la compra. Note la estructura: los primeros cuatro motores son recurrentes — aparecen año tras año. Comprar bien se lista por separado porque es un colchón único capturado al cierre, no un rendimiento anual, así que no debe sumarse a la cifra anual. Aunque el flujo de caja mensual es modesto, el beneficio económico total de la propiedad en el primer año es varias veces mayor cuando se cuentan todos los motores — y los motores recurrentes siguen acumulándose en los años siguientes.
+Por separado, comprar bien creó un colchón de plusvalía único de $15,000 en la compra. Note la estructura: los otros cuatro motores (flujo de caja, amortización, apreciación y beneficios fiscales) son recurrentes — aparecen año tras año. Comprar bien se lista por separado porque es un colchón único capturado al cierre, no un rendimiento anual, así que no debe sumarse a la cifra anual. Aunque el flujo de caja mensual es modesto, el beneficio económico total de la propiedad en el primer año es varias veces mayor cuando se cuentan todos los motores — y los motores recurrentes siguen acumulándose en los años siguientes.
 
 Todas las cifras aquí son ejemplos ilustrativos, no proyecciones. Sus resultados reales dependen de su propiedad específica, los términos del préstamo, el mercado, y su situación fiscal.
 
@@ -335,7 +388,7 @@ The free IRS rental property depreciation calculator at the top of this page goe
 
 **Step 1 — Enter your purchase price.** This is your starting point for calculating depreciable basis.
 
-**Step 2 — Add qualifying closing costs.** Title insurance, settlement fees, recording charges, transfer taxes, and attorney fees for title work all add to your basis. The calculator's HUD-1 upload feature does this automatically.
+**Step 2 — Add qualifying closing costs.** Owner's title insurance, settlement fees, deed recording fees, transfer taxes, and attorney fees for title work all add to your basis. The lender's title policy and mortgage recording fee are loan costs — amortized over the loan, not added to basis. The calculator's HUD-1 upload feature does this automatically.
 
 **Step 3 — Enter your land value.** Land is never depreciable under IRS rules. Use your county assessor's land-to-total ratio to find the correct split.
 
@@ -367,15 +420,14 @@ At a 32% tax bracket, that saves $2,618 in federal taxes annually — from a non
 
 These closing costs from your HUD-1 add to your depreciable basis (IRS Publication 551):
 
-- Title insurance — lender's and owner's policy
+- Owner's title insurance policy
 - Settlement or closing fee
-- Government recording charges
+- Deed recording fee
 - Transfer taxes and documentary stamps
 - Attorney fees for title work (not loan-related)
 - Survey fee
-- Buyer-paid inspections
 
-These do NOT add to basis: loan origination fees, prepaid mortgage interest, escrow deposits, seller credits, and tax proration credits (these actually reduce your basis).
+These do NOT add to basis: loan origination fees, the lender's title policy, the mortgage recording fee, prepaid mortgage interest, escrow deposits, seller credits, and tax proration credits (these actually reduce your basis).
 
 ## Related Rental Property Tax Calculators
 
@@ -396,7 +448,7 @@ Divide your building's depreciable basis by 27.5 (for residential property). The
 No. Land is never depreciable under IRS rules. You must allocate your total basis between land and building before calculating depreciation. Use your county assessor's land-to-total ratio for the most defensible allocation.
 
 **What closing costs increase rental property basis?**
-Title insurance, recording fees, transfer taxes, settlement fees, survey fees, and attorney fees for title work generally increase depreciable basis. Loan costs, prepaid interest, and seller credits do not — and seller tax proration credits actually reduce your basis.
+Owner's title insurance, deed recording fees, transfer taxes, settlement fees, survey fees, and attorney fees for title work generally increase depreciable basis. Loan costs (including the lender's title policy and mortgage recording fee), prepaid interest, and seller credits do not — and seller tax proration credits actually reduce your basis.
 
 **What IRS publication covers rental property depreciation?**
 The primary references are IRS Publication 527 (Residential Rental Property), IRS Publication 551 (Basis of Assets), and Rev. Proc. 87-57 (MACRS depreciation tables).
@@ -408,15 +460,15 @@ The IRS can still require depreciation recapture when you sell, even if you fail
 In the year you place a rental property in service, the IRS gives you credit for half of the month you acquired it. A property placed in service in June gets 6.5 months of depreciation in Year 1 (6.5 ÷ 12 × annual amount). The free calculator applies this automatically.
 
 **What is depreciation recapture?**
-When you sell a rental property, the IRS taxes all depreciation you claimed (or could have claimed) at a maximum rate of 25% — called unrecaptured Section 1250 gain. This is a reason to track depreciation carefully and consider a 1031 exchange to defer the tax.`,
+When you sell a rental property, the IRS taxes all depreciation you claimed (or could have claimed) at your ordinary rate, capped at 25% — called unrecaptured Section 1250 gain. This is a reason to track depreciation carefully and consider a 1031 exchange to defer the tax.`,
    }},
-  {icon:"⚖️",date:"2025",
+  {icon:"⚖️",date:"2026",
    title:{en:"What Is the IRS Underpayment Penalty — And How to Avoid It",vi:"Phạt Thiếu Thuế IRS Là Gì — Và Cách Tránh",es:"La Multa del IRS por Pago Insuficiente — Y Cómo Evitarla"},
    excerpt:{en:"Rental property owners and investors are hit with this penalty constantly — often without realizing it. Here's exactly how it works, what triggers it, and the two safe harbor rules that protect you.",vi:"Chủ nhà cho thuê và nhà đầu tư thường bị phạt mà không biết. Đây là cách hoạt động và hai quy tắc an toàn bảo vệ bạn.",es:"Los propietarios de alquileres e inversores son multados constantemente sin darse cuenta. Así funciona y las dos reglas de puerto seguro que te protegen."},
    content:{
      en:`Most W-2 employees never think about the underpayment penalty — their employer handles tax withholding automatically. But if you own rental property, have investment income, or are self-employed, you are responsible for paying taxes throughout the year, not just on April 15.
 
-The IRS underpayment penalty applies when you don't pay enough during the year. The current rate is tied to the federal short-term rate plus 3 percentage points — which in recent years has been around 7–8% annually. And here's the part that surprises most people: **the penalty is calculated separately for each quarter**, not just your annual shortfall.
+The IRS underpayment penalty applies when you don't pay enough during the year. The rate is the federal short-term rate plus 3 percentage points, reset every quarter. During 2026 it ran 6–7%, and it rises to 8% for January–March 2027 (Rev. Rul. 2026-25). And here's the part that surprises most people: **the penalty is calculated separately for each quarter**, not just your annual shortfall.
 
 This means you could pay every penny of your tax bill by April 15 and still owe a penalty for Q1, Q2, or Q3.
 
@@ -439,9 +491,9 @@ Rental property owners are especially vulnerable because:
 
 **A Real Example**
 
-Suppose your 2024 tax bill is $24,000 but you only made $18,000 in quarterly payments. That's a $6,000 shortfall — 75% of your liability. You'd owe a penalty on that gap for every quarter it was underpaid.
+Suppose your 2026 tax bill is $24,000 but you only made $18,000 in quarterly payments. That's a $6,000 shortfall — 75% of your liability. You'd owe a penalty on that gap for every quarter it was underpaid.
 
-If your 2023 tax bill was $20,000, you could have avoided the penalty entirely by paying $20,000 (100% prior year rule) — or $22,000 if your AGI was over $150,000 (110% rule).
+If your 2025 tax bill was $20,000, you could have avoided the penalty entirely by paying $20,000 (100% prior year rule) — or $22,000 if your AGI was over $150,000 (110% rule).
 
 **How to Calculate Your Quarterly Payments**
 
@@ -472,7 +524,7 @@ If you're in the 22% tax bracket, that's **$1,792 in tax savings every year** �
 This is where most landlords get it wrong. Your depreciable basis includes:
 
 ✓ Purchase price of the building (not land)
-✓ Certain closing costs — title insurance, recording fees, settlement fee, attorney fees (title work), survey
+✓ Certain closing costs — owner's title insurance, deed recording fee, settlement fee, attorney fees (title work), survey
 ✓ Capital improvements made after purchase
 
 It does NOT include:
@@ -553,7 +605,7 @@ REPS is most valuable when you have:
 - Large depreciation deductions — especially from cost segregation
 - The ability to genuinely spend 750+ hours in real estate activities
 
-For a physician or executive earning $400,000 W-2 who also owns rentals generating $50,000 in paper depreciation losses, REPS could save $16,500 per year (at 33% marginal rate).
+A full-time physician or executive can't meet the 50% test personally — but if their spouse qualifies, a married couple filing jointly with $400,000 of W-2 income and $50,000 in paper depreciation losses could save about $16,000 per year (at a 32% marginal rate).
 
 Consult a qualified CPA before claiming REPS. The rules are complex, the documentation requirements are strict, and an IRS audit on this issue can be expensive if you can't support the claim.`,
    }},
@@ -795,7 +847,7 @@ function SaleReviewCTA({source="calculator"}){
       if(!r.ok) throw new Error("bad response");
       setSent(true);
     }catch(e){
-      setErr("Something went wrong. Email hello@realtytaxtools.com instead.");
+      setErr("Something went wrong. Email realtytaxtools@gmail.com instead.");
     }finally{setBusy(false);}
   }
 
@@ -882,7 +934,8 @@ function UnderpaymentCalc({lang}){
   const s=(k,v)=>setInp(p=>({...p,[k]:v}));
 
   const today=new Date();
-  const currentYear=today.getFullYear();
+  // Jan 1 – Apr 15: users are settling the prior tax year (Q4 due Jan 15, return due Apr 15)
+  const currentYear=(today.getMonth()<3||(today.getMonth()===3&&today.getDate()<=15))?today.getFullYear()-1:today.getFullYear();
   const QDATES=[new Date(currentYear,3,15),new Date(currentYear,5,15),new Date(currentYear,8,15),new Date(currentYear+1,0,15)];
   const QQ=[
     {l:"Q1",due:L==="vi"?"15/4":L==="es"?"15 abr":"April 15",days:91,mo:L==="vi"?"T1–3":L==="es"?"Ene–Mar":"Jan–Mar",past:today>QDATES[0]},
@@ -896,14 +949,14 @@ function UnderpaymentCalc({lang}){
     const it=inp.incomeType;
     if(it==="self"){
       const net=Math.max(0,parse(inp.gross)-parse(inp.expenses));
-      const se=Math.round(net*0.9235*0.153);
+      const se=seTaxCalc(net);
       const tax=estTax(Math.max(0,net-se/2),inp.fs);
       return{net,wh:0,se,tax:se+tax,incTax:tax};
     }
     if(it==="both"){
       const w2=parse(inp.w2income), wh=parse(inp.w2wh);
       const side=Math.max(0,parse(inp.sideIncome)-parse(inp.sideExpenses));
-      const se=Math.round(side*0.9235*0.153);
+      const se=seTaxCalc(side,w2);
       const tax=estTax(Math.max(0,w2+side-se/2),inp.fs);
       return{net:w2+side,wh,se,tax:se+tax,incTax:tax};
     }
@@ -920,17 +973,17 @@ function UnderpaymentCalc({lang}){
       const dividends=parse(inp.dividendsMixed);
       const stcg=parse(inp.stcgMixed);
       const ltcg=parse(inp.ltcgMixed);
-      const se=Math.round(self*0.9235*0.153);
+      const se=seTaxCalc(self,w2);
       const ordinaryIncome=Math.max(0,w2+self+rental+interest+dividends+stcg-se/2);
       const incTax=estTax(ordinaryIncome,inp.fs);
-      const ltcgTax=cgTax(ltcg,inp.fs);
+      const ltcgTax=cgTaxStacked(ltcg,Math.max(0,ordinaryIncome-(STD_DED[inp.fs]||16100)),inp.fs);
       const totalNet=w2+self+rental+interest+dividends+stcg+ltcg;
       return{net:totalNet,wh,se,tax:se+incTax+ltcgTax,incTax,ltcgTax,ltcg};
     }
     return{net:0,wh:0,se:0,tax:0,incTax:0};
   }
 
-  const {net:netIncome,wh:derivedWH,se:seTax,tax:totalTax,incTax:incomeTax}=calcIncome();
+  const {net:netIncome,wh:derivedWH,se:seTax,tax:totalTax,incTax:incomeTax,ltcgTax:mixedLtcgTax=0}=calcIncome();
   const priorAGI=parse(inp.priorAGI), thr=getThreshold(inp.fs);
   const shPct=priorAGI>thr?1.10:1.00;
   const priorSafeHarbor=parse(inp.priorTax)*shPct;
@@ -963,9 +1016,9 @@ function UnderpaymentCalc({lang}){
     ],
     fsL:L==="vi"?"Tình trạng khai thuế":L==="es"?"Estado civil":"Filing status",
     priorTaxL:L==="vi"?"Thuế liên bang năm trước":L==="es"?"Impuesto federal año anterior":"Prior year federal income tax",
-    priorTaxH:L==="vi"?"Mẫu 1040 năm ngoái, Dòng 24":L==="es"?"Formulario 1040, Línea 24":"Last year's Form 1040, Line 24",
+    priorTaxH:L==="vi"?"Mẫu 1040 năm ngoái, Dòng 24 (tổng thuế)":L==="es"?"Formulario 1040, Línea 24 (impuesto total)":"Last year's Form 1040, Line 24 (total tax)",
     priorAGIL:L==="vi"?"AGI năm trước":L==="es"?"AGI año anterior":"Prior year AGI",
-    priorAGIH:L==="vi"?"Mẫu 1040 năm ngoái, Dòng 11":L==="es"?"Formulario 1040, Línea 11":"Form 1040, Line 11 — determines 100% vs 110% rule",
+    priorAGIH:L==="vi"?"Mẫu 1040 năm ngoái, Dòng 11 (11a trên mẫu mới)":L==="es"?"Formulario 1040, Línea 11 (11a en formularios nuevos)":"Form 1040, Line 11 (Line 11a on newer forms) — determines 100% vs 110% rule",
     unevenQ:L==="vi"?"Thu nhập có đều mỗi quý không?":L==="es"?"¿Ingresos similares cada trimestre?":"Is your income roughly the same each quarter?",
     unevenYes:L==="vi"?"Có, khá đều đặn":L==="es"?"Sí, bastante similar":"Yes, fairly even",
     unevenNo:L==="vi"?"Không, thay đổi đáng kể":L==="es"?"No, varía significativamente":"No, it varies significantly",
@@ -999,7 +1052,7 @@ function UnderpaymentCalc({lang}){
       const cumInc=[qInc[0],qInc[0]+qInc[1],qInc[0]+qInc[1]+qInc[2],qInc[0]+qInc[1]+qInc[2]+qInc[3]];
       const cumReq=cumInc.map((ci,i)=>{
         const ann=ci*AI_FACTORS[i];
-        const annSE=inp.incomeType==="landlord"?0:Math.round(ann*0.9235*0.153);
+        const annSE=inp.incomeType==="landlord"?0:seTaxCalc(ann);
         const annTax=estTax(Math.max(0,ann-annSE/2),inp.fs)+annSE;
         return Math.min(annTax*AI_PCT[i],safeHarborAmount*(i+1)/4);
       });
@@ -1111,17 +1164,17 @@ function UnderpaymentCalc({lang}){
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
               <Fld label={L==="vi"?"Tiền lãi (Interest)":L==="es"?"Intereses":"Interest income"} hint={L==="vi"?"Tài khoản tiết kiệm, CD, trái phiếu":L==="es"?"Cuentas de ahorro, CD, bonos":"Savings, CDs, bonds"} optional optLbl={TX.opt}><Inp value={inp.interestMixed} onChange={v=>s("interestMixed",v)} placeholder="0" prefix="$"/></Fld>
               <Fld label={L==="vi"?"Cổ tức (Dividends)":L==="es"?"Dividendos":"Dividends"} hint={L==="vi"?"Cổ tức thông thường và đủ điều kiện":L==="es"?"Ordinarios y calificados":"Ordinary and qualified dividends"} optional optLbl={TX.opt}><Inp value={inp.dividendsMixed} onChange={v=>s("dividendsMixed",v)} placeholder="0" prefix="$"/></Fld>
-              <Fld label={L==="vi"?"Lợi vốn ngắn hạn":L==="es"?"Ganancias capital C/P":"Short-term cap gains"} hint={L==="vi"?"Giữ dưới 1 năm — tính như thu nhập thường":L==="es"?"Menos de 1 año — tasa ordinaria":"Held under 1 year — taxed as ordinary income"} optional optLbl={TX.opt}><Inp value={inp.stcgMixed} onChange={v=>s("stcgMixed",v)} placeholder="0" prefix="$"/></Fld>
+              <Fld label={L==="vi"?"Lợi vốn ngắn hạn":L==="es"?"Ganancias capital C/P":"Short-term cap gains"} hint={L==="vi"?"Giữ 1 năm trở xuống — tính như thu nhập thường":L==="es"?"1 año o menos — tasa ordinaria":"Held 1 year or less — taxed as ordinary income"} optional optLbl={TX.opt}><Inp value={inp.stcgMixed} onChange={v=>s("stcgMixed",v)} placeholder="0" prefix="$"/></Fld>
               <Fld label={L==="vi"?"Lợi vốn dài hạn":L==="es"?"Ganancias capital L/P":"Long-term cap gains"} hint={L==="vi"?"Giữ trên 1 năm — thuế suất 0/15/20%":L==="es"?"Más de 1 año — tasa 0/15/20%":"Held over 1 year — taxed at 0/15/20%"} optional optLbl={TX.opt}><Inp value={inp.ltcgMixed} onChange={v=>s("ltcgMixed",v)} placeholder="0" prefix="$"/></Fld>
             </div>
-            {parse(inp.ltcgMixed)>0&&<IBox tone="purple">{L==="vi"?"Thuế lợi vốn dài hạn ước tính":L==="es"?"Impuesto ganancias L/P estimado":"Est. long-term capital gains tax"}: <strong style={{color:"#c090f0"}}>{fmt(cgTax(parse(inp.ltcgMixed),inp.fs))}</strong> ({L==="vi"?"tỷ lệ ưu đãi — riêng biệt với thuế thu nhập thường":L==="es"?"tasa preferencial — separado del impuesto ordinario":"preferential rate — separate from ordinary income tax"})</IBox>}
+            {parse(inp.ltcgMixed)>0&&<IBox tone="purple">{L==="vi"?"Thuế lợi vốn dài hạn ước tính":L==="es"?"Impuesto ganancias L/P estimado":"Est. long-term capital gains tax"}: <strong style={{color:"#c090f0"}}>{fmt(mixedLtcgTax)}</strong> ({L==="vi"?"tỷ lệ ưu đãi — riêng biệt với thuế thu nhập thường":L==="es"?"tasa preferencial — separado del impuesto ordinario":"preferential rate — separate from ordinary income tax"})</IBox>}
           </div>
           {netIncome>0&&<IBox tone="green">
             {L==="vi"?"Tổng":L==="es"?"Total":"Total"}: <strong>{fmt(netIncome)}</strong>
             {seTax>0&&<> · SE: <strong>{fmt(seTax)}</strong></>}
             {" · "}{L==="vi"?"Tổng thuế ước tính":L==="es"?"Total impuesto":"Total est. tax"}: <strong style={{color:T.gold}}>{fmt(totalTax)}</strong>
             {parse(inp.w2whMixed)>0&&<> · {L==="vi"?"Khấu trừ W-2":L==="es"?"Retención W-2":"W-2 withheld"}: <strong>{fmt(parse(inp.w2whMixed))}</strong></>}
-            {parse(inp.ltcgMixed)>0&&<> · {L==="vi"?"Thuế LTCG":L==="es"?"LTCG tax":"LTCG tax"}: <strong>{fmt(cgTax(parse(inp.ltcgMixed),inp.fs))}</strong></>}
+            {parse(inp.ltcgMixed)>0&&<> · {L==="vi"?"Thuế LTCG":L==="es"?"LTCG tax":"LTCG tax"}: <strong>{fmt(mixedLtcgTax)}</strong></>}
           </IBox>}
         </>)}
         {!hasIncome&&(
@@ -1419,7 +1472,7 @@ function UnderpaymentSEOBlock(){
         {q:"Can I use withholding to avoid the underpayment penalty?",
          a:"Yes — and this is one of the most underused planning tools available. Unlike estimated tax payments, which are tied to specific quarters, IRS withholding is treated as if it were paid evenly throughout the entire year. This means if you realize in November that you underpaid all year, you can increase your W-2 withholding for your last few paychecks and the IRS will credit that withholding as if it was spread across all four quarters. This strategy works for W-2 employees with rental income, a property sale, or any unplanned year-end income event. It does not apply to self-employed individuals without W-2 income."},
         {q:"What is the IRS underpayment penalty rate?",
-         a:"The underpayment penalty rate equals the federal short-term interest rate plus 3 percentage points, adjusted quarterly. The IRS announces the rate each quarter. In 2024–2025 the rate ranged between 7% and 8% annually. The penalty accrues daily for each underpaid quarter, so a full year of underpayment at 8% on a $10,000 shortfall would result in approximately $800 in penalties — in addition to the tax itself."},
+         a:"The underpayment penalty rate equals the federal short-term interest rate plus 3 percentage points, adjusted quarterly. The IRS announces the rate each quarter. During 2026 the rate was 7% (6% in Q2), and it rises to 8% for Q1 2027. The penalty accrues daily for each underpaid quarter, so a full year of underpayment at 8% on a $10,000 shortfall would result in approximately $800 in penalties — in addition to the tax itself."},
         {q:"How do I avoid the IRS underpayment penalty?",
          a:"There are two safe harbors. First, pay at least 90% of your current year tax through withholding and estimated payments. Second, pay 100% of last year's total tax liability — or 110% if your prior year adjusted gross income exceeded $150,000. Meeting either safe harbor eliminates the penalty completely. The 110% prior-year safe harbor is usually easiest for real estate investors because you know the number at the start of the year."},
         {q:"Do I have to pay estimated taxes every quarter?",
@@ -1574,7 +1627,7 @@ function QuickMode({inp,s,fmt,pct,quickBasis,quickLandR,quickBuilding,quickDepr,
       </div>
       <div style={{marginBottom:10}}>
         <div style={{fontSize:11,color:T.textMid,marginBottom:3}}>{"Total Closing Costs Added to Basis"}</div>
-        <div style={{fontSize:9,color:T.textDim,marginBottom:3,fontStyle:"italic"}}>{"Title insurance, recording fees, settlement fee, attorney, survey — NOT loan costs or prepaids"}</div>
+        <div style={{fontSize:9,color:T.textDim,marginBottom:3,fontStyle:"italic"}}>{"Owner's title policy, deed recording, settlement fee, attorney, survey — NOT loan costs (lender's title, mortgage recording) or prepaids"}</div>
         <div style={{position:"relative"}}>
           <span style={{position:"absolute",left:10,top:"50%",transform:"translateY(-50%)",color:T.goldDim,fontSize:14,pointerEvents:"none"}}>$</span>
           <input type="text" inputMode="decimal" value={inp.quickClosing}
@@ -1683,7 +1736,7 @@ function DepreciationCalc({lang:L="en"}){
     // Section C
     originationFee:"",discountPoints:"",appraisalLender:"",
     creditReport:"",mortgageInsurancePMI:"",assumptionFee:"",
-    underwritingFee:"",attorneyFeeLoan:"",lenderOther:"",lenderCredit:"",
+    underwritingFee:"",attorneyFeeLoan:"",lenderOther:"",lenderCredit:"",mortgageRecording:"",
     // Section D
     taxProrationType:"",propertyTaxClosing:"",prepaidInterest:"",
     insuranceMIP:"",proratedRent:"",
@@ -1704,7 +1757,7 @@ function DepreciationCalc({lang:L="en"}){
   const s=(k,v)=>setInp(p=>({...p,[k]:v}));
 
   // ── Derived values ──────────────────────────────────────────
-  const basisCC=parse(inp.titleInsuranceLender)+parse(inp.titleInsuranceOwner)+
+  const basisCC=parse(inp.titleInsuranceOwner)+
     parse(inp.titleSearch)+parse(inp.otherTitleFees)+parse(inp.settlementFee)+
     parse(inp.recordingCharges)+parse(inp.taxStamps)+parse(inp.transferTaxes)+
     parse(inp.attorneyFeesBasis)+parse(inp.surveyFee)+parse(inp.inspections)+
@@ -1714,7 +1767,9 @@ function DepreciationCalc({lang:L="en"}){
   const pocLoan=pocIsLoan?parse(inp.pocAppraisal):0;
   const pocBasis=(!pocIsLoan?parse(inp.pocAppraisal):0)+parse(inp.pocInspection)+parse(inp.pocOther);
 
-  const grossLoanCosts=hasloan?(parse(inp.originationFee)+parse(inp.discountPoints)+
+  // Lender's title policy and mortgage/deed-of-trust recording fee are costs of getting the loan (amortized), not basis
+  const grossLoanCosts=hasloan?(parse(inp.titleInsuranceLender)+parse(inp.mortgageRecording)+
+    parse(inp.originationFee)+parse(inp.discountPoints)+
     parse(inp.appraisalLender)+parse(inp.creditReport)+parse(inp.mortgageInsurancePMI)+
     parse(inp.assumptionFee)+parse(inp.underwritingFee)+parse(inp.attorneyFeeLoan)+
     parse(inp.lenderOther)):0;
@@ -1752,14 +1807,15 @@ function DepreciationCalc({lang:L="en"}){
     if(basis<=0)return{annual:0,bonus:0,firstYear:0};
     if(isReal){
       const annual=Math.round(basis/life*100)/100;
-      const firstYear=Math.round(basis/life*(13-month)/12*100)/100;
+      const firstYear=Math.round(basis/life*(12.5-month)/12*100)/100; // mid-month: Jan = 11.5/12
       return{annual,bonus:0,firstYear};
     }
     const bonus=Math.round(basis*bPct*100)/100;
     const remaining=basis-bonus;
     const dbRate=life===15?1.5/life:2/life;
     const firstYearDB=Math.round(remaining*dbRate*0.5*100)/100;
-    return{annual:Math.round(remaining/life*100)/100,bonus,firstYear:bonus+firstYearDB};
+    const yr2Rate=life===5?0.32:life===7?0.2449:0.095; // MACRS half-year table, year 2
+    return{annual:Math.round(remaining*yr2Rate*100)/100,bonus,firstYear:bonus+firstYearDB};
   }
   const classes=[
     {key:"alloc27",label:"Residential structure (27.5yr)",life:27.5,isReal:true,color:"#4a9060",
@@ -1780,6 +1836,7 @@ function DepreciationCalc({lang:L="en"}){
   // ── PDF handler ─────────────────────────────────────────────
   async function handlePDF(e){
     const file=e.target.files[0]; if(!file)return;
+    if(file.size>3*1024*1024){setPdfFlags(["✗ PDF is larger than 3 MB — upload limit exceeded.","Please compress the PDF or enter values manually below."]);return;}
     setPdfLoading(true); setPdfFlags([]);
     try{
       const base64=await new Promise((res,rej)=>{
@@ -1827,7 +1884,7 @@ function DepreciationCalc({lang:L="en"}){
       appraisalBasis:"",otherBasis:"",pocAppraisal:"",pocInspection:"",
       pocOther:"",pocDestination:"Property Basis (B)",originationFee:"",
       discountPoints:"",appraisalLender:"",creditReport:"",mortgageInsurancePMI:"",
-      assumptionFee:"",underwritingFee:"",attorneyFeeLoan:"",lenderOther:"",
+      assumptionFee:"",underwritingFee:"",attorneyFeeLoan:"",lenderOther:"",mortgageRecording:"",
       lenderCredit:"",taxProrationType:"",propertyTaxClosing:"",prepaidInterest:"",
       insuranceMIP:"",proratedRent:"",escrowInsurance:"",escrowTax:"",
       escrowMortgageIns:"",aggregateAdj:"",earnestMoney:"",loanFunds:"",
@@ -1924,15 +1981,14 @@ function DepreciationCalc({lang:L="en"}){
               {/* B — Basis */}
               <DeprecSection title="B — HUD-1 Expenses Added to Property Cost Basis" color="#2a3a6a" tc="#90b0f0">
                 <div style={{fontSize:9,color:"#60a0e0",marginBottom:8,fontStyle:"italic"}}>
-                  {"Everything titled 'Title -' goes here. These items add to your depreciable basis."}
+                  {"Owner's title policy and other 'Title -' fees go here (except the lender's title policy — that's a loan cost in Section C). These items add to your depreciable basis."}
                 </div>
-                <DeprecRow label="Title Insurance — Lender's Policy  (→ Loan Cost, not basis)" hint="HUD-1 line 1101. Lender's title policy is a loan acquisition cost — enter in Loan Costs section below, not here. Owner's title policy adds to basis." value={inp.titleInsuranceLender} onChange={v=>s("titleInsuranceLender",v)}/>
                 <DeprecRow label="Title Insurance — Owner's Policy" hint="HUD-1 line 1103" value={inp.titleInsuranceOwner} onChange={v=>s("titleInsuranceOwner",v)}/>
                 <DeprecRow label="Title Search / Abstract / Title Exam" value={inp.titleSearch} onChange={v=>s("titleSearch",v)}/>
                 <DeprecRow label="Other Title Fees (endorsement, courier, guaranty fee, binder)" value={inp.otherTitleFees} onChange={v=>s("otherTitleFees",v)}/>
                 <DeprecRow label="Settlement / Closing Fee" hint="HUD-1 line 1100" value={inp.settlementFee} onChange={v=>s("settlementFee",v)}/>
-                <DeprecRow label="Gov't Recording Charges" hint="HUD-1 line 1201" value={inp.recordingCharges} onChange={v=>s("recordingCharges",v)}/>
-                <DeprecRow label="Tax Stamps / Transfer Taxes" value={inp.taxStamps} onChange={v=>s("taxStamps",v)}/>
+                <DeprecRow label="Deed Recording Fee" hint="HUD-1 line 1201 / CD Section E — deed portion only. The mortgage (deed of trust) recording fee is a loan cost — enter it in Section C." value={inp.recordingCharges} onChange={v=>s("recordingCharges",v)}/>
+                <DeprecRow label="Tax Stamps / Documentary Stamps" value={inp.taxStamps} onChange={v=>s("taxStamps",v)}/>
                 <DeprecRow label="Transfer Taxes" value={inp.transferTaxes} onChange={v=>s("transferTaxes",v)}/>
                 <DeprecRow label="Attorney Fees — Title/Closing Work Only" hint="Title exam, deed prep, closing. NOT loan-related attorney fees." value={inp.attorneyFeesBasis} onChange={v=>s("attorneyFeesBasis",v)}/>
                 <DeprecRow label="Survey Fee" value={inp.surveyFee} onChange={v=>s("surveyFee",v)}/>
@@ -1972,8 +2028,10 @@ function DepreciationCalc({lang:L="en"}){
               {hasloan&&(
                 <DeprecSection title="C — Loan Costs (amortize over loan term)" color="#5a3a6a" tc="#c090d8">
                   <div style={{fontSize:9,color:T.textDim,marginBottom:8,fontStyle:"italic"}}>
-                    {"Only items specifically related to the loan origination — NOT title fees."}
+                    {"Costs of getting the loan — including the lender's title policy and the mortgage recording fee. Amortized over the loan term, not added to basis."}
                   </div>
+                  <DeprecRow label="Title Insurance — Lender's Policy" hint="HUD-1 line 1101 / CD 'Title - Lender's Title Insurance'. A cost of obtaining the loan — amortized, not basis." value={inp.titleInsuranceLender} onChange={v=>s("titleInsuranceLender",v)}/>
+                  <DeprecRow label="Mortgage / Deed of Trust Recording Fee" hint="Recording fee for the mortgage or deed of trust (CD Section E). Loan cost — the deed recording fee stays in Section B." value={inp.mortgageRecording} onChange={v=>s("mortgageRecording",v)}/>
                   <DeprecRow label="Loan Origination Fee" value={inp.originationFee} onChange={v=>s("originationFee",v)}/>
                   <DeprecRow label="Loan Discount / Points" value={inp.discountPoints} onChange={v=>s("discountPoints",v)}/>
                   <DeprecRow label="Appraisal on HUD-1 statement (NOT POC)" hint="Only if appraisal appears on the HUD-1 statement itself — NOT paid outside closing. If you paid it before closing (POC), enter it in the POC section above only." value={inp.appraisalLender} onChange={v=>s("appraisalLender",v)}/>
@@ -2008,7 +2066,7 @@ function DepreciationCalc({lang:L="en"}){
               <DeprecSection title="D — Currently Deductible This Year" color="#1a4a3a" tc="#70d0a0">
                 <DeprecRow label={"Property Taxes Paid at Closing (deductible)"} hint="Only if YOU pay taxes at closing as a charge. If seller gives you a credit for their unpaid taxes, enter that amount in Section F below." value={inp.propertyTaxClosing} onChange={v=>s("propertyTaxClosing",v)}/>
                 <DeprecRow label="Prepaid Mortgage Interest (deductible)" hint="Closing date to month-end · Schedule E" value={inp.prepaidInterest} onChange={v=>s("prepaidInterest",v)}/>
-                <DeprecRow label="Homeowners Insurance + Upfront MIP/PMI (deductible)" value={inp.insuranceMIP} onChange={v=>s("insuranceMIP",v)}/>
+                <DeprecRow label="Homeowners Insurance + Upfront MIP/PMI (rental expense — premiums covering more than 12 months are deducted over the coverage period)" value={inp.insuranceMIP} onChange={v=>s("insuranceMIP",v)}/>
                 <DeprecRow label="Prorated Rent FROM Seller (taxable income to you)" income value={inp.proratedRent} onChange={v=>s("proratedRent",v)}/>
               </DeprecSection>
 
@@ -2217,7 +2275,7 @@ function DepreciationCalc({lang:L="en"}){
               </div>
               <div style={{padding:"12px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,marginBottom:10}}>
                 <Toggle value={inp.bonusDepreciation} onChange={v=>s("bonusDepreciation",v)}
-                  label="Bonus Depreciation (5/7/15yr only)" desc="100% for property acquired & placed in service after 1/19/25 (OBBBA) · 40% if acquired before 1/20/25 · Structure (27.5yr) always 0%"/>
+                  label="Bonus Depreciation (5/7/15yr only)" desc="100% required for property acquired & placed in service after 1/19/25 unless you elect out (P.L. 119-21) · Acquired before 1/20/25: 40% if placed in service in 2025, 20% in 2026 · Structure (27.5yr) always 0%"/>
                 {inp.bonusDepreciation&&<Fld label="Bonus rate %"><Inp value={inp.bonusPct} onChange={v=>s("bonusPct",v)} placeholder="100"/></Fld>}
               </div>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
@@ -2238,7 +2296,7 @@ function DepreciationCalc({lang:L="en"}){
                   <div style={{fontSize:9,color:"#2a6030",textTransform:"uppercase",letterSpacing:"0.2em",marginBottom:6}}>{"Year 1 Depreciation"}</div>
                   <div style={{fontSize:32,color:T.green,fontWeight:300}}>{fmt(res.totalFirstYear)}</div>
                   {res.totalBonus>0&&<div style={{fontSize:10,color:"#3a7040",marginTop:2}}>{"incl. bonus "+fmt(res.totalBonus)}</div>}
-                  <div style={{fontSize:11,color:"#3a7040",marginTop:6}}>{"Annual Yr 2+: "}<strong>{fmt(res.totalAnnual)}</strong></div>
+                  <div style={{fontSize:11,color:"#3a7040",marginTop:6}}>{"Year 2: "}<strong>{fmt(res.totalAnnual)}</strong></div>
                 </div>
                 <div style={{background:"linear-gradient(135deg,#0a100a,#060a06)",border:"1px solid "+T.goldDim,borderRadius:10,padding:"14px"}}>
                   <div style={{fontSize:9,color:T.goldDim,textTransform:"uppercase",letterSpacing:"0.2em",marginBottom:6}}>{"Property Cost Basis"}</div>
@@ -2253,7 +2311,7 @@ function DepreciationCalc({lang:L="en"}){
                   <table style={{width:"100%",borderCollapse:"collapse",fontSize:11,minWidth:400}}>
                     <thead>
                       <tr style={{borderBottom:"1px solid "+T.border}}>
-                        {["Asset Class","Life","Basis","Bonus","Year 1","Annual"].map((h,i)=>(
+                        {["Asset Class","Life","Basis","Bonus","Year 1","Year 2"].map((h,i)=>(
                           <th key={i} style={{textAlign:"left",padding:"5px 4px",color:T.textDim,fontWeight:400,fontSize:8,textTransform:"uppercase"}}>{h}</th>
                         ))}
                       </tr>
@@ -2303,7 +2361,7 @@ function DepreciationCalc({lang:L="en"}){
                       "TOTALS",
                       "  Year 1 Depreciation: "+fmt(res.totalFirstYear),
                       res.totalBonus>0?"  (incl. bonus depreciation: "+fmt(res.totalBonus)+")":"",
-                      "  Annual (Year 2+): "+fmt(res.totalAnnual),
+                      "  Year 2 depreciation: "+fmt(res.totalAnnual),
                       res.netLoanCosts>0?"  Loan Cost Basis (amortize): "+fmt(res.netLoanCosts):"",
                       "",
                       "Free calculator: realtytaxtools.com",
@@ -2328,7 +2386,7 @@ function DepreciationCalc({lang:L="en"}){
                       "Property Cost Basis: "+fmt(res.totalBasis),
                       "Building Basis: "+fmt(res.buildingBasis),
                       "Year 1 Depreciation: "+fmt(res.totalFirstYear),
-                      "Annual Depreciation (Year 2+): "+fmt(res.totalAnnual),
+                      "Year 2 Depreciation: "+fmt(res.totalAnnual),
                       "",
                       "Full analysis generated at realtytaxtools.com",
                     ].join("\n");
@@ -2362,7 +2420,7 @@ function DepreciationSEOBlock(){
       {[
         "Rental property depreciation is one of the most powerful tax benefits available to real estate investors. The IRS allows residential rental property to be depreciated over 27.5 years using MACRS (Modified Accelerated Cost Recovery System) straight-line method. Because depreciation is a non-cash deduction, it reduces your taxable rental income without requiring additional spending.",
         "Most investors assume depreciation is simply purchase price divided by 27.5. It is not. The calculation starts with your depreciable basis — which is your purchase price plus certain closing costs, minus land value. Land never wears out, so the IRS never allows it to be depreciated. An error in Year 1 compounds for the entire 27.5-year life of the property.",
-        "Closing costs that generally ADD to depreciable basis: title insurance, recording fees, transfer taxes, settlement fees, survey fees, and attorney fees related to the acquisition. Costs that do NOT belong in basis: loan origination fees, prepaid interest, escrow deposits, homeowner's insurance premiums, and property tax prorations paid at closing.",
+        "Closing costs that generally ADD to depreciable basis: owner's title insurance, deed recording fees, transfer taxes, settlement fees, survey fees, and attorney fees related to the acquisition. Costs that do NOT belong in basis: loan costs such as origination fees, the lender's title policy, and the mortgage recording fee (these are amortized over the loan), prepaid interest, escrow deposits, homeowner's insurance premiums, and property tax prorations paid at closing.",
         "The IRS mid-month convention applies in the year you place the property in service. You do not receive a full year's deduction — the IRS treats the property as placed in service mid-month, resulting in a partial first-year deduction. This calculator applies the mid-month convention automatically.",
         "When you sell, depreciation becomes important again. The IRS taxes all depreciation claimed — or allowable — as unrecaptured Section 1250 gain at a maximum federal rate of 25%. This recapture applies even if you forgot to claim depreciation in prior years. Understanding your accumulated depreciation helps you estimate your tax liability at sale and evaluate strategies like a 1031 exchange to defer the tax.",
       ].map((p,i)=>(
@@ -2375,13 +2433,13 @@ function DepreciationSEOBlock(){
         {q:"Can I depreciate land?",
          a:"No. Land is never depreciable under IRS rules because it does not wear out or get used up. You must separate the land value from your building value before calculating depreciation. The most common method is to use the county tax assessment ratio — divide the assessed building value by total assessed value to get your building percentage."},
         {q:"What closing costs increase my depreciable basis?",
-         a:"Closing costs that add to basis include: title insurance, recording fees, transfer taxes, deed stamps, settlement fees, survey fees required for closing, and attorney fees directly related to acquiring the property. Loan-related costs (origination fees, points, prepaid interest) and prorations (property taxes, HOA) generally do not add to basis."},
+         a:"Closing costs that add to basis include: owner's title insurance, deed recording fees, transfer taxes, deed stamps, settlement fees, survey fees required for closing, and attorney fees directly related to acquiring the property. Loan-related costs (origination fees, points, lender's title policy, mortgage recording fee, prepaid interest) and prorations (property taxes, HOA) generally do not add to basis."},
         {q:"What happens if I forgot to claim depreciation?",
          a:"If you failed to claim depreciation you were entitled to, you can file Form 3115 (Change in Accounting Method) to catch up on missed deductions in the current year. However, when you sell, the IRS taxes depreciation that was allowed or allowable — meaning you owe recapture tax on missed depreciation even if you never claimed it. Always claim your full depreciation deduction."},
         {q:"How is rental property depreciation calculated?",
          a:"Annual depreciation = (Purchase price + basis-adding closing costs minus land value) divided by 27.5. In the first year, the mid-month convention applies — you receive a partial deduction based on which month you placed the property in service. This calculator handles both the basis calculation and the mid-month convention automatically."},
         {q:"What is depreciation recapture?",
-         a:"When you sell a rental property, the IRS recaptures the depreciation you claimed by taxing it at a maximum rate of 25% under IRC Section 1250 — regardless of your income bracket. This is separate from capital gains tax. A 1031 exchange defers both the capital gain and the depreciation recapture, which is why it is popular with long-term investors."},
+         a:"When you sell a rental property, the IRS taxes the depreciation you claimed (or could have claimed) as unrecaptured Section 1250 gain — at your ordinary income rate, but never more than 25%. This is separate from capital gains tax. A 1031 exchange defers both the capital gain and the depreciation recapture, which is why it is popular with long-term investors."},
         {q:"Does cost segregation increase my depreciation?",
          a:"Yes. Cost segregation reclassifies components into shorter depreciation categories — 5-year, 7-year, and 15-year — instead of the standard 27.5-year schedule. Combined with 100% bonus depreciation (made permanent by the OBBBA for qualifying property acquired and placed in service after January 19, 2025), cost segregation can generate significant Year 1 deductions on properties valued at $300K or more."},
       ].map((f,i)=>(
@@ -2397,13 +2455,13 @@ function DepreciationSEOBlock(){
         <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"Scenario: Single-family rental purchased in March"}</p>
         {[
           {label:"Purchase price",value:"$285,000"},
-          {label:"+ Title insurance",value:"$1,050"},
-          {label:"+ Recording & settlement fees",value:"$650"},
+          {label:"+ Owner's title insurance",value:"$1,050"},
+          {label:"+ Deed recording & settlement fees",value:"$650"},
           {label:"= Adjusted total basis",value:"$286,700"},
           {label:"County assessor — land 18%, building 82%",value:"× 82%"},
           {label:"= Depreciable basis",value:"$235,094"},
           {label:"÷ 27.5 years",value:"= $8,549/year"},
-          {label:"First year (March) — mid-month convention × 79.2%",value:"= $6,771"},
+          {label:"First year (March) — mid-month convention × 9.5/12",value:"= $6,768"},
         ].map((row,i)=>(<div key={i} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"7px 0",borderBottom:i<7?"1px solid "+T.border:"none"}}>
           <span style={{fontSize:12,color:i===7?T.gold:T.textMid,fontWeight:i===7?600:400}}>{row.label}</span>
           <span style={{fontSize:12,color:i===7?T.gold:T.text,fontWeight:i===7?700:500,fontFamily:"monospace"}}>{row.value}</span>
@@ -2486,25 +2544,6 @@ function CapGainsCalc({lang:L="en"}){
         : `Short-term (${days} days) — taxed as ordinary income`};
   }
 
-  // Correct LTCG tax: stack gains on top of ordinary taxable income
-  function calcLTCG(gain, fs, ordinaryAGI){
-    const stdDed = STD_DED[fs]||16100;
-    const ordinaryTaxable = Math.max(0, ordinaryAGI - stdDed);
-    const b = CG_BRACKETS[fs]||CG_BRACKETS.single;
-    let prev=0, tax=0, remaining=gain;
-    for(const [cap,rate] of b){
-      // How much of this bracket is already used by ordinary income?
-      const usedByOrdinary = Math.min(ordinaryTaxable, cap) - prev;
-      const roomInBracket = Math.max(0, cap - prev - usedByOrdinary);
-      const gainInBracket = Math.min(remaining, roomInBracket);
-      tax += gainInBracket * rate;
-      remaining -= gainInBracket;
-      prev = cap;
-      if(remaining <= 0) break;
-    }
-    return Math.round(tax);
-  }
-
   function doCalc(){
     const sale=parse(inp.salePrice), costBasis=parse(inp.basis);
     const impr=parse(inp.improvements), dep=parse(inp.depreciation);
@@ -2547,49 +2586,18 @@ function CapGainsCalc({lang:L="en"}){
       const yearsOwned=purchaseD?Math.max(0,(saleD-purchaseD)/(1000*60*60*24*365.25)):99;
       qualifies121=yearsInWindow>=2&&yearsOwned>=2;
     }
+    // §121 cannot exclude gain attributable to depreciation taken after 5/6/1997 (§121(d)(6))
     let exclusion=0;
     if(qualifies121){
-      exclusion=Math.min(realizedGain,inp.fs==="mfj"?500000:250000);
+      exclusion=Math.min(Math.max(0,realizedGain-dep),inp.fs==="mfj"?500000:250000);
     }
 
     // Gain after exclusion
     const gainAfterExclusion = Math.max(0, realizedGain - exclusion);
 
-    // Depreciation recapture (Section 1250) — always ordinary @25%, regardless of holding period
-    // Capped at the lesser of: depreciation claimed OR total gain
-    const recapture = Math.min(dep, gainAfterExclusion);
-    const recaptureTax = Math.round(recapture * 0.25);
-
-    // Remaining gain above recapture = LTCG (or STCG if short-term)
-    const capitalGain = Math.max(0, gainAfterExclusion - recapture);
-
-    let cgT = 0;
-    let shortTermTax = 0;
-
-    if(!isLongTerm){
-      // Short-term: taxed as ordinary income — add to AGI and compute marginal rate
-      // Approximate: full gain taxed at ordinary rates via estTax stacking
-      const taxWithGain = estTax(agi + gainAfterExclusion, inp.fs);
-      const taxWithout = estTax(agi, inp.fs);
-      shortTermTax = Math.max(0, taxWithGain - taxWithout);
-      cgT = 0; // no preferential rate for short-term
-    } else {
-      // Long-term: stacked LTCG calculation
-      cgT = calcLTCG(capitalGain, inp.fs, agi);
-    }
-
-    // NIIT: 3.8% on lesser of net investment income OR MAGI over threshold
-    // Net investment income = capital gain + recapture gain
-    const niitThresh = inp.fs==="mfj" ? 250000 : inp.fs==="mfs" ? 125000 : 200000;
-    const totalAGIwithGain = agi + gainAfterExclusion;
-    const nii = gainAfterExclusion; // gain is net investment income
-    const niit = isLongTerm && totalAGIwithGain > niitThresh
-      ? Math.round(Math.min(nii, totalAGIwithGain - niitThresh) * 0.038)
-      : 0;
-
-    const total = isLongTerm
-      ? recaptureTax + cgT + niit
-      : shortTermTax + recaptureTax; // recapture still applies even short-term
+    // Sale tax: §1250 gain at ordinary rates capped at 25%, LTCG stacked above it, NIIT; short-term = all ordinary
+    const t=propertySaleTax({gain:gainAfterExclusion,unrecap1250:dep,agi,fs:inp.fs,longTerm:isLongTerm});
+    const {recapture,recaptureTax,capitalGain,cgT,shortTermTax,niit,total}=t;
 
     setRes({
       adjBasis, amtRealized, realizedGain, exclusion,
@@ -2643,12 +2651,12 @@ function CapGainsCalc({lang:L="en"}){
         <Fld label={"Selling Expenses"} hint={"Commissions, closing costs, fees"} optional optLbl="optional"><Inp value={inp.expenses} onChange={v=>s("expenses",v)} placeholder="0" prefix="$"/></Fld>
         <Fld label={"Original Cost Basis"} hint={"Purchase price + capitalized closing costs"}><Inp value={inp.basis} onChange={v=>s("basis",v)} placeholder="0" prefix="$"/></Fld>
         <Fld label={"Capital Improvements"} optional optLbl="optional"><Inp value={inp.improvements} onChange={v=>s("improvements",v)} placeholder="0" prefix="$"/></Fld>
-        <Fld label={"Accumulated Depreciation Claimed"} hint={"Total depreciation taken — recaptured @25% (Section 1250)"} optional optLbl="optional">
+        <Fld label={"Accumulated Depreciation Claimed"} hint={"Total depreciation taken — taxed at your ordinary rate, up to 25% (Section 1250)"} optional optLbl="optional">
           <Inp value={inp.depreciation} onChange={v=>s("depreciation",v)} placeholder="0" prefix="$"/>
         </Fld>
         <Fld label={"Filing Status"} hint={"Affects capital gains bracket thresholds — 0%/15%/20% cutoffs vary by status"}><Sel value={inp.fs} onChange={v=>s("fs",v)} options={FS}/></Fld>
         <div style={{gridColumn:"1/-1"}}>
-          <Fld label={"Estimated Taxable Income Before This Sale"} hint={"Your approximate taxable income after deductions, before this property sale (W-2, business, rental, etc.). Used to determine which capital gains bracket applies via income stacking."}>
+          <Fld label={"Other Income (AGI) Before This Sale"} hint={"Your approximate adjusted gross income without this sale (W-2, business, rental, etc.). The 2026 standard deduction is subtracted automatically, then the gain is stacked on top to find your bracket."}>
             <Inp value={inp.agi} onChange={v=>s("agi",v)} placeholder="0" prefix="$"/>
           </Fld>
         </div>
@@ -2763,7 +2771,7 @@ function CapGainsCalc({lang:L="en"}){
           </div>
           <p style={{margin:"8px 0 4px",color:T.text,fontWeight:600}}>{"Step 3 — Income Stacking"}</p>
           <p style={{margin:"0",color:T.textDim}}>
-            {"Capital gains are stacked on top of your ordinary income. Your other income fills the lower CG brackets first — your gains are taxed starting from where your ordinary income leaves off. This calculator uses taxable income (not AGI) for bracket placement."}
+            {"Capital gains are stacked on top of your ordinary income. Your other income fills the lower CG brackets first — your gains are taxed starting from where your ordinary income leaves off. The calculator subtracts the 2026 standard deduction from your other income, then places unrecaptured §1250 gain and capital gain on top."}
           </p>
         </div>
       </details>
@@ -2860,7 +2868,7 @@ function CapGainsCalc({lang:L="en"}){
                   <tr style={{borderBottom:"1px solid "+T.border}}>
                     <td style={{padding:"6px 0",color:T.textMid}}>
                       {"Depreciation Recapture — Unrecaptured §1250 Gain"}
-                      <div style={{fontSize:10,color:T.textDim}}>{fmt(res.recapture)+" → Unrecaptured §1250 Gain, taxed at max 25% rate"}</div>
+                      <div style={{fontSize:10,color:T.textDim}}>{fmt(res.recapture)+" → taxed at your ordinary rate, capped at 25%"}</div>
                     </td>
                     <td style={{padding:"6px 0",textAlign:"right",color:T.red,fontWeight:600}}>{fmt(res.recaptureTax)}</td>
                   </tr>
@@ -2880,7 +2888,7 @@ function CapGainsCalc({lang:L="en"}){
                   <tr style={{borderBottom:"1px solid "+T.border}}>
                     <td style={{padding:"6px 0",color:T.textMid}}>
                       {"Short-term capital gains tax"}
-                      <div style={{fontSize:10,color:T.textDim}}>{"Short-term gain taxed at your ordinary marginal rate (10%–37%)"}</div>
+                      <div style={{fontSize:10,color:T.textDim}}>{"Held 1 year or less — the entire gain (including depreciation) is taxed at ordinary rates (10%–37%)"}</div>
                     </td>
                     <td style={{padding:"6px 0",textAlign:"right",color:T.red,fontWeight:600}}>{fmt(res.shortTermTax)}</td>
                   </tr>
@@ -2907,7 +2915,7 @@ function CapGainsCalc({lang:L="en"}){
 
           {/* Key notes */}
           <IBox tone="amber">
-            {"⚠ Depreciation recapture at 25% applies to ALL accumulated depreciation — even if you qualify for the primary home exclusion. Plan accordingly."}
+            {"⚠ Depreciation recapture (taxed up to 25%) applies to ALL depreciation taken after May 6, 1997 — the primary home exclusion cannot shelter it. Plan accordingly."}
           </IBox>
           {res.isLongTerm&&<IBox tone="green">
             {"✓ Long-term rates used (0% / 15% / 20%). Income stacking: your other income fills the lower brackets first, then gains are taxed at the rate that applies to the top of your total income."}
@@ -2919,7 +2927,7 @@ function CapGainsCalc({lang:L="en"}){
         </>)}
         <SaleReviewCTA source="Capital Gains calculator"/>
         <p style={{fontSize:10,color:T.textDim,textAlign:"center",lineHeight:1.6,marginTop:12}}>
-          {"Federal estimate only. State taxes, passive loss rules, NIIT, and individual tax situations may affect your final tax liability. Consult a CPA before filing."}
+          {"Federal estimate only. State taxes, passive loss rules, Section 1245 recapture on cost-segregated components, and individual tax situations may affect your final tax liability. Consult a CPA before filing."}
         </p>
       </div>)}
     </div>
@@ -2936,7 +2944,7 @@ function CapGainsSEOBlock(){
         "When you sell a rental property, your taxable gain is usually much higher than most investors expect. The IRS does not calculate gain using your original purchase price alone — gain is based on your adjusted basis, which equals your purchase price plus capital improvements and certain basis-adding closing costs, minus all accumulated depreciation claimed during ownership.",
         "For example, suppose you purchased a rental property for $300,000, made $20,000 in capital improvements, and claimed $80,000 in depreciation over the years. Your adjusted basis is $240,000. If you sell for $400,000, your taxable gain is $160,000 — not the $100,000 appreciation most investors expect.",
         "A rental property sale may generate up to four different types of taxable income. Depreciation claimed on personal property or cost segregation assets is subject to Section 1245 recapture, taxed at ordinary income rates up to 37%. Depreciation claimed on the building structure is taxed as unrecaptured Section 1250 gain at a maximum federal rate of 25%. Any remaining appreciation is taxed as long-term capital gain at 0%, 15%, or 20% depending on your income. Higher-income taxpayers may also owe the 3.8% Net Investment Income Tax on top of all three.",
-        "One of the most important concepts for investors: the IRS applies recapture rules to depreciation that was claimed or allowable. Failing to claim depreciation does not eliminate future recapture tax — you owe it either way. Unlike basic capital gains calculators that only show sale price minus purchase price, this calculator estimates all four components separately: Section 1245 recapture, unrecaptured Section 1250 gain, long-term capital gain, and NIIT.",
+        "One of the most important concepts for investors: the IRS applies recapture rules to depreciation that was claimed or allowable. Failing to claim depreciation does not eliminate future recapture tax — you owe it either way. Unlike basic capital gains calculators that only show sale price minus purchase price, this calculator separates unrecaptured Section 1250 gain, long-term capital gain, and NIIT. If you used cost segregation, Section 1245 recapture on the reclassified components is taxed at ordinary rates and should be reviewed separately with your CPA.",
       ].map((p,i)=>(
         <p key={i} style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:14}}>{p}</p>
       ))}
@@ -2947,7 +2955,7 @@ function CapGainsSEOBlock(){
         {q:"Why is part of my gain taxed as ordinary income?",
          a:"If you claimed depreciation on personal property through cost segregation or bonus depreciation, that gain is recaptured as Section 1245 gain and taxed at ordinary income rates — up to 37%. This is separate from the 25% cap on building depreciation recapture and can significantly increase your total tax bill at sale."},
         {q:"What is unrecaptured Section 1250 gain?",
-         a:"Unrecaptured Section 1250 gain is the depreciation you claimed on the building structure (27.5-year MACRS). It is taxed at a maximum federal rate of 25% regardless of your income bracket. This is the largest recapture item for most landlords and applies even if your long-term capital gains rate is 0% or 15%."},
+         a:"Unrecaptured Section 1250 gain is the depreciation you claimed on the building structure (27.5-year MACRS). It is taxed at your ordinary income rate, capped at 25% — so anyone in the 24% bracket or higher pays 25% on it, even if their long-term capital gains rate is 15%. This is the largest recapture item for most landlords."},
         {q:"How do I calculate my adjusted basis when I sell?",
          a:"Adjusted basis = purchase price + basis-adding closing costs + capital improvements - accumulated depreciation. Example: $300K purchase + $20K improvements - $80K depreciation = $240K adjusted basis. Sell for $400K = $160K total gain, broken into recapture and capital gain components."},
         {q:"Can I avoid capital gains tax with a 1031 exchange?",
@@ -3020,7 +3028,7 @@ function CapGainsSEOBlock(){
           </div>
         ))}
         <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,marginTop:12,marginBottom:0}}>
-          {"Many investors expect to pay 15% on the entire $150,500 gain. The reality: the $80,000 recapture portion is taxed at 25% regardless of your bracket, adding roughly "}
+          {"Many investors expect to pay 15% on the entire $150,500 gain. The reality: the $80,000 recapture portion is taxed at your ordinary rate up to 25% — for anyone in the 24% bracket or higher that's 25%, adding roughly "}
           <strong style={{color:T.red}}>{"$8,000 in unexpected tax"}</strong>
           {" compared to a simple capital gains calculation. Selling costs and recapture together can surprise investors who don't plan ahead."}
         </p>
@@ -3140,7 +3148,7 @@ function STRCalc({lang:L="en"}){
 
   function doCalc(){
     const agi=parse(inp.agi);
-    const rule14=rd<=14&&rd>0;
+    const rule14=rd<=14&&rd>0&&pd>14; // §280A(g): dwelling used as a residence and rented < 15 days
     const personalThreshold=Math.max(14,Math.round(rd*0.10));
     const isVacationHome=pd>personalThreshold;
     const mpTest=inp.mpTest||"none";
@@ -3455,7 +3463,7 @@ function STRCalc({lang:L="en"}){
                 </tr>
                 <tr style={{borderBottom:"1px solid "+T.border}}>
                   <td style={{padding:"5px 0",color:T.textMid,paddingLeft:12}}>
-                    {"− Standard deduction ("+(inp.fs==="mfj"?"MFJ $29,200":inp.fs==="hoh"?"HOH $21,900":"Single $14,600")+")"}
+                    {"− 2026 standard deduction ("+(inp.fs==="mfj"?"MFJ":inp.fs==="hoh"?"HOH":inp.fs==="mfs"?"MFS":"Single")+" "+fmt(res.stdDed)+")"}
                   </td>
                   <td style={{padding:"5px 0",textAlign:"right",color:T.green}}>{fmt(res.stdDed)}</td>
                 </tr>
@@ -3535,13 +3543,13 @@ function STRSEOBlock(){
       </h2>
       {[
         {q:"Can Airbnb losses offset W-2 income?",
-         a:"Yes — but two conditions must be met. First, the average guest stay must be 7 days or less. Second, you must meet one of the IRS material participation tests. The most common tests for STR investors: the 500-hour test (you spend 500+ hours on the activity) or the 100-hour test (you spend 100+ hours AND no one else participates more than you — including any property manager). The 100-hour test is often most achievable for investors who use a property manager. When both conditions are satisfied, STR losses offset W-2 wages and other ordinary income with no dollar limit."},
+         a:"Yes — but two conditions must be met. First, the average guest stay must be 7 days or less. Second, you must meet one of the IRS material participation tests. The most common tests for STR investors: the 500-hour test (you spend 500+ hours on the activity) or the 100-hour test (you spend 100+ hours AND no one else participates more than you — including any property manager). If you use a property manager, the 100-hour test is hard to meet — the manager's hours (including cleaners and co-hosts) usually exceed yours. When both conditions are satisfied, STR losses offset W-2 wages and other ordinary income with no dollar limit."},
         {q:"Do I owe self-employment tax on Airbnb income?",
          a:"Usually no — if you rent the property without providing substantial services beyond basic amenities (heat, utilities, furnished space), the income is treated as passive rental income and is not subject to self-employment tax. However, if you provide hotel-like services such as daily cleaning, meals, or concierge services, the IRS may reclassify the income as self-employment income. Most STR investors structure their rentals to avoid SE tax by limiting services to standard rental amenities only."},
         {q:"What is the 14-day personal use rule?",
          a:"If you personally use a short-term rental property for more than 14 days per year — or more than 10% of the days it was rented at fair market rate — the IRS treats it as a personal residence with rental activity. This classification limits your deductible rental expenses to no more than your rental income, preventing you from using rental losses to offset other income. Keeping personal use at or below the 14-day threshold preserves full rental property tax treatment."},
         {q:"Can I deduct a loss from my STR against my W-2 income?",
-         a:"Only if you meet one of the IRS material participation tests AND your average guest stay is 7 days or less. The IRS provides 7 tests — meeting any one qualifies. The most common for STR investors: (1) 500-hour test — you spend 500+ hours managing the property, or (2) 100-hour test — you spend 100+ hours AND no one else (including a property manager) participates more than you. The 100-hour test is often more achievable for investors who use a property manager. Documentation of hours throughout the year is required."},
+         a:"Only if you meet one of the IRS material participation tests AND your average guest stay is 7 days or less. The IRS provides 7 tests — meeting any one qualifies. The most common for STR investors: (1) 500-hour test — you spend 500+ hours managing the property, or (2) 100-hour test — you spend 100+ hours AND no one else (including a property manager) participates more than you. If you use a property manager, the 100-hour test is hard to meet — the manager's hours usually exceed yours. Documentation of hours throughout the year is required."},
         {q:"Can I use cost segregation on my STR?",
          a:"Yes. Cost segregation reclassifies building components into shorter depreciation categories — 5-year (furniture, appliances), 7-year (fixtures), and 15-year (landscaping, driveways) — allowing faster write-offs with bonus depreciation. For STR investors who materially participate and meet IRS non-passive rules, or who qualify as real estate professionals, cost segregation deductions can offset W-2 or other ordinary income in the current year. On an STR valued at $400K or more, cost segregation often generates enough Year 1 deductions to justify the study cost."},
       ].map((f,i)=>(
@@ -3626,14 +3634,14 @@ function STRSEOBlock(){
 function CostSegCalc({lang:L="en"}){
   const [inp,setInp]=useState({
     purchasePrice:"",buildingPct:"80",taxBracket:"32",
-    bonusPct:"100", // OBBBA (7/2025): 100% permanent for property acquired & placed in service after 1/19/25; use 40% if acquired earlier
+    bonusPct:"100", // P.L. 119-21: 100% permanent for property acquired & placed in service after 1/19/25; pre-1/20/25 acquisitions: 40% (2025) / 20% (2026)
   });
   const s=(k,v)=>setInp(p=>({...p,[k]:v}));
 
   const price=parse(inp.purchasePrice);
   const buildingBasis=Math.max(0,price*parse(inp.buildingPct)/100);
 
-  // Typical cost seg allocation per IRS field audit guidelines
+  // Typical residential cost seg allocation (illustrative — a real study sets these)
   const seg5=Math.round(buildingBasis*0.15);   // appliances, carpet, fixtures
   const seg15=Math.round(buildingBasis*0.10);  // land improvements
   const struct=buildingBasis-seg5-seg15;       // remaining structure (27.5yr)
@@ -3651,7 +3659,7 @@ function CostSegCalc({lang:L="en"}){
   const remaining15=seg15-bonus15;
   const yr1_15=bonus15+Math.round(remaining15*(1.5/15)*0.5);
 
-  // Structure: mid-month convention (assume placed mid-year = 11.5/12)
+  // Structure: mid-month convention (assumes placed in service in January = 11.5/12)
   const yr1_struct=struct>0?Math.round(struct/27.5*11.5/12):0;
 
   const totalWithCostSegYr1=yr1_5+yr1_15+yr1_struct;
@@ -3660,9 +3668,9 @@ function CostSegCalc({lang:L="en"}){
   // Structure: same annual as without cost seg (straight-line)
   const yr2_struct=struct>0?Math.round(struct/27.5):0;
   // 5yr: full-year DB on remaining basis after bonus
-  const yr2_5=Math.round(remaining5*(2/5));
+  const yr2_5=Math.round(remaining5*0.32);   // MACRS 5-yr HY table, year 2
   // 15yr: full-year DB on remaining basis after bonus
-  const yr2_15=Math.round(remaining15*(1.5/15));
+  const yr2_15=Math.round(remaining15*0.095); // MACRS 15-yr HY table, year 2
   const totalWithCostSegYr2=yr2_struct+yr2_5+yr2_15;
 
   // ── Year 1 WITHOUT cost seg ────────────────────────────────
@@ -3691,7 +3699,7 @@ function CostSegCalc({lang:L="en"}){
           <Fld label="Purchase Price"><Inp value={inp.purchasePrice} onChange={v=>s("purchasePrice",v)} prefix="$" placeholder="350000"/></Fld>
           <Fld label="Building %" hint="Exclude land — typically 75–85%"><Inp value={inp.buildingPct} onChange={v=>s("buildingPct",v)} placeholder="80"/></Fld>
           <Fld label="Your Tax Bracket %" hint="Marginal federal rate"><Inp value={inp.taxBracket} onChange={v=>s("taxBracket",v)} placeholder="32"/></Fld>
-          <Fld label="Bonus Depreciation %" hint="100% for property acquired & placed in service after 1/19/25 (OBBBA) · 40% if acquired before 1/20/25">
+          <Fld label="Bonus Depreciation %" hint="100% if acquired & placed in service after 1/19/25 (unless you elect out) · Acquired before 1/20/25: 40% (2025 in service) / 20% (2026 in service)">
             <Inp value={inp.bonusPct} onChange={v=>s("bonusPct",v)} placeholder="100"/>
           </Fld>
         </div>
@@ -3762,7 +3770,7 @@ function CostSegCalc({lang:L="en"}){
           {/* Breakdown table */}
           <div style={{padding:"10px 14px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,marginBottom:8}}>
             <p style={{fontSize:9,color:T.goldDim,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.08em",margin:"0 0 8px"}}>{"Estimated Component Breakdown"}</p>
-            <p style={{fontSize:9,color:T.textDim,margin:"0 0 8px",fontStyle:"italic"}}>{"Typical allocation per IRS field audit guidelines. Your actual study results will differ."}</p>
+            <p style={{fontSize:9,color:T.textDim,margin:"0 0 8px",fontStyle:"italic"}}>{"Typical residential allocation, for illustration only. Your actual study results will differ."}</p>
             <table style={{width:"100%",borderCollapse:"collapse",fontSize:10}}>
               <thead>
                 <tr style={{borderBottom:"1px solid "+T.border}}>
@@ -3800,7 +3808,7 @@ function CostSegCalc({lang:L="en"}){
             </table>
           </div>
 
-          <IBox>{"This is an estimate only. A real cost segregation study requires an engineering analysis by a qualified firm. 100% bonus depreciation applies to 5/7/15yr property acquired and placed in service after 1/19/2025 (OBBBA); property acquired earlier may be limited to 40%. Structure (27.5yr) does not qualify for bonus depreciation. Always confirm current rates with your CPA."}</IBox>
+          <IBox>{"This is an estimate only. A real cost segregation study requires an engineering analysis by a qualified firm. 100% bonus depreciation applies to 5/7/15yr property acquired and placed in service after 1/19/2025 (OBBBA); property acquired before 1/20/2025 stays on the old phase-down (40% if placed in service in 2025, 20% in 2026). Structure (27.5yr) does not qualify for bonus depreciation. Always confirm current rates with your CPA."}</IBox>
 
           {/* Fixed CTA — accurate description */}
           <div style={{marginTop:12,padding:"12px 16px",background:"linear-gradient(135deg,rgba(200,169,110,0.08),rgba(200,169,110,0.04))",border:"1px solid "+T.goldDim+"50",borderRadius:10,textAlign:"center"}}>
@@ -3841,13 +3849,13 @@ function CostSegSEOBlock(){
         {"Example: Cost Segregation Tax Savings"}
       </h3>
       <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:8}}>
-        {"Suppose you purchase a residential rental property for $500,000. Under standard depreciation, your annual deduction might be approximately $16,000."}
+        {"Suppose you purchase a residential rental property for $500,000. With 20% allocated to land, standard depreciation is about $14,500 a year ($400,000 ÷ 27.5)."}
       </p>
       <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:8}}>
-        {"After a cost segregation study, 15-25% of the property's depreciable basis may be reclassified into shorter-life asset categories. Combined with bonus depreciation, first-year deductions could exceed $50,000."}
+        {"After a cost segregation study, 15-25% of the property's depreciable basis may be reclassified into shorter-life asset categories. With 100% bonus depreciation on those components, first-year deductions could exceed $70,000."}
       </p>
       <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:14}}>
-        {"For an investor in a 30% combined federal and state tax bracket, that additional deduction could reduce taxes by $10,000 to $15,000 or more in the first year alone."}
+        {"For an investor in a 30% combined federal and state tax bracket, that additional deduction could reduce taxes by roughly $15,000 to $25,000 in the first year alone."}
       </p>
 
       <h3 style={{fontSize:16,fontWeight:500,color:T.gold,margin:"24px 0 10px"}}>
@@ -3869,7 +3877,7 @@ function CostSegSEOBlock(){
         {"Bonus Depreciation and Cost Segregation"}
       </h3>
       <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:14}}>
-        {"Bonus depreciation allows investors to immediately deduct a percentage of qualifying 5-, 7-, and 15-year property placed in service during the year. The One Big Beautiful Bill Act (OBBBA), signed into law in July 2025, permanently restored 100% bonus depreciation for qualifying property acquired and placed in service after January 19, 2025. Property acquired before that date remains on the older phase-down schedule (40% in 2025) — consult your CPA about your acquisition date. Cost segregation identifies the assets eligible for bonus depreciation."}
+        {"Bonus depreciation allows investors to immediately deduct a percentage of qualifying 5-, 7-, and 15-year property placed in service during the year. The One Big Beautiful Bill Act (OBBBA), signed into law in July 2025, permanently restored 100% bonus depreciation for qualifying property acquired and placed in service after January 19, 2025. Property acquired before that date remains on the older phase-down schedule (40% if placed in service in 2025, 20% in 2026) — consult your CPA about your acquisition date. Cost segregation identifies the assets eligible for bonus depreciation."}
       </p>
 
       <h3 style={{fontSize:16,fontWeight:500,color:T.gold,margin:"24px 0 10px"}}>
@@ -3890,13 +3898,13 @@ function CostSegSEOBlock(){
       </h2>
       {[
         {q:"Is cost segregation worth it for rental property?",
-         a:"Cost segregation makes the most financial sense for properties valued at $300,000 or more. A typical study costs $3,000 to $10,000. The Year 1 tax savings from accelerated depreciation and bonus depreciation often exceed the study cost by 3 to 5 times. Use the free Cost Seg Estimator above to see if the numbers work for your property before paying for a study."},
+         a:"Cost segregation makes the most financial sense for properties valued at $300,000 or more. A typical study costs $3,000 to $10,000. With 100% bonus depreciation, Year 1 tax savings often exceed the study cost several times over. Use the free Cost Seg Estimator above to see if the numbers work for your property before paying for a study."},
         {q:"What is the minimum property value for cost segregation?",
          a:"Many investors begin evaluating cost segregation once a property's depreciable basis exceeds approximately $300,000, although smaller properties may still benefit depending on the owner's tax situation, income level, and available study costs. Run the estimator above to see if your property generates enough savings to justify the cost."},
         {q:"What is bonus depreciation and how does it work now?",
-         a:"Bonus depreciation allows you to immediately deduct a percentage of qualifying assets in the year placed in service. Under the OBBBA (enacted July 2025), the rate is a permanent 100% for 5-year, 7-year, and 15-year property acquired and placed in service after January 19, 2025. Property acquired before that date remains on the older phase-down schedule (40% for 2025 placements). The building structure (27.5-year) does not qualify for bonus depreciation."},
+         a:"Bonus depreciation allows you to immediately deduct a percentage of qualifying assets in the year placed in service. Under the OBBBA (enacted July 2025), the rate is a permanent 100% for 5-year, 7-year, and 15-year property acquired and placed in service after January 19, 2025. Property acquired before that date remains on the older phase-down schedule (40% for 2025 placements, 20% for 2026). The building structure (27.5-year) does not qualify for bonus depreciation."},
         {q:"What is the difference between cost segregation and regular depreciation?",
-         a:"Regular depreciation spreads the entire building cost over 27.5 years in equal annual deductions. Cost segregation identifies components that qualify for shorter 5-year, 7-year, and 15-year schedules, generating much larger deductions in the early years. Combined with bonus depreciation, cost segregation can produce 3 to 5 times the Year 1 deduction compared to standard depreciation."},
+         a:"Regular depreciation spreads the entire building cost over 27.5 years in equal annual deductions. Cost segregation identifies components that qualify for shorter 5-year, 7-year, and 15-year schedules, generating much larger deductions in the early years. Combined with bonus depreciation, cost segregation can produce five times or more the Year 1 deduction compared to standard depreciation."},
         {q:"Does cost segregation trigger depreciation recapture when I sell?",
          a:"Yes. All depreciation claimed — including accelerated depreciation from cost segregation — is subject to recapture tax when you sell. Personal property (5-year and 7-year assets) is recaptured as Section 1245 gain at ordinary income rates. Land improvements (15-year) identified in a cost segregation study may also be subject to ordinary income recapture — the exact treatment depends on the depreciation method and asset classification in the study. The remaining building structure (27.5-year) is subject to unrecaptured Section 1250 gain at a maximum 25% rate. A 1031 exchange can defer all recapture if you reinvest into a replacement property."},
         {q:"Can I do a cost segregation study on a property I already own?",
@@ -3933,12 +3941,12 @@ function CostSegSEOBlock(){
       <div style={{background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,padding:"20px 24px",marginBottom:16}}>
         <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"Step 2 — After cost segregation study (20% reclassified = $80,000)"}</p>
         {[
-          {label:"Bonus depreciation (40% × $80,000 reclassified assets)",value:"$32,000",bold:false},
-          {label:"Remaining accelerated assets on 5–15 year schedule (est.)",value:"$3,500",bold:false},
-          {label:"Remaining building basis ($320,000 ÷ 27.5, partial year)",value:"$11,636",bold:false},
-          {label:"Total Year 1 deduction with cost segregation",value:"$47,136",bold:true},
+          {label:"Bonus depreciation (100% × $80,000 reclassified assets, OBBBA)",value:"$80,000",bold:false},
+          {label:"Remaining accelerated assets on 5–15 year schedule",value:"$0",bold:false},
+          {label:"Remaining building basis ($320,000 ÷ 27.5, full year shown for simplicity)",value:"$11,636",bold:false},
+          {label:"Total Year 1 deduction with cost segregation",value:"$91,636",bold:true},
           {label:"Standard depreciation Year 1 (without cost seg)",value:"$14,545",bold:false},
-          {label:"Additional Year 1 deduction",value:"$32,591",bold:true},
+          {label:"Additional Year 1 deduction",value:"$77,091",bold:true},
         ].map((row,i)=>(
           <div key={i} style={{display:"flex",justifyContent:"space-between",padding:"6px 0",borderBottom:"1px solid "+T.border+"50"}}>
             <span style={{fontSize:12,color:row.bold?T.gold:T.textMid,fontWeight:row.bold?600:400}}>{row.label}</span>
@@ -3948,7 +3956,7 @@ function CostSegSEOBlock(){
         <div style={{marginTop:14,padding:"12px 16px",background:"rgba(74,144,96,0.08)",borderRadius:6,border:"1px solid rgba(74,144,96,0.25)"}}>
           <p style={{fontSize:12,color:T.green,fontWeight:600,margin:"0 0 4px"}}>
             {"At a 32% tax bracket → federal tax savings: "}
-            <strong>{"≈ $10,429 in Year 1 alone"}</strong>
+            <strong>{"≈ $24,669 in Year 1 alone"}</strong>
           </p>
           <p style={{fontSize:12,color:T.textMid,margin:0}}>{"Study cost typically $5,000–$10,000. In this example, Year 1 tax savings exceed the study cost — making cost segregation cash-flow positive from day one."}</p>
         </div>
@@ -4030,7 +4038,7 @@ function MortgageCalc({lang:L="en"}){
   const effectiveRent=Math.round(rent*(1-vacancy));
   const opExpenses=Math.round(rent*(maint+mgmt));
   const noi=effectiveRent-opExpenses-propTax-insurance-hoa;
-  const cashFlow=noi-pmt;
+  const cashFlow=noi-pmt-pmi;
   const annualCashFlow=cashFlow*12;
   const cocReturn=totalCashNeeded>0?Math.round(annualCashFlow/totalCashNeeded*1000)/10:0;
   const capRate=price>0?Math.round((noi*12)/price*1000)/10:0;
@@ -4039,8 +4047,9 @@ function MortgageCalc({lang:L="en"}){
   // Amortization — first payment breakdown
   const firstInterest=Math.round(loanAmt*parse(inp.rate)/100/12*100)/100;
   const firstPrincipal=pmt-firstInterest;
-  const yr5Balance=Math.round(loanAmt*Math.pow(1+rate,60)-pmt*(Math.pow(1+rate,60)-1)/rate);
-  const yr10Balance=n>120?Math.round(loanAmt*Math.pow(1+rate,120)-pmt*(Math.pow(1+rate,120)-1)/rate):0;
+  const balAfter=(k)=>rate>0?Math.max(0,Math.round(loanAmt*Math.pow(1+rate,k)-pmt*(Math.pow(1+rate,k)-1)/rate)):Math.max(0,Math.round(loanAmt-pmt*k));
+  const yr5Balance=balAfter(60);
+  const yr10Balance=n>120?balAfter(120):0;
 
   // Amortization chart data — yearly balance
   const amortData=[];
@@ -4288,7 +4297,7 @@ function MortgageSEOBlock(){
       {[
         "A rental property's success depends on more than the monthly mortgage payment. Before making an offer, investors should evaluate cash flow, cash-on-cash return, cap rate, debt service coverage ratio (DSCR), vacancy assumptions, maintenance reserves, and future appreciation potential. While the mortgage payment is often the largest single expense, property taxes, landlord insurance, repairs, property management fees, vacancy losses, and capital expenditure reserves can have an equally significant impact on long-term returns.",
         "Cash flow is the amount left after all expenses — including the mortgage — are paid from rental income. Positive cash flow means the property generates income from day one. Cash-on-cash return measures that cash flow as a percentage of the cash actually invested (down payment plus closing costs), giving a true return on the capital deployed. A property might show strong cash-on-cash returns at one purchase price and break even at another — which is why modeling multiple scenarios before making an offer is essential.",
-        "Amortization front-loads interest payments. In the early years of a 30-year mortgage, the majority of each payment goes toward interest with very little principal reduction. On a $250,000 loan at 7%, your Year 1 payment mix is roughly 88% interest and 12% principal. By Year 15, the split is approximately 70/30. This matters for rental property owners because mortgage interest on rental properties is fully deductible on Schedule E — and the deduction is highest in the years when you likely need it most.",
+        "Amortization front-loads interest payments. In the early years of a 30-year mortgage, the majority of each payment goes toward interest with very little principal reduction. On a $250,000 loan at 7%, your Year 1 payment mix is roughly 88% interest and 12% principal. By Year 15, it's still roughly two-thirds interest and one-third principal. This matters for rental property owners because mortgage interest on rental properties is fully deductible on Schedule E — and the deduction is highest in the years when you likely need it most.",
         "DSCR (Debt Service Coverage Ratio) loans have become increasingly popular with landlords because they qualify based on the property's rental income rather than the borrower's W-2 or tax returns. Lenders divide the gross monthly rent by the total monthly mortgage payment (principal, interest, taxes, insurance) to calculate the ratio. Most DSCR lenders require 1.0–1.25, meaning the rent must cover 100–125% of the mortgage payment. These loans are particularly useful for self-employed investors and those with complex tax returns where traditional debt-to-income ratios become a constraint.",
         "PMI (Private Mortgage Insurance) is required on conventional investment loans with less than 20% down, typically adding 0.5–1.5% of the loan amount per year. On a $280,000 loan, PMI can add $1,400–$4,200 annually until you reach 20% equity. Unlike a primary residence, PMI on a rental property is treated as a rental expense — meaning it may be deductible as part of your rental operating expenses, subject to passive activity limitations.",
       ].map((p,i)=>(
@@ -4307,7 +4316,7 @@ function MortgageSEOBlock(){
         {q:"What is the difference between principal and interest payments?",
          a:"Each monthly mortgage payment consists of principal — which reduces the outstanding loan balance and builds equity — and interest, which is the lender's compensation for the loan. Only the interest portion is tax-deductible as a rental expense; the principal portion is not a deductible expense, though it builds equity in the property. In the early years of a 30-year loan, most of each payment is interest. By the final years, most is principal. An amortization schedule shows this split for every payment over the life of the loan."},
         {q:"Should I pay off my rental mortgage early?",
-         a:"This depends on your interest rate, alternative investment returns, and tax situation. Paying down a 7% mortgage provides a guaranteed 7% after-tax return (since rental interest is deductible, the actual after-tax return on paydown may be lower depending on your bracket). If your rental is cash-flow positive and generating returns above the mortgage rate, investing additional capital rather than paying down the loan often produces better overall returns. Many investors instead use equity through a HELOC or cash-out refinance to acquire additional properties rather than paying down existing loans."},
+         a:"This depends on your interest rate, alternative investment returns, and tax situation. Paying down a 7% mortgage provides a guaranteed 7% pre-tax return — lower after tax, because rental mortgage interest is deductible. If your rental is cash-flow positive and generating returns above the mortgage rate, investing additional capital rather than paying down the loan often produces better overall returns. Many investors instead use equity through a HELOC or cash-out refinance to acquire additional properties rather than paying down existing loans."},
       ].map((f,i)=>(
         <div key={i} style={{marginBottom:20,padding:"16px",background:T.bgCard,borderRadius:8,border:"1px solid "+T.border}}>
           <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{f.q}</p>
@@ -4360,71 +4369,43 @@ function Exchange1031Calc({lang:L="en"}){
     const netEquity = sp - mort - exp;
     // Only calculate mortgage boot if user entered a new mortgage — empty = assume same or higher
     const hasNewMortgage = inp.newMortgage !== "" && inp.newMortgage !== "0" && inp.newMortgage !== 0;
-    const mortgageBoot = (newP > 0 && hasNewMortgage) ? Math.max(0, mort - newM) : 0;
-    // Equity boot: cash not reinvested (net proceeds minus equity put into replacement)
+    // Cash put into the replacement (price minus new debt)
     const replacementEquity = newP > 0 ? newP - (hasNewMortgage ? newM : mort) : 0;
+    // Cash boot: exchange proceeds not reinvested
     const equityBoot = newP > 0 ? Math.max(0, netEquity - replacementEquity) : 0;
+    // Mortgage boot: debt relief, offset by new debt AND by extra cash added (Reg. §1.1031(d)-2)
+    const extraCashAdded = Math.max(0, replacementEquity - netEquity);
+    const mortgageBoot = (newP > 0 && hasNewMortgage) ? Math.max(0, mort - newM - extraCashAdded) : 0;
     // Other boot: replacement closing costs (loan fees, prop tax, insurance) not reimbursed
     const otherBoot = parse(inp.replacementCosts||"0");
     const totalBoot = mortgageBoot + equityBoot + otherBoot;
     // Full deferral: replacement price >= sale price, all equity reinvested, no mortgage reduction
-    const fullyDeferred = newP > 0 && newP >= sp && mortgageBoot === 0 && equityBoot <= 0;
+    const fullyDeferred = newP > 0 && newP >= amtRealized && mortgageBoot === 0 && equityBoot <= 0 && otherBoot <= 0;
     const partialBoot = newP > 0 && !fullyDeferred && totalBoot < realizedGain;
 
-    // Tax if sold normally — correct stacking method
-    // Recapture: up to 25% on depreciation claimed (capped at gain)
-    const recapture = Math.min(dep, realizedGain);
-    const recaptureTax = Math.round(recapture * 0.25);
+    // Tax if sold normally — shared engine (§1250 at ordinary rates capped at 25%, LTCG stacked, NIIT)
+    const sold = propertySaleTax({gain:realizedGain, unrecap1250:dep, agi, fs:inp.fs, longTerm:true});
+    const {recapture, recaptureTax, niit} = sold;
+    const cgGain = sold.capitalGain, cgT = sold.cgT, taxIfSell = sold.total;
 
-    // LTCG on remaining gain — stack on top of existing AGI
-    const cgGain = Math.max(0, realizedGain - recapture);
-
-    // Use correct bracket stacking (same as CapGainsCalc)
-    function calcLTCG(gain, fs, ordAGI){
-      // Use the shared 2026 tables so every calculator on the site stays consistent
-      const STD=STD_DED;
-      const CGB=CG_BRACKETS;
-      const stdDed=STD[fs]||16100;
-      const ordTaxable=Math.max(0,ordAGI-stdDed);
-      const b=CGB[fs]||CGB.single;
-      let prev=0,tax=0,remaining=gain;
-      for(const [cap,rate] of b){
-        const used=Math.min(ordTaxable,cap)-prev;
-        const room=Math.max(0,cap-prev-used);
-        const inBracket=Math.min(remaining,room);
-        tax+=inBracket*rate; remaining-=inBracket; prev=cap;
-        if(remaining<=0)break;
-      }
-      return Math.round(tax);
-    }
-    const cgT = calcLTCG(cgGain, inp.fs, agi);
-
-    // NIIT: 3.8% on lesser of gain or (total AGI with gain - threshold)
-    const niitThr={single:200000,mfj:250000,mfs:125000,hoh:200000}[inp.fs]||200000;
-    const totalAGI = agi + realizedGain;
-    const niit = totalAGI > niitThr
-      ? Math.round(Math.min(realizedGain, totalAGI - niitThr) * 0.038)
-      : 0;
-
-    const taxIfSell = recaptureTax + cgT + niit;
-
-    // Boot tax = proportion of tax on boot amount
-    const bootTax = realizedGain > 0 && totalBoot > 0
-      ? Math.round(Math.min(totalBoot / realizedGain, 1) * taxIfSell)
+    // Boot: recognized gain = lesser of boot or realized gain, taxed as recapture first, then capital gain
+    const recognized = Math.min(totalBoot, realizedGain);
+    const bootTax = recognized > 0
+      ? propertySaleTax({gain:recognized, unrecap1250:dep, agi, fs:inp.fs, longTerm:true}).total
       : 0;
 
     // Eligibility
     let eligibility;
     if(!newP){eligibility="pending";}
     else if(fullyDeferred){eligibility="full";}
-    else if(newP >= sp && totalBoot < realizedGain * 0.1){eligibility="partial";}
+    else if(newP >= amtRealized && totalBoot < realizedGain * 0.1){eligibility="partial";}
     else{eligibility="boot_risk";}
 
     setRes({
       adjBasis, amtRealized, realizedGain, recapture, recaptureTax,
       cgGain, cgT, niit, taxIfSell, boot:totalBoot, mortgageBoot, equityBoot,
       bootTax, netEquity, fullyDeferred, partialBoot, eligibility,
-      minNewPrice:sp, minNewEquity:netEquity, dep
+      minNewPrice:amtRealized, minNewEquity:netEquity, dep
     });
   }
 
@@ -4443,7 +4424,7 @@ function Exchange1031Calc({lang:L="en"}){
           <Fld label={"Selling Expenses"} hint={"Commissions, closing costs"} optional optLbl="optional"><Inp value={inp.expenses} onChange={v=>s("expenses",v)} placeholder="0" prefix="$"/></Fld>
           <Fld label={"Original Cost Basis"} hint={"Purchase price + capitalized closing costs"}><Inp value={inp.originalBasis} onChange={v=>s("originalBasis",v)} placeholder="0" prefix="$"/></Fld>
           <Fld label={"Capital Improvements"} optional optLbl="optional"><Inp value={inp.improvements} onChange={v=>s("improvements",v)} placeholder="0" prefix="$"/></Fld>
-          <Fld label={"Accumulated Depreciation Claimed"} hint={"Total depreciation taken — recaptured at max 25%"} optional optLbl="optional"><Inp value={inp.depreciation} onChange={v=>s("depreciation",v)} placeholder="0" prefix="$"/></Fld>
+          <Fld label={"Accumulated Depreciation Claimed"} hint={"Total depreciation taken — taxed at your ordinary rate, up to 25%"} optional optLbl="optional"><Inp value={inp.depreciation} onChange={v=>s("depreciation",v)} placeholder="0" prefix="$"/></Fld>
           <Fld label={"Remaining Mortgage"} optional optLbl="optional"><Inp value={inp.mortgage} onChange={v=>s("mortgage",v)} placeholder="0" prefix="$"/></Fld>
         </div>
         {/* Show auto-calculated adjusted basis */}
@@ -4549,7 +4530,7 @@ function Exchange1031Calc({lang:L="en"}){
             <div style={{fontSize:11,color:T.textMid}}>{"⏱ Identify replacement: "}<strong style={{color:T.text}}>{"45 days from closing"}</strong></div>
             <div style={{fontSize:11,color:T.textMid}}>{"🏠 Close on replacement: "}<strong style={{color:T.text}}>{"180 days from closing"}</strong></div>
             <div style={{fontSize:11,color:T.textMid}}>{"🏦 Use Qualified Intermediary: "}<strong style={{color:T.text}}>{"Required — never touch the money"}</strong></div>
-            <div style={{fontSize:11,color:T.textMid}}>{"📋 Like-kind property: "}<strong style={{color:T.text}}>{"Any US real estate qualifies"}</strong></div>
+            <div style={{fontSize:11,color:T.textMid}}>{"📋 Like-kind property: "}<strong style={{color:T.text}}>{"Any US real estate held for investment or business use"}</strong></div>
           </div>
         </div>
                 {res.boot>0&&<IBox tone="amber">{"⚠ Boot of "+fmt(res.boot)+" may be immediately taxable (~"+fmt(res.bootTax)+"). Mortgage boot: "+fmt(res.mortgageBoot)+" | Cash boot: "+fmt(res.equityBoot)}</IBox>}
@@ -4662,9 +4643,9 @@ function Exchange1031SEOBlock(){
         {q:"What types of property qualify for a 1031 exchange?",
          a:"Like-kind property includes most real property held for investment or business use — residential rentals, commercial property, land, industrial, and ranch or farm property. Your primary residence does not qualify. Personal property (equipment, vehicles) no longer qualifies after the 2017 Tax Cuts and Jobs Act. Vacation homes and mixed-use properties may qualify only under specific circumstances. Both properties must be held for investment or business use, not for sale."},
         {q:"Can I do a 1031 exchange into a larger property?",
-         a:"Yes. Many investors use 1031 exchanges to trade up into larger rental properties, commercial buildings, or diversified real estate portfolios while deferring taxes. To defer all gain, the replacement property must be of equal or greater value and you must take on equal or greater mortgage debt. Trading up is one of the most common and effective uses of a 1031 exchange."},
+         a:"Yes. Many investors use 1031 exchanges to trade up into larger rental properties, commercial buildings, or diversified real estate portfolios while deferring taxes. To defer all gain, the replacement property must cost at least as much as your net sale price, you must reinvest all the cash, and any debt paid off must be replaced with new debt or additional cash. Trading up is one of the most common and effective uses of a 1031 exchange."},
         {q:"Can I move into a property acquired through a 1031 exchange?",
-         a:"Possibly. The property must initially be acquired for investment purposes. Many investors later convert exchanged property into a primary residence, but specific holding-period and tax rules apply. Generally the IRS looks for at least 2 years of rental use before conversion. Consult a CPA before attempting this strategy."},
+         a:"Possibly. The property must initially be acquired for investment purposes. Many investors later convert exchanged property into a primary residence, but specific holding-period and tax rules apply. The Rev. Proc. 2008-16 safe harbor looks for 24 months of qualifying rental use before conversion. Also, if you later sell it as your home, you must have owned it at least 5 years after the exchange to use the Section 121 home-sale exclusion. Consult a CPA before attempting this strategy."},
         {q:"Can I exchange one property for multiple properties?",
          a:"Yes. Many investors sell one larger property and acquire multiple replacement properties, or vice versa, as long as all 1031 requirements are satisfied. The identification rules allow you to identify up to 3 properties regardless of value, or more properties under specific valuation rules."},
         {q:"Do I need a Qualified Intermediary?",
@@ -4719,7 +4700,7 @@ function Exchange1031SEOBlock(){
       </div>
       <div style={{padding:"12px 16px",background:"rgba(200,169,110,0.05)",border:"1px solid "+T.border,borderRadius:8,marginBottom:20}}>
         <p style={{fontSize:12,fontWeight:600,color:T.gold,margin:"0 0 6px"}}>{"Why This Matters"}</p>
-        <p style={{fontSize:12,color:T.textMid,margin:0,lineHeight:1.7}}>{"The deferred tax stays invested in the replacement property instead of going to the IRS — continuing to generate rental income and appreciate. Investors who chain multiple 1031 exchanges throughout their career effectively eliminate the tax on each sale, building significantly more wealth than those who pay tax at every transaction. Under current law, heirs receive a stepped-up basis at death, which can eliminate accumulated deferred gains entirely."}</p>
+        <p style={{fontSize:12,color:T.textMid,margin:0,lineHeight:1.7}}>{"The deferred tax stays invested in the replacement property instead of going to the IRS — continuing to generate rental income and appreciate. Investors who chain multiple 1031 exchanges throughout their career defer the tax on each sale, building significantly more wealth than those who pay tax at every transaction. Under current law, heirs receive a stepped-up basis at death, which can eliminate accumulated deferred gains entirely."}</p>
       </div>
 
       <h2 style={{fontSize:22,fontWeight:400,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
@@ -4751,7 +4732,7 @@ function Exchange1031SEOBlock(){
 const CALC_LIST=[
   {id:"underpayment",icon:"⚖️",color:T.gold,live:true,
    title:{en:"IRS Underpayment Penalty",vi:"Phạt Thiếu Thuế IRS",es:"Multa IRS por Pago Insuficiente"},
-   desc:{en:"Estimate your penalty for underpaying quarterly estimated taxes. Includes Schedule AI for uneven income.",vi:"Ước tính tiền phạt khi không nộp đủ thuế hàng quý. Bao gồm Lịch AI cho thu nhập không đều.",es:"Estime su multa por pago insuficiente de impuestos trimestrales. Incluye Horario AI para ingresos irregulares."},
+   desc:{en:"Estimate your penalty for underpaying quarterly estimated taxes. Includes Schedule AI for uneven income.",vi:"Ước tính tiền phạt khi không nộp đủ thuế hàng quý. Bao gồm Phụ lục AI (Schedule AI) cho thu nhập không đều.",es:"Estime su multa por pago insuficiente de impuestos trimestrales. Incluye el Anexo AI (Schedule AI) para ingresos irregulares."},
    badge:{en:"Most used",vi:"Phổ biến nhất",es:"Más usado"}},
   {id:"mortgage",icon:"🏦",color:"#4a6fa8",live:true,
    title:{en:"Mortgage Calculator",vi:"Máy Tính Vay Mua Nhà",es:"Calculadora Hipotecaria"},
@@ -5178,7 +5159,7 @@ const SCHEMA = {
       "@type":"FAQPage",
       "mainEntity":[
         {"@type":"Question","name":"Can I depreciate land?","acceptedAnswer":{"@type":"Answer","text":"No. Land is never depreciable under IRS rules because it does not wear out or get used up. You must separate the land value from your building value before calculating depreciation. The most common method is to use the county tax assessment ratio."}},
-        {"@type":"Question","name":"What closing costs increase my depreciable basis?","acceptedAnswer":{"@type":"Answer","text":"Closing costs that add to basis include: title insurance, recording fees, transfer taxes, deed stamps, settlement fees, survey fees required for closing, and attorney fees directly related to acquiring the property. Loan-related costs and property tax prorations generally do not add to basis."}},
+        {"@type":"Question","name":"What closing costs increase my depreciable basis?","acceptedAnswer":{"@type":"Answer","text":"Closing costs that add to basis include: owner's title insurance, deed recording fees, transfer taxes, deed stamps, settlement fees, survey fees required for closing, and attorney fees directly related to acquiring the property. Loan-related costs (including the lender's title policy and mortgage recording fee) and property tax prorations generally do not add to basis."}},
         {"@type":"Question","name":"What happens if I forgot to claim depreciation?","acceptedAnswer":{"@type":"Answer","text":"You can file Form 3115 to catch up on missed deductions in the current year. However, when you sell, the IRS taxes depreciation that was allowed or allowable — meaning you owe recapture tax on missed depreciation even if you never claimed it. Always claim your full depreciation deduction."}},
         {"@type":"Question","name":"How is rental property depreciation calculated?","acceptedAnswer":{"@type":"Answer","text":"Annual depreciation = (Purchase price + basis-adding closing costs minus land value) divided by 27.5. In the first year, the mid-month convention applies — you receive a partial deduction based on which month you placed the property in service."}},
         {"@type":"Question","name":"What is depreciation recapture?","acceptedAnswer":{"@type":"Answer","text":"When you sell a rental property, the IRS recaptures depreciation you claimed by taxing it at a maximum rate of 25% under IRC Section 1250. This is separate from capital gains tax. A 1031 exchange defers both the capital gain and the depreciation recapture."}},
@@ -5191,7 +5172,7 @@ const SCHEMA = {
       "name":"How to Calculate Rental Property Depreciation",
       "description":"Step-by-step guide to calculating rental property depreciation using IRS rules, including depreciable basis, land allocation, and the mid-month convention.",
       "step":[
-        {"@type":"HowToStep","name":"Determine your depreciable basis","text":"Start with the purchase price. Add qualifying closing costs (title insurance, recording fees, settlement fees, transfer taxes). Subtract the land value using the county assessor allocation or an appraisal."},
+        {"@type":"HowToStep","name":"Determine your depreciable basis","text":"Start with the purchase price. Add qualifying closing costs (owner's title insurance, deed recording fee, settlement fees, transfer taxes). Subtract the land value using the county assessor allocation or an appraisal."},
         {"@type":"HowToStep","name":"Apply the 27.5-year schedule","text":"Divide your depreciable basis by 27.5 to get your full-year deduction. In the first year, apply the mid-month convention: multiply by the number of months remaining from mid-month of the placed-in-service month, divided by 12."},
         {"@type":"HowToStep","name":"Report on Schedule E","text":"Enter your annual depreciation on IRS Schedule E, Part I, Line 18. File Form 4562 in the first year and any year you place new assets in service."}
       ]
@@ -5211,10 +5192,10 @@ const SCHEMA = {
       "mainEntity":[
         {"@type":"Question","name":"Is cost segregation worth it for rental property?","acceptedAnswer":{"@type":"Answer","text":"Cost segregation is most valuable for properties worth $400,000 or more, investors in the 32%+ tax bracket, and those who qualify as real estate professionals or have STR material participation. The study cost ($5,000–$15,000) typically pays for itself in Year 1 tax savings."}},
         {"@type":"Question","name":"What is the minimum property value for cost segregation?","acceptedAnswer":{"@type":"Answer","text":"Most CPAs recommend a minimum property value of $300,000–$400,000 for cost segregation to be cost-effective. Below that threshold, the study cost may exceed the tax benefit. However, look-back studies on properties you already own can still be valuable at lower values."}},
-        {"@type":"Question","name":"What is bonus depreciation and how does it work now?","acceptedAnswer":{"@type":"Answer","text":"Bonus depreciation (Section 168(k)) allows qualifying 5-, 7-, and 15-year property to be deducted at an accelerated rate in Year 1. The One Big Beautiful Bill Act (OBBBA), enacted July 2025, permanently restored 100% bonus depreciation for qualifying property acquired and placed in service after January 19, 2025. Property acquired before that date remains on the older phase-down schedule (40% for 2025). Without bonus depreciation, cost segregation assets are still depreciated faster than 27.5 years."}},
+        {"@type":"Question","name":"What is bonus depreciation and how does it work now?","acceptedAnswer":{"@type":"Answer","text":"Bonus depreciation (Section 168(k)) allows qualifying 5-, 7-, and 15-year property to be deducted at an accelerated rate in Year 1. The One Big Beautiful Bill Act (OBBBA), enacted July 2025, permanently restored 100% bonus depreciation for qualifying property acquired and placed in service after January 19, 2025. Property acquired before that date remains on the older phase-down schedule (40% for 2025, 20% for 2026). Without bonus depreciation, cost segregation assets are still depreciated faster than 27.5 years."}},
         {"@type":"Question","name":"Does cost segregation trigger depreciation recapture when I sell?","acceptedAnswer":{"@type":"Answer","text":"Yes. Personal property (5/7-year) is subject to Section 1245 recapture at ordinary income rates. Building components are subject to unrecaptured Section 1250 gain at a maximum 25% rate. A 1031 exchange defers all recapture by rolling the basis into a replacement property."}},
-        {"@type":"Question","name":"Can I do a cost segregation study on a property I already own?","acceptedAnswer":{"@type":"Answer","text":"Yes. A look-back cost segregation study under IRS Rev. Proc. 2002-9 lets you claim all missed accelerated depreciation in the current year as a Section 481(a) adjustment — without amending prior returns. There is no time limit."}},
-        {"@type":"Question","name":"Do I need a professional to do a cost segregation study?","acceptedAnswer":{"@type":"Answer","text":"Yes. The IRS requires a qualified engineer to perform the study and provide a written report. Studies without proper engineering documentation are not defensible under audit. Always use a firm that provides a full engineering report, not just a software-generated estimate."}}
+        {"@type":"Question","name":"Can I do a cost segregation study on a property I already own?","acceptedAnswer":{"@type":"Answer","text":"Yes. A look-back cost segregation study, filed as an automatic accounting method change on Form 3115 (Rev. Proc. 2015-13), lets you claim all missed accelerated depreciation in the current year as a Section 481(a) adjustment — without amending prior returns. There is no time limit."}},
+        {"@type":"Question","name":"Do I need a professional to do a cost segregation study?","acceptedAnswer":{"@type":"Answer","text":"Strongly recommended. The IRS Cost Segregation Audit Techniques Guide treats detailed, engineering-based studies as the most reliable; studies without proper documentation are hard to defend under audit. Always use a firm that provides a full engineering report, not just a software-generated estimate."}}
       ]
     }
   },
@@ -5230,12 +5211,12 @@ const SCHEMA = {
       "@context":"https://schema.org",
       "@type":"FAQPage",
       "mainEntity":[
-        {"@type":"Question","name":"How much tax can a 1031 exchange save?","acceptedAnswer":{"@type":"Answer","text":"A 1031 exchange defers capital gains tax (0–20%), depreciation recapture (25% max), and Net Investment Income Tax (3.8%) on the sale of a rental property. On a property with $200,000 in gain and $80,000 of accumulated depreciation, the combined federal tax deferred can easily exceed $75,000."}},
-        {"@type":"Question","name":"What is boot in a 1031 exchange?","acceptedAnswer":{"@type":"Answer","text":"Boot is the taxable portion of a 1031 exchange. It arises when you trade down in price, keep cash proceeds, or take on less debt on the replacement property than you had on the relinquished property. Boot is taxed in the year of the exchange — first as depreciation recapture, then as capital gain."}},
+        {"@type":"Question","name":"How much tax can a 1031 exchange save?","acceptedAnswer":{"@type":"Answer","text":"A 1031 exchange defers capital gains tax (0–20%), depreciation recapture (25% max), and Net Investment Income Tax (3.8%) on the sale of a rental property. On a property with $200,000 in gain and $80,000 of accumulated depreciation, the combined federal tax deferred is about $51,600 at the top rates."}},
+        {"@type":"Question","name":"What is boot in a 1031 exchange?","acceptedAnswer":{"@type":"Answer","text":"Boot is the taxable portion of a 1031 exchange. It arises when you trade down in price, keep cash proceeds, or take on less debt on the replacement property than you paid off — unless you make up the difference with additional cash. Boot is taxed in the year of the exchange — first as depreciation recapture, then as capital gain."}},
         {"@type":"Question","name":"What are the 45-day and 180-day rules?","acceptedAnswer":{"@type":"Answer","text":"After closing on the relinquished property, you have 45 days to identify potential replacement properties in writing to your Qualified Intermediary, and 180 days to close on one or more of those replacements. Both deadlines are absolute — there are no extensions for any reason."}},
         {"@type":"Question","name":"What types of property qualify for a 1031 exchange?","acceptedAnswer":{"@type":"Answer","text":"Any real property held for investment or productive use in a trade or business qualifies. Residential rentals, commercial property, raw land, and vacation rentals used primarily for rental income all qualify. Primary residences and property held primarily for sale (dealer property) do not qualify."}},
         {"@type":"Question","name":"Do I need a Qualified Intermediary?","acceptedAnswer":{"@type":"Answer","text":"Yes — a Qualified Intermediary (QI) is legally required for a valid 1031 exchange. The QI holds your sale proceeds and transfers them to the replacement property closing. You cannot use your own attorney, CPA, or anyone who has acted as your agent in the past two years. QI fees typically run $800–$1,500."}},
-        {"@type":"Question","name":"Can I do a 1031 exchange on a short-term rental property?","acceptedAnswer":{"@type":"Answer","text":"Yes, if the STR is held for investment and not primarily for personal use. The IRS requires a reasonable rental history — most advisors recommend at least 12 months of active rental use with personal use at or below the 14-day threshold. The exchange rules and deadlines are identical to long-term rentals."}},
+        {"@type":"Question","name":"Can I do a 1031 exchange on a short-term rental property?","acceptedAnswer":{"@type":"Answer","text":"Yes, if the STR is held for investment and not primarily for personal use. The Rev. Proc. 2008-16 safe harbor requires owning it at least 24 months, renting it at fair market rent for 14+ days in each of those two 12-month periods, and limiting personal use to the greater of 14 days or 10% of rental days. The exchange rules and deadlines are identical to long-term rentals."}},
         {"@type":"Question","name":"Can I move into a property acquired through a 1031 exchange?","acceptedAnswer":{"@type":"Answer","text":"Yes, but you must first hold it as investment property. The IRS safe harbor requires holding the replacement as a rental for at least 24 months before converting it to a primary residence. After 5 years of ownership and meeting the primary residence exclusion rules, you may be able to exclude some gain on sale."}},
         {"@type":"Question","name":"Can I exchange one property for multiple properties?","acceptedAnswer":{"@type":"Answer","text":"Yes. The 3-property identification rule allows you to identify up to 3 replacement properties and close on one or more of them within 180 days. This is a common strategy for investors diversifying a single large property into multiple smaller assets."}}
       ]
@@ -5253,7 +5234,7 @@ const SCHEMA = {
       "@context":"https://schema.org",
       "@type":"FAQPage",
       "mainEntity":[
-        {"@type":"Question","name":"Why is part of my gain taxed as ordinary income?","acceptedAnswer":{"@type":"Answer","text":"Depreciation recapture under Section 1250 is taxed at a maximum rate of 25% — separate from and in addition to capital gains tax. The IRS taxes all depreciation you claimed (or were allowed to claim) at this higher rate when you sell, regardless of your income bracket or how long you held the property."}},
+        {"@type":"Question","name":"Why is part of my gain taxed as ordinary income?","acceptedAnswer":{"@type":"Answer","text":"Depreciation recapture under Section 1250 (unrecaptured Section 1250 gain) is taxed at your ordinary income rate, capped at 25% — separate from capital gains tax. It applies to all depreciation you claimed or were allowed to claim, however long you held the property."}},
         {"@type":"Question","name":"What is unrecaptured Section 1250 gain?","acceptedAnswer":{"@type":"Answer","text":"Unrecaptured Section 1250 gain is the portion of your rental property sale gain equal to the total depreciation you claimed. It is taxed at a maximum federal rate of 25%, which is higher than the long-term capital gains rate for most investors. This is why CPAs often recommend 1031 exchanges for properties with large accumulated depreciation."}},
         {"@type":"Question","name":"What are the 2026 long-term capital gains rates?","acceptedAnswer":{"@type":"Answer","text":"For 2026 (Rev. Proc. 2025-32), long-term capital gains rates are: 0% for taxable income up to $49,450 (single) / $98,900 (married filing jointly); 15% for income up to $545,500 (single) / $613,700 (MFJ); and 20% above those thresholds. An additional 3.8% Net Investment Income Tax applies if your MAGI exceeds $200,000 (single) / $250,000 (MFJ)."}},
         {"@type":"Question","name":"Can I avoid capital gains tax with a 1031 exchange?","acceptedAnswer":{"@type":"Answer","text":"A 1031 like-kind exchange may defer capital gains and depreciation recapture if all exchange requirements are met and no taxable boot is received. You must identify a replacement property within 45 days of closing and complete the purchase within 180 days. A Qualified Intermediary must hold all funds."}},
@@ -5273,7 +5254,7 @@ const SCHEMA = {
       "@context":"https://schema.org",
       "@type":"FAQPage",
       "mainEntity":[
-        {"@type":"Question","name":"Can Airbnb losses offset W-2 income?","acceptedAnswer":{"@type":"Answer","text":"Yes — but only if two conditions are met. First, the average guest stay must be 7 days or less. Second, you must materially participate (500+ hours per year or meet one of the other IRS tests). When both conditions are satisfied, STR losses are non-passive and can offset W-2 wages and other ordinary income with no dollar limit."}},
+        {"@type":"Question","name":"Can Airbnb losses offset W-2 income?","acceptedAnswer":{"@type":"Answer","text":"Yes — but only if two conditions are met. First, the average guest stay must be 7 days or less. Second, you must materially participate (500+ hours per year or meet one of the other IRS tests). When both conditions are satisfied, STR losses are non-passive and can offset W-2 wages and other ordinary income (very large losses are subject to the excess business loss limit)."}},
         {"@type":"Question","name":"Do I owe self-employment tax on Airbnb income?","acceptedAnswer":{"@type":"Answer","text":"Usually no. If you rent the property without providing substantial services beyond basic amenities, the income is treated as passive rental income and is not subject to self-employment tax. However, if you provide hotel-like services (daily cleaning, meals, concierge), the IRS may reclassify the income as self-employment income subject to SE tax."}},
         {"@type":"Question","name":"What is the 14-day personal use rule?","acceptedAnswer":{"@type":"Answer","text":"If you personally use a short-term rental property for more than 14 days per year — or more than 10% of the days it was rented at fair market rate — the IRS treats it as a personal residence with rental activity. This limits your deductible expenses to no more than rental income and prevents using rental losses to offset other income."}},
         {"@type":"Question","name":"Can I deduct a loss from my STR against my W-2 income?","acceptedAnswer":{"@type":"Answer","text":"Only if you meet the material participation rules. If the average rental period is 7 days or less and you materially participate (500+ hours or other IRS tests), the activity is treated as non-passive and losses can offset W-2 and ordinary income. Documentation of participation hours is required."}},
@@ -5294,7 +5275,7 @@ const SCHEMA = {
       "@type":"FAQPage",
       "mainEntity":[
         {"@type":"Question","name":"Can I use withholding to avoid the underpayment penalty?","acceptedAnswer":{"@type":"Answer","text":"Yes. Unlike estimated tax payments, IRS withholding is treated as if paid evenly throughout the entire year. Increasing your W-2 withholding in November or December can eliminate an underpayment penalty that accrued in earlier quarters — even if you underpaid all year. This strategy only works for W-2 employees with wage income."}},
-        {"@type":"Question","name":"What is the IRS underpayment penalty rate?","acceptedAnswer":{"@type":"Answer","text":"The underpayment penalty rate equals the federal short-term interest rate plus 3 percentage points, adjusted quarterly. In 2024–2025 the rate ranged between 7% and 8% annually. The penalty accrues daily for each underpaid quarter."}},
+        {"@type":"Question","name":"What is the IRS underpayment penalty rate?","acceptedAnswer":{"@type":"Answer","text":"The underpayment penalty rate equals the federal short-term interest rate plus 3 percentage points, adjusted quarterly. During 2026 the rate was 7% (6% in Q2), and it rises to 8% for Q1 2027. The penalty accrues daily for each underpaid quarter."}},
         {"@type":"Question","name":"How do I avoid the IRS underpayment penalty?","acceptedAnswer":{"@type":"Answer","text":"Two safe harbors eliminate the penalty entirely. First: pay at least 90% of your current year tax through withholding and estimated payments. Second: pay 100% of last year's total tax liability — or 110% if your prior year AGI exceeded $150,000. Meeting either safe harbor eliminates the penalty regardless of how large your current year bill is."}},
         {"@type":"Question","name":"Can rental income cause an underpayment penalty?","acceptedAnswer":{"@type":"Answer","text":"Yes. Rental income has no automatic withholding, so every dollar of net rental income is tax you must pay proactively through estimated quarterly payments. If you had significant rental income and did not make estimated payments, you likely owe both the tax and an underpayment penalty."}},
         {"@type":"Question","name":"Does the penalty apply if I file late?","acceptedAnswer":{"@type":"Answer","text":"The underpayment penalty (Section 6654) is separate from the failure-to-file (Section 6651) and failure-to-pay penalties. The underpayment penalty applies to shortfalls in estimated payments during the year — before you even file. You can owe all three penalties simultaneously."}}
@@ -5316,7 +5297,7 @@ const SCHEMA = {
         {"@type":"Question","name":"Is mortgage interest on a rental property tax-deductible?","acceptedAnswer":{"@type":"Answer","text":"Yes. Mortgage interest on a rental property is fully deductible as a rental expense on Schedule E, with no dollar cap. Unlike primary residence mortgage interest (limited to $750,000 of acquisition debt under the TCJA), rental property mortgage interest has no limitation. Every dollar reduces your taxable rental income."}},
         {"@type":"Question","name":"What is a DSCR loan and how does it qualify?","acceptedAnswer":{"@type":"Answer","text":"A DSCR (Debt Service Coverage Ratio) loan qualifies based on the rental property's income rather than the borrower's personal income. Lenders divide gross monthly rent by the total mortgage payment (PITI) to calculate the ratio. Most DSCR lenders require 1.0–1.25. These loans are popular with self-employed investors and those with complex tax returns."}},
         {"@type":"Question","name":"How much do I need to put down on a rental property?","acceptedAnswer":{"@type":"Answer","text":"Conventional investment property loans require a minimum of 15% down for single-unit properties and 25% down for 2–4 unit properties when you do not occupy the property. DSCR loans typically require 20–25% down. FHA loans allow 3.5% down but require owner-occupancy."}},
-        {"@type":"Question","name":"Should I pay off my rental mortgage early?","acceptedAnswer":{"@type":"Answer","text":"Paying down a rental mortgage provides a guaranteed after-tax return equal to your interest rate. If your rental generates returns above the mortgage rate, investing additional capital rather than paying down the loan often produces better overall returns. Many investors use equity through a HELOC or cash-out refinance to acquire additional properties instead."}}
+        {"@type":"Question","name":"Should I pay off my rental mortgage early?","acceptedAnswer":{"@type":"Answer","text":"Paying down a rental mortgage provides a guaranteed pre-tax return equal to your interest rate (lower after tax, since rental interest is deductible). If your rental generates returns above the mortgage rate, investing additional capital rather than paying down the loan often produces better overall returns. Many investors use equity through a HELOC or cash-out refinance to acquire additional properties instead."}}
       ]
     }
   }
@@ -5489,7 +5470,7 @@ export default function App(){
             <span style={{fontSize:12,color:T.textMid}}>RealtyTaxTools</span>
           </div>
           <p style={{fontSize:10,color:T.textDim,margin:0,maxWidth:480,textAlign:"center"}}>{L.footer.disclaimer}</p>
-          <p style={{fontSize:10,color:T.textDim,margin:0}}>© 2024 {L.footer.rights}
+          <p style={{fontSize:10,color:T.textDim,margin:0}}>© {new Date().getFullYear()} {L.footer.rights}
           <button onClick={()=>nav("privacy")} style={{background:"none",border:"none",color:T.textDim,cursor:"pointer",fontSize:10,fontFamily:"inherit",textDecoration:"underline",marginTop:4}}>{"Privacy Policy"}</button></p>
         </div>
       </footer>
@@ -5648,12 +5629,12 @@ function PrivacyPage(){
   return(
     <div style={{maxWidth:760,margin:"0 auto",padding:"40px 20px 60px"}}>
       <h1 style={{fontSize:24,fontWeight:400,color:T.gold,marginBottom:8}}>{"Privacy Policy"}</h1>
-      <p style={{fontSize:12,color:T.textDim,marginBottom:32}}>{"Last updated: June 1, 2026"}</p>
+      <p style={{fontSize:12,color:T.textDim,marginBottom:32}}>{"Last updated: December 4, 2026"}</p>
       {[
         {title:"Overview",text:"RealtyTaxTools.com ('we','us','our') operates as a free real estate tax calculator and educational resource. This Privacy Policy explains how we handle information when you use our website."},
-        {title:"Information We Collect",text:"We collect minimal information. When you use our calculators, the numbers you enter are processed locally in your browser and are not transmitted to or stored on our servers. If you subscribe to our email list, we collect your email address only. If you purchase the workbook, the transaction is processed by Gumroad, which has its own privacy policy."},
+        {title:"Information We Collect",text:"We collect minimal information. When you use our calculators, the numbers you enter are processed locally in your browser and are not transmitted to or stored on our servers — unless you choose to submit a contact or Sale Tax Review request (sent through Formspree) or upload a closing statement to the PDF analyzer (described below). If you subscribe to our email list, we collect your email address only. If you purchase the workbook, the transaction is processed by Gumroad, which has its own privacy policy."},
         {title:"Email List",text:"If you provide your email address to receive our newsletter or free resources, we use that email to send you real estate tax tips and product updates. You can unsubscribe at any time by clicking the unsubscribe link in any email. We do not sell or share your email address with third parties."},
-        {title:"Cookies and Analytics",text:"We may use basic analytics to understand how visitors use our site (such as which pages are visited most). This data is aggregated and anonymous. We do not use advertising cookies or track individual users across the web."},
+        {title:"Cookies and Analytics",text:"We use Google Analytics to understand how visitors use our site (such as which pages are visited most). Google Analytics uses cookies and reports usage in aggregate; we do not use it to identify you personally. You can opt out with Google's Analytics opt-out browser add-on."},
         {title:"Google AdSense",text:"We may display advertisements through Google AdSense. Google uses cookies to serve ads based on your prior visits to our website and other sites. You can opt out of personalized advertising by visiting Google's Ads Settings at google.com/settings/ads."},
         {title:"PDF Upload",text:"When you upload a HUD-1 or Closing Disclosure to our PDF analyzer, the document is sent to Anthropic's Claude API for analysis and is not stored by us. Please review Anthropic's privacy policy at anthropic.com/privacy for information on how they handle data."},
         {title:"Third-Party Links",text:"Our site may contain links to third-party websites including Gumroad, ConvertKit, and affiliate partners. We are not responsible for the privacy practices of those sites."},
