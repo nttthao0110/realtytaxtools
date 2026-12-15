@@ -2,15 +2,17 @@ import { useState, useEffect } from "react"; // v2.1
 
 // ── THEME ────────────────────────────────────────────────────────────────────
 const T = {
-  bg:"#07080a", bgCard:"#0d0f12", bgCard2:"#0a0c0e", bgCardHover:"#12151a",
-  border:"#1c2028", borderHover:"#2a3040",
-  gold:"#c8a96e", goldLight:"#e8c98e", goldDim:"#7a6540",
-  text:"#e8e4dc", textMid:"#8a8478", textDim:"#3a3830",
-  green:"#4a9060", greenBg:"#0a1a0e",
-  red:"#c07050", redBg:"#1a0e0a",
-  accent:"#4a6fa8", accentBg:"#0a1020",
-  purple:"#8040b0", purpleBg:"#0a0818",
-  amber:"#c8893e", white:"#e8e4dc",
+  // Light "modern ledger" theme — evergreen primary, brass accent
+  bg:"#F3F5F3", bgCard:"#FFFFFF", bgCard2:"#F8FAF8", bgCardHover:"#F0F4F1",
+  border:"#DCE2DE", borderHover:"#BCC7C1",
+  gold:"#1E5B47", goldLight:"#287259", goldDim:"#A9C2B7",   // "gold" = primary (evergreen)
+  brass:"#8C6A23",
+  text:"#15201C", textMid:"#4B5853", textDim:"#69756F",
+  green:"#2A7650", greenBg:"#EAF5EE",
+  red:"#A9472F", redBg:"#FBEDE8",
+  accent:"#2D5B8A", accentBg:"#EAF1F8",
+  purple:"#5E4489", purpleBg:"#F2EEF8",
+  amber:"#8C6A23", white:"#15201C",
 };
 
 // ── HELPERS ──────────────────────────────────────────────────────────────────
@@ -219,7 +221,7 @@ const LANG={
 
 // ── BLOG POSTS ───────────────────────────────────────────────────────────────
 const BLOG_POSTS=[
-  {icon:"🏡",date:"2026",
+  {icon:"",date:"2026",
    title:{en:"5 Ways Rental Properties Build Wealth (Most New Investors Only Know One)",vi:"5 Cách Bất Động Sản Cho Thuê Tạo Ra Tài Sản (Hầu Hết Nhà Đầu Tư Mới Chỉ Biết Một)",es:"5 Formas en que las Propiedades de Alquiler Generan Riqueza (La Mayoría de los Inversores Nuevos Solo Conocen Una)"},
    excerpt:{en:"Most people think a rental makes money one way: cash flow. In reality, a single property can build wealth five different ways at the same time. A CPA breaks down all five — including the tax benefits most investors overlook.",vi:"Hầu hết mọi người nghĩ bất động sản cho thuê chỉ kiếm tiền một cách: dòng tiền. Thực tế, một bất động sản có thể tạo ra tài sản theo năm cách cùng lúc. Một CPA phân tích cả năm cách — bao gồm lợi ích thuế mà nhiều nhà đầu tư bỏ qua.",es:"La mayoría piensa que un alquiler genera dinero de una forma: el flujo de caja. En realidad, una sola propiedad puede generar riqueza de cinco formas a la vez. Una CPA explica las cinco — incluyendo los beneficios fiscales que muchos inversores pasan por alto."},
    content:{
@@ -374,7 +376,7 @@ Todas las cifras aquí son ejemplos ilustrativos, no proyecciones. Sus resultado
 **Reflexiones Finales**
 La inversión inmobiliaria exitosa rara vez se trata de un solo número. Mirar solo el flujo de caja puede hacer que pase por alto oportunidades valiosas — o que malinterprete por qué los inversores con experiencia compran ciertas propiedades. El lado fiscal es a menudo el menos comprendido, pero puede tener un impacto real en los rendimientos generales. Temas como la depreciación, la segregación de costos, la planificación de ganancias de capital, y los intercambios 1031 merecen una consideración cuidadosa — antes de comprar, y especialmente antes de vender.`,
    }},
-  {icon:"🏠",date:"2026",
+  {icon:"",date:"2026",
    title:{en:"IRS Rental Property Depreciation Calculator (2026) — Free Tool & Complete Guide",vi:"Máy Tính Khấu Hao Bất Động Sản Cho Thuê IRS (2026)",es:"Calculadora de Depreciación de Propiedad de Alquiler IRS (2026)"},
    excerpt:{en:"Use our free IRS rental property depreciation calculator to find your exact annual deduction. Includes the correct basis calculation from your HUD-1, the mid-month convention, and answers to the most common depreciation questions.",vi:"Dùng máy tính khấu hao miễn phí để tính đúng khoản khấu trừ hàng năm từ bất động sản cho thuê.",es:"Use nuestra calculadora gratuita para calcular su deducción anual de depreciación de propiedad de alquiler."},
    content:{
@@ -462,7 +464,7 @@ In the year you place a rental property in service, the IRS gives you credit for
 **What is depreciation recapture?**
 When you sell a rental property, the IRS taxes all depreciation you claimed (or could have claimed) at your ordinary rate, capped at 25% — called unrecaptured Section 1250 gain. This is a reason to track depreciation carefully and consider a 1031 exchange to defer the tax.`,
    }},
-  {icon:"⚖️",date:"2026",
+  {icon:"",date:"2026",
    title:{en:"What Is the IRS Underpayment Penalty — And How to Avoid It",vi:"Phạt Thiếu Thuế IRS Là Gì — Và Cách Tránh",es:"La Multa del IRS por Pago Insuficiente — Y Cómo Evitarla"},
    excerpt:{en:"Rental property owners and investors are hit with this penalty constantly — often without realizing it. Here's exactly how it works, what triggers it, and the two safe harbor rules that protect you.",vi:"Chủ nhà cho thuê và nhà đầu tư thường bị phạt mà không biết. Đây là cách hoạt động và hai quy tắc an toàn bảo vệ bạn.",es:"Los propietarios de alquileres e inversores son multados constantemente sin darse cuenta. Así funciona y las dos reglas de puerto seguro que te protegen."},
    content:{
@@ -505,7 +507,7 @@ Divide your target amount by four and pay by each due date:
 
 Use the free Underpayment Penalty Calculator at the top of this page to see your exact safe harbor targets, identify quarterly shortfalls, and estimate your penalty if you're already behind.`,
    }},
-  {icon:"🏠",date:"2025",
+  {icon:"",date:"2025",
    title:{en:"Rental Property Depreciation: The $8,000-a-Year Deduction Most Landlords Underuse",vi:"Khấu Hao Nhà Cho Thuê: Khoản Khấu Trừ $8,000/Năm Mà Nhiều Chủ Nhà Bỏ Lỡ",es:"Depreciación de Alquiler: La Deducción de $8,000/Año Que Muchos Propietarios No Aprovechan"},
    excerpt:{en:"Depreciation is a non-cash deduction that reduces your taxable rental income every year without costing you a dollar out of pocket. But calculating it correctly — especially your depreciable basis — is where most landlords leave money on the table.",vi:"Khấu hao là khoản khấu trừ không dùng tiền mặt giúp giảm thu nhập cho thuê chịu thuế hàng năm mà không tốn một đồng nào. Nhưng tính đúng cơ sở khấu hao là chỗ nhiều chủ nhà bỏ tiền.",es:"La depreciación es una deducción no monetaria que reduce sus ingresos de alquiler gravables cada año sin costarle un dólar. Pero calcularla correctamente es donde la mayoría de propietarios pierde dinero."},
    content:{
@@ -613,14 +615,14 @@ Consult a qualified CPA before claiming REPS. The rules are complex, the documen
 
 // ── SHOP ITEMS ────────────────────────────────────────────────────────────────
 const SHOP_ITEMS=[
-  {icon:"📊",price:47,gumroad:"https://realtytaxtools.gumroad.com/l/xldteyv",
+  {icon:"",price:47,gumroad:"https://realtytaxtools.gumroad.com/l/xldteyv",
    title:{en:"The Rental Property Tax Workbook — From Closing to Schedule E",vi:"Sổ Tay Thuế BĐS Cho Thuê — Từ Ký Kết Đến Schedule E",es:"Libro de Trabajo Fiscal — Del Cierre al Schedule E"},
    desc:{en:"8-sheet Excel workbook: HUD-1 closing statement analyzer, depreciation schedule (27.5/15/7/5yr + bonus), 30-year adjusted basis tracker, improvements log, Schedule E summary, 16-point mistake checker, and CPA handoff sheet. Built by a CPA.",vi:"8 trang Excel: Phân tích HUD-1, lịch khấu hao (27.5/15/7/5 năm + bonus), theo dõi cơ sở 30 năm, nhật ký cải tiến, tóm tắt Schedule E, 16 kiểm tra lỗi và trang bàn giao CPA.",es:"8 hojas Excel: Analizador HUD-1, programa de depreciación, rastreador de base 30 años, registro de mejoras, resumen Schedule E, verificador de errores y hoja para CPA."},
    badge:{en:"⭐ Most Popular",vi:"Phổ biến nhất",es:"Más Popular"}},
-  {icon:"📘",price:0,gumroad:"https://realtytaxtools.gumroad.com/l/wjhazn",
+  {icon:"",price:0,gumroad:"https://realtytaxtools.gumroad.com/l/wjhazn",
    title:{en:"The Investor Agent Advantage — Free Agent Guide",vi:"Lợi Thế Cho Môi Giới Nhà Đầu Tư — Hướng Dẫn Miễn Phí",es:"La Ventaja del Agente Inversor — Guía Gratuita"},
    desc:{en:"Free 12-page PDF for real estate agents: depreciation explained simply, HUD-1 breakdown, 5 word-for-word scripts, red flags, Q&A cheat sheet, and 2026 quick reference numbers (updated for 100% bonus depreciation). No signup required.",vi:"PDF 12 trang miễn phí cho môi giới: giải thích khấu hao đơn giản, phân tích HUD-1, 5 đoạn hội thoại mẫu, câu hỏi thường gặp và số tham khảo 2026.",es:"PDF gratuito de 12 páginas para agentes: depreciación explicada, desglose HUD-1, 5 guiones, señales de alerta y números de referencia 2026."},
-   badge:{en:"🎁 Free Download",vi:"Tải miễn phí",es:"Descarga Gratis"}},
+   badge:{en:"Free Download",vi:"Tải miễn phí",es:"Descarga Gratis"}},
 ];
 
 // ── PAID CALCULATOR LINKS ─────────────────────────────────────────────────────
@@ -651,28 +653,28 @@ function PaywallLock({lang,product,children,features=[],style={}}){
       </div>
       {/* Lock overlay */}
       <div style={{position:"absolute",top:0,left:0,right:0,bottom:0,display:"flex",alignItems:"center",justifyContent:"center",zIndex:10}}>
-        <div style={{background:"linear-gradient(135deg,#0d1520ee,#0a1015ee)",border:`1px solid ${T.goldDim}`,borderRadius:12,padding:"28px 24px",textAlign:"center",maxWidth:340,width:"90%",backdropFilter:"blur(4px)"}}>
-          <div style={{fontSize:28,marginBottom:10}}>🔒</div>
+        <div style={{background:"rgba(255,255,255,0.96)",border:`1px solid ${T.goldDim}`,borderRadius:12,padding:"28px 24px",textAlign:"center",maxWidth:340,width:"90%",backdropFilter:"blur(4px)"}}>
+          <div style={{fontSize:28,marginBottom:10}}></div>
           <div style={{fontSize:15,color:T.gold,fontWeight:600,marginBottom:6}}>{tx.unlock}</div>
-          <div style={{fontSize:11,color:T.textDim,marginBottom:14}}>{tx.free}</div>
+          <div style={{fontSize:12.5,color:T.textDim,marginBottom:14}}>{tx.free}</div>
           {features.length>0&&(
             <div style={{marginBottom:16,textAlign:"left"}}>
-              <div style={{fontSize:10,color:T.textDim,letterSpacing:"0.08em",textTransform:"uppercase",marginBottom:8}}>{tx.includes}</div>
+              <div style={{fontSize:11.5,color:T.textDim,letterSpacing:"0.005em",textTransform:"none",marginBottom:8}}>{tx.includes}</div>
               {features.map((f,i)=>(
                 <div key={i} style={{display:"flex",alignItems:"flex-start",gap:8,marginBottom:6}}>
-                  <span style={{color:T.green,fontSize:11,marginTop:1,flexShrink:0}}>✓</span>
-                  <span style={{fontSize:11,color:T.textMid,lineHeight:1.4}}>{f}</span>
+                  <span style={{color:T.green,fontSize:12.5,marginTop:1,flexShrink:0}}>✓</span>
+                  <span style={{fontSize:12.5,color:T.textMid,lineHeight:1.4}}>{f}</span>
                 </div>
               ))}
             </div>
           )}
           <div style={{marginBottom:14}}>
-            <span style={{fontSize:26,color:T.gold,fontWeight:300}}>${p.price}</span>
-            <span style={{fontSize:11,color:T.textDim,marginLeft:6}}>{tx.per}</span>
+            <span style={{fontSize:26,color:T.gold,fontWeight:750}}>${p.price}</span>
+            <span style={{fontSize:12.5,color:T.textDim,marginLeft:6}}>{tx.per}</span>
           </div>
           <a href={p.link} target="_blank" rel="noopener noreferrer"
             style={{display:"block",padding:"12px 24px",borderRadius:8,fontSize:14,fontFamily:"inherit",cursor:"pointer",fontWeight:700,letterSpacing:"0.04em",
-              background:`linear-gradient(135deg,${T.gold},${T.goldLight})`,color:"#050608",textDecoration:"none",marginBottom:10}}>
+              background:`${T.gold}`,color:"#FFFFFF",textDecoration:"none",marginBottom:10}}>
             {tx.get} — ${p.price}
           </a>
         </div>
@@ -689,7 +691,7 @@ function Inp({value,onChange,placeholder,prefix,type="text"}){
       {prefix&&<span style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)",color:f?T.gold:T.goldDim,fontSize:15,pointerEvents:"none"}}>{prefix}</span>}
       <input type={type} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder}
         onFocus={()=>setF(true)} onBlur={()=>setF(false)}
-        style={{width:"100%",background:"#0a0c0f",border:`1px solid ${f?T.gold:T.border}`,borderRadius:6,
+        style={{width:"100%",background:"#FFFFFF",border:`1px solid ${f?T.gold:T.borderHover}`,borderRadius:9,boxShadow:f?"0 0 0 3px rgba(30,91,71,0.12)":"none",
           padding:`10px 14px 10px ${prefix?"26px":"14px"}`,fontSize:15,color:T.text,
           fontFamily:"inherit",outline:"none",boxSizing:"border-box",transition:"border-color 0.2s"}}/>
     </div>
@@ -699,7 +701,7 @@ function Sel({value,onChange,options}){
   const [f,setF]=useState(false);
   return(
     <select value={value} onChange={e=>onChange(e.target.value)} onFocus={()=>setF(true)} onBlur={()=>setF(false)}
-      style={{width:"100%",background:"#0a0c0f",border:`1px solid ${f?T.gold:T.border}`,borderRadius:6,
+      style={{width:"100%",background:"#FFFFFF",border:`1px solid ${f?T.gold:T.borderHover}`,borderRadius:9,boxShadow:f?"0 0 0 3px rgba(30,91,71,0.12)":"none",
         padding:"10px 14px",fontSize:14,color:T.text,fontFamily:"inherit",outline:"none",
         cursor:"pointer",appearance:"none",transition:"border-color 0.2s"}}>
       {options.map(o=><option key={o.value||o} value={o.value||o}>{o.label||o}</option>)}
@@ -711,7 +713,7 @@ function Textarea({value,onChange,placeholder,rows=4}){
   return(
     <textarea value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} rows={rows}
       onFocus={()=>setF(true)} onBlur={()=>setF(false)}
-      style={{width:"100%",background:"#0a0c0f",border:`1px solid ${f?T.gold:T.border}`,borderRadius:6,
+      style={{width:"100%",background:"#FFFFFF",border:`1px solid ${f?T.gold:T.borderHover}`,borderRadius:9,boxShadow:f?"0 0 0 3px rgba(30,91,71,0.12)":"none",
         padding:"10px 14px",fontSize:14,color:T.text,fontFamily:"inherit",outline:"none",
         boxSizing:"border-box",resize:"vertical",transition:"border-color 0.2s"}}/>
   );
@@ -720,64 +722,64 @@ function Fld({label,hint,optional,optLbl,children}){
   return(
     <div style={{marginBottom:16}}>
       <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:6}}>
-        <label style={{fontSize:11,color:T.textMid,letterSpacing:"0.08em",textTransform:"uppercase"}}>{label}</label>
-        {optional&&<span style={{fontSize:10,color:T.textDim,border:`1px solid ${T.border}`,borderRadius:3,padding:"1px 5px"}}>{optLbl||"optional"}</span>}
+        <label style={{fontSize:13.5,fontWeight:650,color:T.text}}>{label}</label>
+        {optional&&<span style={{fontSize:11.5,color:T.textDim,border:`1px solid ${T.border}`,borderRadius:3,padding:"1px 5px"}}>{optLbl||"optional"}</span>}
       </div>
       {children}
-      {hint&&<p style={{fontSize:11,color:T.textDim,margin:"5px 0 0",lineHeight:1.5,fontStyle:"italic"}}>{hint}</p>}
+      {hint&&<p style={{fontSize:12.5,color:T.textDim,margin:"6px 0 0",lineHeight:1.5}}>{hint}</p>}
     </div>
   );
 }
 function Card({children,accent,glow,style={}}){
   return(
-    <div style={{background:T.bgCard,border:`1px solid ${accent?"#2a1840":glow?T.goldDim:T.border}`,
+    <div style={{background:T.bgCard,border:`1px solid ${accent?"#DCD2EC":glow?T.goldDim:T.border}`,
       borderRadius:10,padding:"22px",marginBottom:14,...style}}>
       {children}
     </div>
   );
 }
 function CardTitle({children,accent}){
-  return <h3 style={{margin:"0 0 4px",fontSize:13,fontWeight:500,color:accent?"#a080d0":T.gold,letterSpacing:"0.06em",textTransform:"uppercase"}}>{children}</h3>;
+  return <h3 style={{margin:"0 0 4px",fontSize:19,fontWeight:800,letterSpacing:"-0.02em",color:accent?"#5E4489":T.text}}>{children}</h3>;
 }
-function CardSub({children}){return <p style={{margin:"0 0 18px",fontSize:11,color:T.textDim}}>{children}</p>;}
+function CardSub({children}){return <p style={{margin:"0 0 18px",fontSize:13.5,color:T.textMid}}>{children}</p>;}
 function Btn({children,onClick,disabled,ghost,accent,full,small}){
   const [h,setH]=useState(false);
   return(
     <button onClick={onClick} disabled={disabled}
       onMouseEnter={()=>setH(true)} onMouseLeave={()=>setH(false)}
-      style={{padding:small?"7px 16px":"10px 22px",borderRadius:6,fontSize:small?11:13,
+      style={{padding:small?"8px 16px":"11px 22px",borderRadius:9,fontSize:small?12.5:14,
         fontFamily:"inherit",cursor:disabled?"not-allowed":"pointer",letterSpacing:"0.04em",
         transition:"all 0.15s",width:full?"100%":"auto",
-        background:ghost?"transparent":disabled?"#111":accent?(h?"#c090f0":"#7030a0"):(h?T.goldLight:T.gold),
-        color:ghost?(h?T.textMid:T.textDim):disabled?"#333":"#050608",
-        border:ghost?`1px solid ${T.border}`:"none",fontWeight:ghost?400:600}}>
+        background:ghost?"transparent":disabled?"#E7EBE8":accent?(h?"#4C3573":"#5E4489"):(h?T.goldLight:T.gold),
+        color:ghost?(h?T.text:T.textMid):disabled?"#98A29D":"#FFFFFF",
+        border:ghost?`1px solid ${T.borderHover}`:"none",fontWeight:ghost?600:700}}>
       {children}
     </button>
   );
 }
 function NavRow({children}){return <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:20}}>{children}</div>;}
 function IBox({children,tone,style={}}){
-  const c=tone==="green"?{bg:T.greenBg,border:"#1a4020",text:T.green}
-    :tone==="amber"?{bg:"#100e00",border:"#2a2600",text:"#8a7820"}
-    :tone==="purple"?{bg:T.purpleBg,border:"#2a1840",text:"#8060a0"}
-    :tone==="red"?{bg:T.redBg,border:"#3a1a0a",text:T.red}
-    :{bg:T.accentBg,border:"#1a2030",text:T.accent};
-  return <div style={{background:c.bg,border:`1px solid ${c.border}`,borderRadius:6,padding:"12px 14px",marginTop:12,fontSize:12,color:c.text,lineHeight:1.7,...style}}>{children}</div>;
+  const c=tone==="green"?{bg:T.greenBg,border:"#CFE6D8",text:T.green}
+    :tone==="amber"?{bg:"#FBF5E6",border:"#EBD9A8",text:"#7A5A12"}
+    :tone==="purple"?{bg:T.purpleBg,border:"#DCD2EC",text:"#5E4489"}
+    :tone==="red"?{bg:T.redBg,border:"#F0CFC3",text:T.red}
+    :{bg:T.accentBg,border:"#C9D8E8",text:T.accent};
+  return <div style={{background:c.bg,border:`1px solid ${c.border}`,borderRadius:6,padding:"12px 14px",marginTop:12,fontSize:13.5,color:c.text,lineHeight:1.7,...style}}>{children}</div>;
 }
 function Divider(){return <div style={{borderTop:`1px solid ${T.border}`,margin:"16px 0"}}/>;}
 function Toggle({value,onChange,label,desc}){
   return(
     <div onClick={()=>onChange(!value)} style={{display:"flex",alignItems:"flex-start",gap:12,padding:"12px 14px",
       borderRadius:8,cursor:"pointer",transition:"all 0.15s",
-      background:value?"rgba(128,64,176,0.08)":T.bgCard,border:`1px solid ${value?"#5030a0":T.border}`}}>
+      background:value?"rgba(128,64,176,0.08)":T.bgCard,border:`1px solid ${value?"#7E62A8":T.border}`}}>
       <div style={{width:34,height:18,borderRadius:9,flexShrink:0,marginTop:2,
         background:value?T.purple:T.border,transition:"background 0.2s",position:"relative"}}>
         <div style={{position:"absolute",top:2,left:value?16:2,width:14,height:14,borderRadius:"50%",
-          background:value?"#c0a0f0":T.textMid,transition:"left 0.2s"}}/>
+          background:value?"#5E4489":T.textMid,transition:"left 0.2s"}}/>
       </div>
       <div>
-        <div style={{fontSize:13,color:value?"#b080e0":T.textMid,marginBottom:2}}>{label}</div>
-        <div style={{fontSize:11,color:T.textDim,lineHeight:1.5}}>{desc}</div>
+        <div style={{fontSize:14,color:value?"#5E4489":T.textMid,marginBottom:2}}>{label}</div>
+        <div style={{fontSize:12.5,color:T.textDim,lineHeight:1.5}}>{desc}</div>
       </div>
     </div>
   );
@@ -785,8 +787,8 @@ function Toggle({value,onChange,label,desc}){
 function SectionHeader({title,sub}){
   return(
     <div style={{marginBottom:32}}>
-      <h2 style={{margin:"0 0 6px",fontSize:"clamp(20px,3.5vw,30px)",fontWeight:300,color:T.text,letterSpacing:"-0.01em"}}>{title}</h2>
-      {sub&&<p style={{margin:0,color:T.textMid,fontSize:13}}>{sub}</p>}
+      <h2 style={{margin:"0 0 6px",fontSize:"clamp(24px,3.5vw,34px)",fontWeight:800,color:T.text,letterSpacing:"-0.03em"}}>{title}</h2>
+      {sub&&<p style={{margin:0,color:T.textMid,fontSize:15}}>{sub}</p>}
     </div>
   );
 }
@@ -794,10 +796,10 @@ function GoldBtn({children,onClick,full,disabled}){
   const [h,setH]=useState(false);
   return(
     <button onClick={disabled?undefined:onClick} disabled={disabled} onMouseEnter={()=>setH(true)} onMouseLeave={()=>setH(false)}
-      style={{padding:"11px 24px",borderRadius:7,fontSize:13,fontFamily:"inherit",cursor:disabled?"default":"pointer",opacity:disabled?0.6:1,
-        fontWeight:600,letterSpacing:"0.04em",transition:"all 0.15s",width:full?"100%":"auto",
-        background:`linear-gradient(135deg,${h&&!disabled?T.goldLight:T.gold},${T.goldLight})`,
-        border:"none",color:"#050608"}}>
+      style={{padding:"13px 26px",borderRadius:10,fontSize:15,fontFamily:"inherit",cursor:disabled?"default":"pointer",opacity:disabled?0.6:1,
+        fontWeight:700,letterSpacing:"-0.005em",transition:"background 0.15s",width:full?"100%":"auto",
+        background:h&&!disabled?T.goldLight:T.gold,
+        border:"none",color:"#FFFFFF"}}>
       {children}
     </button>
   );
@@ -806,9 +808,9 @@ function OutlineBtn({children,onClick}){
   const [h,setH]=useState(false);
   return(
     <button onClick={onClick} onMouseEnter={()=>setH(true)} onMouseLeave={()=>setH(false)}
-      style={{padding:"11px 24px",borderRadius:7,fontSize:13,fontFamily:"inherit",cursor:"pointer",
-        fontWeight:400,letterSpacing:"0.04em",transition:"all 0.15s",
-        background:"transparent",border:`1px solid ${h?T.goldDim:T.border}`,color:h?T.textMid:T.textDim}}>
+      style={{padding:"13px 26px",borderRadius:10,fontSize:15,fontFamily:"inherit",cursor:"pointer",
+        fontWeight:700,letterSpacing:"-0.005em",transition:"border-color 0.15s",
+        background:"#FFFFFF",border:`1px solid ${h?T.text:T.borderHover}`,color:T.text}}>
       {children}
     </button>
   );
@@ -853,23 +855,23 @@ function SaleReviewCTA({source="calculator"}){
 
   if(sent) return(
     <div style={{marginTop:16,padding:"18px 20px",background:"rgba(74,144,96,0.08)",border:"1px solid rgba(74,144,96,0.35)",borderRadius:10}}>
-      <p style={{fontSize:13,fontWeight:600,color:T.green,margin:"0 0 6px"}}>{"✓ Request received"}</p>
-      <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,margin:0}}>
+      <p style={{fontSize:14,fontWeight:600,color:T.green,margin:"0 0 6px"}}>{"✓ Request received"}</p>
+      <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,margin:0}}>
         {"Thank you — I'll follow up by email within 2 business days with next steps and a flat-fee quote. No obligation."}
       </p>
     </div>
   );
 
   return(
-    <div style={{marginTop:18,padding:"20px 22px",background:"linear-gradient(180deg, rgba(200,169,110,0.07), rgba(200,169,110,0.02))",
+    <div style={{marginTop:18,padding:"20px 22px",background:"linear-gradient(180deg, rgba(30,91,71,0.07), rgba(30,91,71,0.02))",
       border:"1px solid "+T.goldDim,borderRadius:10}}>
-      <p style={{fontSize:10,color:T.gold,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",margin:"0 0 8px"}}>
+      <p style={{fontSize:11.5,color:T.gold,fontWeight:700,letterSpacing:"0.005em",textTransform:"none",margin:"0 0 8px"}}>
         {"Want your real numbers?"}
       </p>
       <p style={{fontSize:14,color:T.text,fontWeight:500,lineHeight:1.6,margin:"0 0 8px"}}>
         {"This estimate uses general assumptions. Your actual recapture, NIIT exposure, and 1031 / cost-seg options depend on your specific basis and depreciation history."}
       </p>
-      <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,margin:"0 0 14px"}}>
+      <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,margin:"0 0 14px"}}>
         {"I'll run your actual numbers — "}
         <strong style={{color:T.gold}}>{"flat $250–400, fully async by email, no calls."}</strong>
         {" You get a clear written estimate to bring to your CPA, or to decide with. — Thao Nguyen, CPA"}
@@ -896,12 +898,12 @@ function SaleReviewCTA({source="calculator"}){
             <Textarea value={f.notes} onChange={v=>set("notes",v)} rows={3}
               placeholder="1031 plans, multiple properties, primary-residence years, etc."/>
           </Fld>
-          {err&&<p style={{fontSize:11,color:T.red,margin:"0 0 10px"}}>{err}</p>}
+          {err&&<p style={{fontSize:12.5,color:T.red,margin:"0 0 10px"}}>{err}</p>}
           <div style={{display:"flex",gap:10,alignItems:"center"}}>
             <GoldBtn onClick={submit} disabled={busy}>{busy?"Sending…":"Send request"}</GoldBtn>
             <Btn ghost small onClick={()=>setOpen(false)}>{"Cancel"}</Btn>
           </div>
-          <p style={{fontSize:10,color:T.textDim,lineHeight:1.6,marginTop:12,marginBottom:0}}>
+          <p style={{fontSize:11.5,color:T.textDim,lineHeight:1.6,marginTop:12,marginBottom:0}}>
             {"No obligation. Sending this does not create a CPA–client relationship; engagement begins only after a signed engagement letter."}
           </p>
         </div>
@@ -1003,10 +1005,10 @@ function UnderpaymentCalc({lang}){
     step3title:L==="vi"?"Thuế Năm Trước":L==="es"?"Impuesto del Año Anterior":"Prior Year Tax",
     step4title:L==="vi"?"Bạn Đã Nộp Bao Nhiêu?":L==="es"?"¿Cuánto Ha Pagado Ya?":"What Have You Paid So Far?",
     incomeTypes:[
-      {v:"self",  icon:"💼",l:L==="vi"?"Tự kinh doanh / 1099":L==="es"?"Autónomo / 1099":"Self-employed / 1099",       desc:L==="vi"?"Freelancer, nail tech, môi giới, chủ doanh nghiệp":L==="es"?"Freelancer, contratista, dueño de negocio":"Freelancer, contractor, business owner"},
-      {v:"both",  icon:"🏢",l:L==="vi"?"W-2 + Thu nhập phụ":L==="es"?"W-2 + Ingresos adicionales":"W-2 job + side income",  desc:L==="vi"?"Có lương + thu nhập 1099 hoặc kinh doanh thêm":L==="es"?"Salario más ingresos 1099 adicionales":"Have a salary plus 1099 or freelance income"},
-      {v:"landlord",icon:"🏠",l:L==="vi"?"Chủ nhà cho thuê":L==="es"?"Propietario de alquiler":"Rental property owner",    desc:L==="vi"?"Thu nhập từ bất động sản cho thuê":L==="es"?"Ingresos de propiedades en alquiler":"Income from rental properties"},
-      {v:"mixed",  icon:"📊",l:L==="vi"?"Kết hợp nhiều loại":L==="es"?"Múltiples fuentes":"Multiple income types",        desc:L==="vi"?"W-2 + tự kinh doanh + cho thuê":L==="es"?"W-2 + autónomo + alquiler":"W-2 + self-employment + rental"},
+      {v:"self",  icon:"",l:L==="vi"?"Tự kinh doanh / 1099":L==="es"?"Autónomo / 1099":"Self-employed / 1099",       desc:L==="vi"?"Freelancer, nail tech, môi giới, chủ doanh nghiệp":L==="es"?"Freelancer, contratista, dueño de negocio":"Freelancer, contractor, business owner"},
+      {v:"both",  icon:"",l:L==="vi"?"W-2 + Thu nhập phụ":L==="es"?"W-2 + Ingresos adicionales":"W-2 job + side income",  desc:L==="vi"?"Có lương + thu nhập 1099 hoặc kinh doanh thêm":L==="es"?"Salario más ingresos 1099 adicionales":"Have a salary plus 1099 or freelance income"},
+      {v:"landlord",icon:"",l:L==="vi"?"Chủ nhà cho thuê":L==="es"?"Propietario de alquiler":"Rental property owner",    desc:L==="vi"?"Thu nhập từ bất động sản cho thuê":L==="es"?"Ingresos de propiedades en alquiler":"Income from rental properties"},
+      {v:"mixed",  icon:"",l:L==="vi"?"Kết hợp nhiều loại":L==="es"?"Múltiples fuentes":"Multiple income types",        desc:L==="vi"?"W-2 + tự kinh doanh + cho thuê":L==="es"?"W-2 + autónomo + alquiler":"W-2 + self-employment + rental"},
     ],
     FS:[
       {value:"single",label:L==="vi"?"Độc thân":L==="es"?"Soltero/a":"Single"},
@@ -1076,15 +1078,15 @@ function UnderpaymentCalc({lang}){
   return(
     <div style={{maxWidth:600,margin:"0 auto"}}>
       <div style={{marginBottom:16}}>
-        <h3 style={{margin:"0 0 4px",fontSize:15,fontWeight:400,color:T.gold}}>{TX.title}</h3>
-        <p style={{margin:0,fontSize:12,color:T.textDim}}>{TX.sub}</p>
+        <h3 style={{margin:"0 0 6px",fontSize:22,fontWeight:800,letterSpacing:"-0.02em",color:T.text}}>{TX.title}</h3>
+        <p style={{margin:0,fontSize:13.5,color:T.textDim}}>{TX.sub}</p>
       </div>
       {/* Progress */}
       <div style={{display:"flex",gap:5,marginBottom:20}}>
         {steps.map((st,i)=>{const a=i===step,d=i<step;return(
           <div key={i} style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",gap:3}}>
             <div style={{height:2,width:"100%",borderRadius:1,background:d||a?T.gold:T.border,transition:"background 0.3s"}}/>
-            <span style={{fontSize:8,letterSpacing:"0.06em",textTransform:"uppercase",textAlign:"center",color:a?T.gold:d?T.goldDim:T.textDim,lineHeight:1.3}}>{st}</span>
+            <span style={{fontSize:10,letterSpacing:"0.005em",textTransform:"none",textAlign:"center",color:a?T.gold:d?T.goldDim:T.textDim,lineHeight:1.3}}>{st}</span>
           </div>
         );})}
       </div>
@@ -1097,13 +1099,13 @@ function UnderpaymentCalc({lang}){
           {TX.incomeTypes.map(o=>(
             <button key={o.v} onClick={()=>s("incomeType",o.v)}
               style={{padding:"12px 14px",borderRadius:8,cursor:"pointer",fontFamily:"inherit",textAlign:"left",transition:"all 0.15s",
-                background:inp.incomeType===o.v?"rgba(200,169,110,0.1)":T.bgCard,
+                background:inp.incomeType===o.v?"rgba(30,91,71,0.1)":T.bgCard,
                 border:`1px solid ${inp.incomeType===o.v?T.gold:T.border}`}}>
               <div style={{display:"flex",alignItems:"center",gap:10}}>
                 <span style={{fontSize:18}}>{o.icon}</span>
                 <div>
-                  <div style={{fontSize:13,color:inp.incomeType===o.v?T.gold:T.text,fontWeight:500,marginBottom:1}}>{o.l}</div>
-                  <div style={{fontSize:11,color:T.textDim}}>{o.desc}</div>
+                  <div style={{fontSize:14,color:inp.incomeType===o.v?T.gold:T.text,fontWeight:500,marginBottom:1}}>{o.l}</div>
+                  <div style={{fontSize:12.5,color:T.textDim}}>{o.desc}</div>
                 </div>
               </div>
             </button>
@@ -1125,12 +1127,12 @@ function UnderpaymentCalc({lang}){
         {inp.incomeType==="both"&&(<>
           <CardSub>{L==="vi"?"SE tax chỉ cho thu nhập phụ":L==="es"?"SE tax solo a ingresos adicionales":"SE tax only on side income, not W-2"}</CardSub>
           <div style={{padding:"12px 14px",background:T.bgCard2,border:`1px solid ${T.border}`,borderRadius:8,marginBottom:10}}>
-            <p style={{fontSize:11,color:T.gold,margin:"0 0 8px",fontWeight:600,letterSpacing:"0.06em",textTransform:"uppercase"}}>W-2</p>
+            <p style={{fontSize:12.5,color:T.gold,margin:"0 0 8px",fontWeight:600,letterSpacing:"0.005em",textTransform:"none"}}>W-2</p>
             <Fld label={L==="vi"?"Lương W-2 gộp":L==="es"?"Salario W-2 bruto":"W-2 gross salary"}><Inp value={inp.w2income} onChange={v=>s("w2income",v)} placeholder="0" prefix="$"/></Fld>
             <Fld label={L==="vi"?"Khấu trừ W-2 (Box 2)":L==="es"?"Retención W-2 (Casilla 2)":"W-2 withholding (Box 2)"}><Inp value={inp.w2wh} onChange={v=>s("w2wh",v)} placeholder="0" prefix="$"/></Fld>
           </div>
           <div style={{padding:"12px 14px",background:T.bgCard2,border:`1px solid ${T.border}`,borderRadius:8,marginBottom:10}}>
-            <p style={{fontSize:11,color:T.gold,margin:"0 0 8px",fontWeight:600,letterSpacing:"0.06em",textTransform:"uppercase"}}>{L==="vi"?"Thu nhập phụ / 1099":L==="es"?"Ingresos adicionales / 1099":"Side income / 1099"}</p>
+            <p style={{fontSize:12.5,color:T.gold,margin:"0 0 8px",fontWeight:600,letterSpacing:"0.005em",textTransform:"none"}}>{L==="vi"?"Thu nhập phụ / 1099":L==="es"?"Ingresos adicionales / 1099":"Side income / 1099"}</p>
             <Fld label={L==="vi"?"Thu nhập phụ gộp":L==="es"?"Ingresos adicionales brutos":"Gross side income"}><Inp value={inp.sideIncome} onChange={v=>s("sideIncome",v)} placeholder="0" prefix="$"/></Fld>
             <Fld label={L==="vi"?"Chi phí liên quan":L==="es"?"Gastos relacionados":"Related expenses"} optional optLbl={TX.opt}><Inp value={inp.sideExpenses} onChange={v=>s("sideExpenses",v)} placeholder="0" prefix="$"/></Fld>
           </div>
@@ -1145,29 +1147,29 @@ function UnderpaymentCalc({lang}){
         {inp.incomeType==="mixed"&&(<>
           <CardSub>{L==="vi"?"Nhập tất cả nguồn thu nhập bên dưới":L==="es"?"Ingrese todas sus fuentes de ingresos":"Enter all your income sources below"}</CardSub>
           <div style={{padding:"12px 14px",background:T.bgCard2,border:`1px solid ${T.border}`,borderRadius:8,marginBottom:8}}>
-            <p style={{fontSize:11,color:T.gold,margin:"0 0 8px",fontWeight:600,letterSpacing:"0.06em",textTransform:"uppercase"}}>W-2</p>
+            <p style={{fontSize:12.5,color:T.gold,margin:"0 0 8px",fontWeight:600,letterSpacing:"0.005em",textTransform:"none"}}>W-2</p>
             <Fld label={L==="vi"?"Thu nhập W-2":L==="es"?"Ingreso W-2":"W-2 income"} optional optLbl={TX.opt}><Inp value={inp.w2mixed} onChange={v=>s("w2mixed",v)} placeholder="0" prefix="$"/></Fld>
             <Fld label={L==="vi"?"Khấu trừ W-2":L==="es"?"Retención W-2":"W-2 withholding"} optional optLbl={TX.opt}><Inp value={inp.w2whMixed} onChange={v=>s("w2whMixed",v)} placeholder="0" prefix="$"/></Fld>
           </div>
           <div style={{padding:"12px 14px",background:T.bgCard2,border:`1px solid ${T.border}`,borderRadius:8,marginBottom:8}}>
-            <p style={{fontSize:11,color:T.gold,margin:"0 0 8px",fontWeight:600,letterSpacing:"0.06em",textTransform:"uppercase"}}>{L==="vi"?"Tự kinh doanh":L==="es"?"Autónomo":"Self-employment"}</p>
+            <p style={{fontSize:12.5,color:T.gold,margin:"0 0 8px",fontWeight:600,letterSpacing:"0.005em",textTransform:"none"}}>{L==="vi"?"Tự kinh doanh":L==="es"?"Autónomo":"Self-employment"}</p>
             <Fld label={L==="vi"?"Thu nhập gộp":L==="es"?"Ingresos brutos":"Gross income"} optional optLbl={TX.opt}><Inp value={inp.selfMixed} onChange={v=>s("selfMixed",v)} placeholder="0" prefix="$"/></Fld>
             <Fld label={L==="vi"?"Chi phí":L==="es"?"Gastos":"Expenses"} optional optLbl={TX.opt}><Inp value={inp.selfExpMixed} onChange={v=>s("selfExpMixed",v)} placeholder="0" prefix="$"/></Fld>
           </div>
           <div style={{padding:"12px 14px",background:T.bgCard2,border:`1px solid ${T.border}`,borderRadius:8,marginBottom:8}}>
-            <p style={{fontSize:11,color:T.gold,margin:"0 0 8px",fontWeight:600,letterSpacing:"0.06em",textTransform:"uppercase"}}>{L==="vi"?"Thu nhập cho thuê (ròng)":L==="es"?"Alquiler (neto)":"Rental (net)"}</p>
+            <p style={{fontSize:12.5,color:T.gold,margin:"0 0 8px",fontWeight:600,letterSpacing:"0.005em",textTransform:"none"}}>{L==="vi"?"Thu nhập cho thuê (ròng)":L==="es"?"Alquiler (neto)":"Rental (net)"}</p>
             <Fld label={L==="vi"?"Thu nhập cho thuê ròng":L==="es"?"Ingreso neto de alquiler":"Net rental income"} optional optLbl={TX.opt}><Inp value={inp.rentalMixed} onChange={v=>s("rentalMixed",v)} placeholder="0" prefix="$"/></Fld>
           </div>
           <div style={{padding:"12px 14px",background:T.bgCard2,border:`1px solid ${T.border}`,borderRadius:8,marginBottom:8}}>
-            <p style={{fontSize:11,color:T.gold,margin:"0 0 8px",fontWeight:600,letterSpacing:"0.06em",textTransform:"uppercase"}}>{L==="vi"?"Thu nhập đầu tư":L==="es"?"Ingresos de inversión":"Investment income"}</p>
-            <p style={{fontSize:10,color:T.textDim,margin:"0 0 10px",fontStyle:"italic"}}>{L==="vi"?"Không có SE tax cho các loại thu nhập này":L==="es"?"Sin SE tax para estos ingresos":"No SE tax on these income types"}</p>
+            <p style={{fontSize:12.5,color:T.gold,margin:"0 0 8px",fontWeight:600,letterSpacing:"0.005em",textTransform:"none"}}>{L==="vi"?"Thu nhập đầu tư":L==="es"?"Ingresos de inversión":"Investment income"}</p>
+            <p style={{fontSize:11.5,color:T.textDim,margin:"0 0 10px",fontStyle:"normal"}}>{L==="vi"?"Không có SE tax cho các loại thu nhập này":L==="es"?"Sin SE tax para estos ingresos":"No SE tax on these income types"}</p>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
               <Fld label={L==="vi"?"Tiền lãi (Interest)":L==="es"?"Intereses":"Interest income"} hint={L==="vi"?"Tài khoản tiết kiệm, CD, trái phiếu":L==="es"?"Cuentas de ahorro, CD, bonos":"Savings, CDs, bonds"} optional optLbl={TX.opt}><Inp value={inp.interestMixed} onChange={v=>s("interestMixed",v)} placeholder="0" prefix="$"/></Fld>
               <Fld label={L==="vi"?"Cổ tức (Dividends)":L==="es"?"Dividendos":"Dividends"} hint={L==="vi"?"Cổ tức thông thường và đủ điều kiện":L==="es"?"Ordinarios y calificados":"Ordinary and qualified dividends"} optional optLbl={TX.opt}><Inp value={inp.dividendsMixed} onChange={v=>s("dividendsMixed",v)} placeholder="0" prefix="$"/></Fld>
               <Fld label={L==="vi"?"Lợi vốn ngắn hạn":L==="es"?"Ganancias capital C/P":"Short-term cap gains"} hint={L==="vi"?"Giữ 1 năm trở xuống — tính như thu nhập thường":L==="es"?"1 año o menos — tasa ordinaria":"Held 1 year or less — taxed as ordinary income"} optional optLbl={TX.opt}><Inp value={inp.stcgMixed} onChange={v=>s("stcgMixed",v)} placeholder="0" prefix="$"/></Fld>
               <Fld label={L==="vi"?"Lợi vốn dài hạn":L==="es"?"Ganancias capital L/P":"Long-term cap gains"} hint={L==="vi"?"Giữ trên 1 năm — thuế suất 0/15/20%":L==="es"?"Más de 1 año — tasa 0/15/20%":"Held over 1 year — taxed at 0/15/20%"} optional optLbl={TX.opt}><Inp value={inp.ltcgMixed} onChange={v=>s("ltcgMixed",v)} placeholder="0" prefix="$"/></Fld>
             </div>
-            {parse(inp.ltcgMixed)>0&&<IBox tone="purple">{L==="vi"?"Thuế lợi vốn dài hạn ước tính":L==="es"?"Impuesto ganancias L/P estimado":"Est. long-term capital gains tax"}: <strong style={{color:"#c090f0"}}>{fmt(mixedLtcgTax)}</strong> ({L==="vi"?"tỷ lệ ưu đãi — riêng biệt với thuế thu nhập thường":L==="es"?"tasa preferencial — separado del impuesto ordinario":"preferential rate — separate from ordinary income tax"})</IBox>}
+            {parse(inp.ltcgMixed)>0&&<IBox tone="purple">{L==="vi"?"Thuế lợi vốn dài hạn ước tính":L==="es"?"Impuesto ganancias L/P estimado":"Est. long-term capital gains tax"}: <strong style={{color:"#4C3573"}}>{fmt(mixedLtcgTax)}</strong> ({L==="vi"?"tỷ lệ ưu đãi — riêng biệt với thuế thu nhập thường":L==="es"?"tasa preferencial — separado del impuesto ordinario":"preferential rate — separate from ordinary income tax"})</IBox>}
           </div>
           {netIncome>0&&<IBox tone="green">
             {L==="vi"?"Tổng":L==="es"?"Total":"Total"}: <strong>{fmt(netIncome)}</strong>
@@ -1223,8 +1225,8 @@ function UnderpaymentCalc({lang}){
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
             {[{v:false,l:TX.unevenYes},{v:true,l:TX.unevenNo}].map(o=>(
               <button key={String(o.v)} onClick={()=>s("unevenIncome",o.v)}
-                style={{padding:"11px 8px",borderRadius:7,cursor:"pointer",fontFamily:"inherit",fontSize:12,lineHeight:1.4,textAlign:"center",transition:"all 0.15s",
-                  background:inp.unevenIncome===o.v?"rgba(200,169,110,0.1)":T.bgCard,
+                style={{padding:"11px 8px",borderRadius:7,cursor:"pointer",fontFamily:"inherit",fontSize:13.5,lineHeight:1.4,textAlign:"center",transition:"all 0.15s",
+                  background:inp.unevenIncome===o.v?"rgba(30,91,71,0.1)":T.bgCard,
                   border:`1px solid ${inp.unevenIncome===o.v?T.gold:T.border}`,color:inp.unevenIncome===o.v?T.gold:T.textMid}}>
                 {o.l}
               </button>
@@ -1233,7 +1235,7 @@ function UnderpaymentCalc({lang}){
         </Fld>
         {inp.unevenIncome===true&&(
           <div style={{margin:"12px 0",padding:"12px 14px",background:T.bgCard2,border:`1px solid ${T.border}`,borderRadius:8}}>
-            <p style={{fontSize:11,color:T.textMid,margin:"0 0 10px"}}>{L==="vi"?"Thu nhập thực tế từng quý:":L==="es"?"Ingresos reales por trimestre:":"Actual income each quarter:"}</p>
+            <p style={{fontSize:12.5,color:T.textMid,margin:"0 0 10px"}}>{L==="vi"?"Thu nhập thực tế từng quý:":L==="es"?"Ingresos reales por trimestre:":"Actual income each quarter:"}</p>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
               {QQ.map((q,i)=><Fld key={i} label={`${q.l} · ${q.mo}`}><Inp value={inp[`q${i+1}inc`]} onChange={v=>s(`q${i+1}inc`,v)} placeholder="0" prefix="$"/></Fld>)}
             </div>
@@ -1241,7 +1243,7 @@ function UnderpaymentCalc({lang}){
         )}
         {inp.unevenIncome!==null&&(<>
           <Divider/>
-          <p style={{fontSize:11,color:T.textMid,margin:"0 0 10px",fontWeight:500}}>{L==="vi"?"Đã nộp trực tiếp IRS mỗi quý:":L==="es"?"Pagado directamente al IRS por trimestre:":"Direct IRS payments made each quarter:"}</p>
+          <p style={{fontSize:12.5,color:T.textMid,margin:"0 0 10px",fontWeight:500}}>{L==="vi"?"Đã nộp trực tiếp IRS mỗi quý:":L==="es"?"Pagado directamente al IRS por trimestre:":"Direct IRS payments made each quarter:"}</p>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
             {QQ.map((q,i)=><Fld key={i} label={`${q.l} · ${q.due}`} hint={q.past?(L==="vi"?"Đã qua hạn":L==="es"?"Ya venció":"Past due"):(L==="vi"?"Chưa đến hạn":L==="es"?"Próximo":"Upcoming")}><Inp value={inp[`q${i+1}paid`]} onChange={v=>s(`q${i+1}paid`,v)} placeholder="0" prefix="$"/></Fld>)}
           </div>
@@ -1269,44 +1271,44 @@ function UnderpaymentCalc({lang}){
             <div style={{marginBottom:14}}>
               {/* Header */}
               <div style={{marginBottom:10}}>
-                <h4 style={{margin:"0 0 4px",fontSize:13,fontWeight:500,color:T.gold,letterSpacing:"0.06em",textTransform:"uppercase"}}>{L==="vi"?"Hai Lựa Chọn Thanh Toán":L==="es"?"Sus Dos Opciones de Pago":"Your Two Payment Options"}</h4>
-                <p style={{margin:0,fontSize:11,color:T.textDim}}>{L==="vi"?"Chọn cách tiếp cận phù hợp với tình huống của bạn":L==="es"?"Elija el enfoque que mejor se adapte a su situación":"Choose the approach that fits your situation"}</p>
+                <h4 style={{margin:"0 0 4px",fontSize:14,fontWeight:750,color:T.gold,letterSpacing:"0.005em",textTransform:"none"}}>{L==="vi"?"Hai Lựa Chọn Thanh Toán":L==="es"?"Sus Dos Opciones de Pago":"Your Two Payment Options"}</h4>
+                <p style={{margin:0,fontSize:12.5,color:T.textDim}}>{L==="vi"?"Chọn cách tiếp cận phù hợp với tình huống của bạn":L==="es"?"Elija el enfoque que mejor se adapte a su situación":"Choose the approach that fits your situation"}</p>
               </div>
 
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:10}}>
                 {/* Option 1 — Safe Harbor */}
-                <div style={{background:"linear-gradient(135deg,#0a1a0e,#081208)",border:"1px solid #1a4020",borderRadius:10,padding:"16px 14px"}}>
-                  <div style={{fontSize:9,letterSpacing:"0.2em",textTransform:"uppercase",color:"#2a6030",marginBottom:6}}>
+                <div style={{background:"linear-gradient(135deg,#EAF5EE,#FFFFFF)",border:"1px solid #CFE6D8",borderRadius:10,padding:"16px 14px"}}>
+                  <div style={{fontSize:10.5,letterSpacing:"0.005em",textTransform:"none",color:"#23664A",marginBottom:6}}>
                     {L==="vi"?"Lựa Chọn 1":L==="es"?"Opción 1":"Option 1"}
                   </div>
-                  <div style={{fontSize:11,color:T.green,fontWeight:600,marginBottom:8}}>
+                  <div style={{fontSize:12.5,color:T.green,fontWeight:600,marginBottom:8}}>
                     {L==="vi"?"Safe Harbor — Tránh Phạt":L==="es"?"Puerto Seguro — Sin Multa":"Safe Harbor — No Penalty"}
                   </div>
-                  <div style={{fontSize:"clamp(22px,4vw,30px)",color:T.green,fontWeight:300,lineHeight:1,marginBottom:4}}>{fmt(shPerQ)}</div>
-                  <div style={{fontSize:10,color:"#3a7040",marginBottom:10}}>{L==="vi"?"mỗi quý":L==="es"?"por trimestre":"per quarter"}</div>
-                  <div style={{borderTop:"1px solid #1a3020",paddingTop:10}}>
-                    <div style={{fontSize:11,color:"#3a7040",marginBottom:4}}>✓ {L==="vi"?"Không bị phạt IRS":L==="es"?"Sin multa del IRS":"No IRS penalty"}</div>
+                  <div style={{fontSize:"clamp(22px,4vw,30px)",color:T.green,fontWeight:750,lineHeight:1,marginBottom:4}}>{fmt(shPerQ)}</div>
+                  <div style={{fontSize:11.5,color:"#2A7650",marginBottom:10}}>{L==="vi"?"mỗi quý":L==="es"?"por trimestre":"per quarter"}</div>
+                  <div style={{borderTop:"1px solid #DCE2DE",paddingTop:10}}>
+                    <div style={{fontSize:12.5,color:"#2A7650",marginBottom:4}}>✓ {L==="vi"?"Không bị phạt IRS":L==="es"?"Sin multa del IRS":"No IRS penalty"}</div>
                     {balanceDueAtFiling>0&&(
-                      <div style={{fontSize:11,color:T.red,marginBottom:4}}>⚠ {L==="vi"?"Còn nợ khi khai thuế":L==="es"?"Deberá al presentar":"Balance due at filing"}: <strong>{fmt(balanceDueAtFiling)}</strong></div>
+                      <div style={{fontSize:12.5,color:T.red,marginBottom:4}}>⚠ {L==="vi"?"Còn nợ khi khai thuế":L==="es"?"Deberá al presentar":"Balance due at filing"}: <strong>{fmt(balanceDueAtFiling)}</strong></div>
                     )}
-                    {balanceDueAtFiling===0&&<div style={{fontSize:11,color:"#3a7040"}}>✓ {L==="vi"?"Không nợ thêm khi khai thuế":L==="es"?"Sin saldo al presentar":"No balance due at filing"}</div>}
+                    {balanceDueAtFiling===0&&<div style={{fontSize:12.5,color:"#2A7650"}}>✓ {L==="vi"?"Không nợ thêm khi khai thuế":L==="es"?"Sin saldo al presentar":"No balance due at filing"}</div>}
                   </div>
                 </div>
 
                 {/* Option 2 — Actual Estimate */}
-                <div style={{background:"linear-gradient(135deg,#0a100e,#060e0c)",border:`1px solid ${T.goldDim}`,borderRadius:10,padding:"16px 14px"}}>
-                  <div style={{fontSize:9,letterSpacing:"0.2em",textTransform:"uppercase",color:T.goldDim,marginBottom:6}}>
+                <div style={{background:"linear-gradient(135deg,#F2F7F4,#FFFFFF)",border:`1px solid ${T.goldDim}`,borderRadius:10,padding:"16px 14px"}}>
+                  <div style={{fontSize:10.5,letterSpacing:"0.005em",textTransform:"none",color:T.goldDim,marginBottom:6}}>
                     {L==="vi"?"Lựa Chọn 2":L==="es"?"Opción 2":"Option 2"}
                   </div>
-                  <div style={{fontSize:11,color:T.gold,fontWeight:600,marginBottom:8}}>
+                  <div style={{fontSize:12.5,color:T.gold,fontWeight:600,marginBottom:8}}>
                     {L==="vi"?"Ước Tính Thực — Không Bất Ngờ":L==="es"?"Estimado Real — Sin Sorpresas":"Actual Estimate — No Surprises"}
                   </div>
-                  <div style={{fontSize:"clamp(22px,4vw,30px)",color:T.gold,fontWeight:300,lineHeight:1,marginBottom:4}}>{fmt(actualPerQ)}</div>
-                  <div style={{fontSize:10,color:T.goldDim,marginBottom:10}}>{L==="vi"?"mỗi quý":L==="es"?"por trimestre":"per quarter"}</div>
+                  <div style={{fontSize:"clamp(22px,4vw,30px)",color:T.gold,fontWeight:750,lineHeight:1,marginBottom:4}}>{fmt(actualPerQ)}</div>
+                  <div style={{fontSize:11.5,color:T.goldDim,marginBottom:10}}>{L==="vi"?"mỗi quý":L==="es"?"por trimestre":"per quarter"}</div>
                   <div style={{borderTop:`1px solid ${T.goldDim}`,paddingTop:10}}>
-                    <div style={{fontSize:11,color:T.gold,marginBottom:4}}>✓ {L==="vi"?"Không bị phạt IRS":L==="es"?"Sin multa del IRS":"No IRS penalty"}</div>
-                    <div style={{fontSize:11,color:T.green,marginBottom:4}}>✓ {L==="vi"?"Không nợ thêm khi khai thuế":L==="es"?"Sin saldo al presentar":"No surprise balance at filing"}</div>
-                    {overpayIfActual>0&&<div style={{fontSize:11,color:"#3a7040"}}>✓ {L==="vi"?"Hoàn thuế ước tính":L==="es"?"Reembolso estimado":"Est. refund"}: {fmt(overpayIfActual)}</div>}
+                    <div style={{fontSize:12.5,color:T.gold,marginBottom:4}}>✓ {L==="vi"?"Không bị phạt IRS":L==="es"?"Sin multa del IRS":"No IRS penalty"}</div>
+                    <div style={{fontSize:12.5,color:T.green,marginBottom:4}}>✓ {L==="vi"?"Không nợ thêm khi khai thuế":L==="es"?"Sin saldo al presentar":"No surprise balance at filing"}</div>
+                    {overpayIfActual>0&&<div style={{fontSize:12.5,color:"#2A7650"}}>✓ {L==="vi"?"Hoàn thuế ước tính":L==="es"?"Reembolso estimado":"Est. refund"}: {fmt(overpayIfActual)}</div>}
                   </div>
                 </div>
               </div>
@@ -1314,7 +1316,7 @@ function UnderpaymentCalc({lang}){
               {/* Recommendation */}
               {useActual?(
                 <IBox tone="green">
-                  💡 <strong>{L==="vi"?"Gợi ý":L==="es"?"Recomendación":"Recommendation"}:</strong> {L==="vi"?"Hai lựa chọn gần nhau — hãy trả theo ước tính thực tế để tránh bất ngờ khi khai thuế. Chênh lệch chỉ":L==="es"?"Las dos opciones son similares — pague el estimado real para evitar sorpresas. La diferencia es solo":"Both options are close — just pay the actual estimate to avoid any filing surprise. Difference is only"} <strong>{fmt(diff)}/quarter</strong>.
+                  <strong>{L==="vi"?"Gợi ý":L==="es"?"Recomendación":"Recommendation"}:</strong> {L==="vi"?"Hai lựa chọn gần nhau — hãy trả theo ước tính thực tế để tránh bất ngờ khi khai thuế. Chênh lệch chỉ":L==="es"?"Las dos opciones son similares — pague el estimado real para evitar sorpresas. La diferencia es solo":"Both options are close — just pay the actual estimate to avoid any filing surprise. Difference is only"} <strong>{fmt(diff)}/quarter</strong>.
                 </IBox>
               ):balanceDueAtFiling>500?(
                 <IBox tone="red">
@@ -1322,7 +1324,7 @@ function UnderpaymentCalc({lang}){
                 </IBox>
               ):(
                 <IBox>
-                  💡 {L==="vi"?"Cả hai lựa chọn đều hợp lệ. Safe harbor đảm bảo không bị phạt. Ước tính thực tế đảm bảo không bất ngờ khi khai thuế.":L==="es"?"Ambas opciones son válidas. El puerto seguro garantiza sin multa. El estimado real garantiza sin sorpresa al presentar.":"Both options are valid. Safe harbor guarantees no penalty. Actual estimate guarantees no filing surprise."}
+                  {L==="vi"?"Cả hai lựa chọn đều hợp lệ. Safe harbor đảm bảo không bị phạt. Ước tính thực tế đảm bảo không bất ngờ khi khai thuế.":L==="es"?"Ambas opciones son válidas. El puerto seguro garantiza sin multa. El estimado real garantiza sin sorpresa al presentar.":"Both options are valid. Safe harbor guarantees no penalty. Actual estimate guarantees no filing surprise."}
                 </IBox>
               )}
             </div>
@@ -1331,16 +1333,16 @@ function UnderpaymentCalc({lang}){
 
         {/* ── NEXT PAYMENT DUE ── */}
         {res.nextQ&&res.nextQ.shortfall>0?(
-          <div style={{background:"linear-gradient(135deg,#0d1a08,#0a1505)",border:"1px solid #1a4020",borderRadius:12,padding:"20px",textAlign:"center",marginBottom:12}}>
-            <div style={{fontSize:9,letterSpacing:"0.3em",textTransform:"uppercase",color:"#2a6030",marginBottom:6}}>{L==="vi"?"Thanh Toán Safe Harbor Tiếp Theo":L==="es"?"Próximo Pago Puerto Seguro":"Next Safe Harbor Payment"}</div>
-            <div style={{fontSize:"clamp(32px,6vw,48px)",fontWeight:300,color:T.green,letterSpacing:"-0.02em",lineHeight:1}}>{fmt(res.nextQ.shortfall)}</div>
-            <div style={{fontSize:12,color:"#3a8050",marginTop:6}}>{L==="vi"?"đến hạn":L==="es"?"vence":"due by"} <strong style={{color:T.gold}}>{res.nextQ.due}</strong></div>
-            {res.catchUp>0&&<div style={{fontSize:10,color:"#5a7050",marginTop:4}}>({L==="vi"?"gồm bù đắp quý trước":"includes catch-up"}: {fmt(res.catchUp)})</div>}
+          <div style={{background:"linear-gradient(135deg,#F2F7F4,#FFFFFF)",border:"1px solid #CFE6D8",borderRadius:12,padding:"20px",textAlign:"center",marginBottom:12}}>
+            <div style={{fontSize:10.5,letterSpacing:"0.005em",textTransform:"none",color:"#23664A",marginBottom:6}}>{L==="vi"?"Thanh Toán Safe Harbor Tiếp Theo":L==="es"?"Próximo Pago Puerto Seguro":"Next Safe Harbor Payment"}</div>
+            <div style={{fontSize:"clamp(32px,6vw,48px)",fontWeight:750,color:T.green,letterSpacing:"-0.02em",lineHeight:1}}>{fmt(res.nextQ.shortfall)}</div>
+            <div style={{fontSize:13.5,color:"#2A7650",marginTop:6}}>{L==="vi"?"đến hạn":L==="es"?"vence":"due by"} <strong style={{color:T.gold}}>{res.nextQ.due}</strong></div>
+            {res.catchUp>0&&<div style={{fontSize:11.5,color:"#4E6B50",marginTop:4}}>({L==="vi"?"gồm bù đắp quý trước":"includes catch-up"}: {fmt(res.catchUp)})</div>}
           </div>
         ):(
-          <div style={{background:T.greenBg,border:"1px solid #1a4020",borderRadius:12,padding:"16px",textAlign:"center",marginBottom:12}}>
+          <div style={{background:T.greenBg,border:"1px solid #CFE6D8",borderRadius:12,padding:"16px",textAlign:"center",marginBottom:12}}>
             <div style={{fontSize:18,marginBottom:4}}>✓</div>
-            <div style={{fontSize:13,fontWeight:500,color:T.green}}>{L==="vi"?"Safe harbor đã được thanh toán đầy đủ!":L==="es"?"¡Puerto seguro completamente pagado!":"Safe harbor fully paid!"}</div>
+            <div style={{fontSize:14,fontWeight:500,color:T.green}}>{L==="vi"?"Safe harbor đã được thanh toán đầy đủ!":L==="es"?"¡Puerto seguro completamente pagado!":"Safe harbor fully paid!"}</div>
           </div>
         )}
 
@@ -1353,8 +1355,8 @@ function UnderpaymentCalc({lang}){
             {l:L==="vi"?"Tiền Phạt":L==="es"?"Multa":"Est. Penalty",v:fmt(res.totalPenalty),hi:res.totalPenalty>0},
           ].map((it,i)=>(
             <div key={i} style={{background:T.bgCard,border:`1px solid ${it.hi?T.goldDim:it.gold?T.goldDim:T.border}`,borderRadius:8,padding:"10px 10px"}}>
-              <div style={{fontSize:8,color:T.textDim,letterSpacing:"0.06em",textTransform:"uppercase",marginBottom:3,lineHeight:1.3}}>{it.l}</div>
-              <div style={{fontSize:14,color:it.hi?T.red:it.gold?T.gold:T.text,fontWeight:300}}>{it.v}</div>
+              <div style={{fontSize:10,color:T.textDim,letterSpacing:"0.005em",textTransform:"none",marginBottom:3,lineHeight:1.3}}>{it.l}</div>
+              <div style={{fontSize:14,color:it.hi?T.red:it.gold?T.gold:T.text,fontWeight:750}}>{it.v}</div>
             </div>
           ))}
         </div>
@@ -1363,7 +1365,7 @@ function UnderpaymentCalc({lang}){
         <Card>
           <CardTitle>{L==="vi"?"Chi Tiết Từng Quý":L==="es"?"Por Trimestre":"Quarter Breakdown"}</CardTitle>
           <div style={{overflowX:"auto",marginTop:8}}>
-            <table style={{width:"100%",borderCollapse:"collapse",fontSize:11,minWidth:480}}>
+            <table style={{width:"100%",borderCollapse:"collapse",fontSize:12.5,minWidth:480}}>
               <thead><tr style={{borderBottom:`1px solid ${T.border}`}}>
                 {[L==="vi"?"Quý":"Qtr",
                   L==="vi"?"Đáo Hạn":"Due",
@@ -1373,7 +1375,7 @@ function UnderpaymentCalc({lang}){
                   L==="vi"?"Đã Nộp":"Paid",
                   L==="vi"?"Còn Thiếu (SH)":"Still Owe (SH)",
                   ""].map((h,i)=>(
-                  <th key={i} style={{textAlign:"left",padding:"5px 4px 5px 0",color:T.textDim,fontWeight:400,fontSize:8,letterSpacing:"0.06em",textTransform:"uppercase",whiteSpace:"nowrap"}}>{h}</th>
+                  <th key={i} style={{textAlign:"left",padding:"5px 4px 5px 0",color:T.textDim,fontWeight:400,fontSize:10,letterSpacing:"0.005em",textTransform:"none",whiteSpace:"nowrap"}}>{h}</th>
                 ))}
               </tr></thead>
               <tbody>
@@ -1384,11 +1386,11 @@ function UnderpaymentCalc({lang}){
                       <td style={{padding:"8px 4px 8px 0",color:T.gold,fontWeight:500}}>{q.l}</td>
                       <td style={{padding:"8px 4px 8px 0",color:T.textMid,whiteSpace:"nowrap"}}>{q.due}</td>
                       <td style={{padding:"8px 4px 8px 0",color:T.green}}>{fmt(q.required)}</td>
-                      <td style={{padding:"8px 4px 8px 0",color:T.gold,fontStyle:"italic"}}>{res.totalTax>0?fmt(actualReq):"—"}</td>
+                      <td style={{padding:"8px 4px 8px 0",color:T.gold,fontStyle:"normal"}}>{res.totalTax>0?fmt(actualReq):"—"}</td>
                       <td style={{padding:"8px 4px 8px 0",color:T.textMid}}>{fmt(q.whCredit)}</td>
                       <td style={{padding:"8px 4px 8px 0",color:T.textMid}}>{fmt(q.paid)}</td>
                       <td style={{padding:"8px 4px 8px 0",color:q.shortfall>0?T.red:T.green,fontWeight:q.shortfall>0?600:400}}>{q.shortfall>0?fmt(q.shortfall):"$0 ✓"}</td>
-                      <td style={{padding:"8px 4px 8px 0",color:!q.past?T.textDim:q.shortfall>0?T.red:T.green,fontSize:11}}>{!q.past?"→":q.shortfall>0?"⚠":"✓"}</td>
+                      <td style={{padding:"8px 4px 8px 0",color:!q.past?T.textDim:q.shortfall>0?T.red:T.green,fontSize:12.5}}>{!q.past?"→":q.shortfall>0?"⚠":"✓"}</td>
                     </tr>
                   );
                 })}
@@ -1403,30 +1405,30 @@ function UnderpaymentCalc({lang}){
           <CardTitle>{L==="vi"?"Kế Hoạch Thanh Toán":L==="es"?"Plan de Pagos":"Payment Plan"}</CardTitle>
           <div style={{display:"flex",flexDirection:"column",gap:8,marginTop:8}}>
             {res.quarters.filter(q=>!q.past&&q.shortfall>0).length===0
-              ? <div style={{fontSize:13,color:T.green}}>✓ {L==="vi"?"Safe harbor đã đủ cho tất cả quý còn lại!":L==="es"?"¡Puerto seguro cubierto para todos los trimestres!":"Safe harbor covered for all remaining quarters!"}</div>
+              ? <div style={{fontSize:14,color:T.green}}>✓ {L==="vi"?"Safe harbor đã đủ cho tất cả quý còn lại!":L==="es"?"¡Puerto seguro cubierto para todos los trimestres!":"Safe harbor covered for all remaining quarters!"}</div>
               : res.quarters.map((q,i)=>{
                   if(q.shortfall===0&&q.past)return null;
                   const actualReq=res.totalTax>0?res.totalTax/4:0;
                   const actualShortfall=Math.max(0,actualReq-q.paid-q.whCredit);
                   return(
-                    <div key={i} style={{borderRadius:8,border:`1px solid ${q.past&&q.shortfall>0?"#3a1a0a":q.shortfall>0?"#1a4020":T.border}`,overflow:"hidden",opacity:q.shortfall===0&&!q.past?0.6:1}}>
+                    <div key={i} style={{borderRadius:8,border:`1px solid ${q.past&&q.shortfall>0?"#F0CFC3":q.shortfall>0?"#CFE6D8":T.border}`,overflow:"hidden",opacity:q.shortfall===0&&!q.past?0.6:1}}>
                       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 14px",
                         background:q.past&&q.shortfall>0?T.redBg:q.shortfall>0?T.greenBg:T.bgCard2}}>
                         <div>
-                          <div style={{fontSize:13,color:T.text,fontWeight:500}}>{q.l} · {q.due}</div>
-                          <div style={{fontSize:10,color:T.textMid,marginTop:1}}>
+                          <div style={{fontSize:14,color:T.text,fontWeight:500}}>{q.l} · {q.due}</div>
+                          <div style={{fontSize:11.5,color:T.textMid,marginTop:1}}>
                             {q.past&&q.shortfall>0?(L==="vi"?"Đã quá hạn":"Past due"):q.shortfall===0?(L==="vi"?"Đã đủ":"Covered"):(L==="vi"?"Sắp đến hạn":"Upcoming")}
                           </div>
                         </div>
                         <div style={{textAlign:"right"}}>
-                          <div style={{fontSize:10,color:T.textDim,marginBottom:2}}>{L==="vi"?"Safe Harbor":L==="es"?"Safe Harbor":"Safe Harbor"}</div>
+                          <div style={{fontSize:11.5,color:T.textDim,marginBottom:2}}>{L==="vi"?"Safe Harbor":L==="es"?"Safe Harbor":"Safe Harbor"}</div>
                           <div style={{fontSize:16,color:q.shortfall>0?T.green:T.textDim,fontWeight:600}}>{q.shortfall>0?fmt(q.shortfall):"✓"}</div>
                         </div>
                       </div>
                       {res.totalTax>0&&actualShortfall!==q.shortfall&&(
                         <div style={{padding:"8px 14px",background:T.bgCard2,borderTop:`1px solid ${T.border}`,display:"flex",justifyContent:"space-between",alignItems:"center"}}>
-                          <span style={{fontSize:10,color:T.textMid}}>{L==="vi"?"Ước tính thực tế (tránh bất ngờ khi khai thuế)":L==="es"?"Estimado real (evitar sorpresa al presentar)":"Actual estimate (avoid filing surprise)"}</span>
-                          <span style={{fontSize:13,color:T.gold,fontWeight:600}}>{actualShortfall>0?fmt(actualShortfall):"✓"}</span>
+                          <span style={{fontSize:11.5,color:T.textMid}}>{L==="vi"?"Ước tính thực tế (tránh bất ngờ khi khai thuế)":L==="es"?"Estimado real (evitar sorpresa al presentar)":"Actual estimate (avoid filing surprise)"}</span>
+                          <span style={{fontSize:14,color:T.gold,fontWeight:600}}>{actualShortfall>0?fmt(actualShortfall):"✓"}</span>
                         </div>
                       )}
                     </div>
@@ -1434,12 +1436,12 @@ function UnderpaymentCalc({lang}){
                 })
             }
           </div>
-          <div style={{marginTop:10,padding:"10px 14px",background:T.bgCard2,borderRadius:7,fontSize:12,color:T.textMid,lineHeight:1.6}}>
-            💡 <strong style={{color:T.gold}}>irs.gov/payments</strong> → {L==="vi"?"chọn 'Estimated Tax'":L==="es"?"seleccione 'Estimated Tax'":"select 'Estimated Tax'"} → {L==="vi"?"nhập số tiền bạn chọn ở trên":L==="es"?"ingrese el monto que eligió":"enter whichever amount you choose above"}
+          <div style={{marginTop:10,padding:"10px 14px",background:T.bgCard2,borderRadius:7,fontSize:13.5,color:T.textMid,lineHeight:1.6}}>
+            <strong style={{color:T.gold}}>irs.gov/payments</strong> → {L==="vi"?"chọn 'Estimated Tax'":L==="es"?"seleccione 'Estimated Tax'":"select 'Estimated Tax'"} → {L==="vi"?"nhập số tiền bạn chọn ở trên":L==="es"?"ingrese el monto que eligió":"enter whichever amount you choose above"}
           </div>
         </Card>
 
-        <p style={{fontSize:10,color:T.textDim,textAlign:"center",lineHeight:1.6,marginTop:10}}>{TX.disc}</p>
+        <p style={{fontSize:11.5,color:T.textDim,textAlign:"center",lineHeight:1.6,marginTop:10}}>{TX.disc}</p>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:12}}>
           <Btn ghost small onClick={()=>{setStep(3);setRes(null);}}>{L==="vi"?"← Điều chỉnh":L==="es"?"← Ajustar":"← Adjust numbers"}</Btn>
           <Btn ghost small onClick={()=>{setStep(0);setRes(null);setInp({incomeType:"self",fs:"single",gross:"",expenses:"",w2income:"",w2wh:"",sideIncome:"",sideExpenses:"",rentalIncome:"",rentalExpenses:"",w2mixed:"",w2whMixed:"",selfMixed:"",selfExpMixed:"",rentalMixed:"",interestMixed:"",dividendsMixed:"",stcgMixed:"",ltcgMixed:"",skipCurrentYear:false,priorTax:"",priorAGI:"",unevenIncome:null,q1inc:"",q2inc:"",q3inc:"",q4inc:"",q1paid:"",q2paid:"",q3paid:"",q4paid:""});}}>{TX.again}</Btn>
@@ -1452,7 +1454,7 @@ function UnderpaymentCalc({lang}){
 function UnderpaymentSEOBlock(){
   return(
     <div style={{maxWidth:800,margin:"40px auto 0",padding:"0 20px 40px"}}>
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,marginBottom:16,borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,marginBottom:16,borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"How IRS Underpayment Penalties Work"}
       </h2>
       {[
@@ -1465,7 +1467,7 @@ function UnderpaymentSEOBlock(){
       ].map((p,i)=>(
         <p key={i} style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:14}}>{p}</p>
       ))}
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"Frequently Asked Questions"}
       </h2>
       {[
@@ -1484,25 +1486,25 @@ function UnderpaymentSEOBlock(){
       ].map((f,i)=>(
         <div key={i} style={{marginBottom:20,padding:"16px",background:T.bgCard,borderRadius:8,border:"1px solid "+T.border}}>
           <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{f.q}</p>
-          <p style={{fontSize:13,color:T.textMid,lineHeight:1.7,margin:0}}>{f.a}</p>
+          <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,margin:0}}>{f.a}</p>
         </div>
       ))}
       <div style={{marginTop:32,padding:"20px 24px",background:T.bgCard,borderRadius:8,border:"1px solid "+T.border}}>
-        <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{"Why These Calculations Matter"}</p>
-        <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,margin:"0 0 10px"}}>{"Tax calculators provide estimates only. Actual tax results depend on your filing status, income, depreciation history, passive activity limitations, state tax rules, and other factors specific to your situation."}</p>
-        <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,margin:0}}>{"RealtyTaxTools was built by a licensed CPA to help investors understand common real estate tax calculations using IRS rules and publicly available guidance. For complex transactions — including cost segregation studies, 1031 exchanges, depreciation recapture planning, or large property sales — consult a qualified tax professional."}</p>
+        <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{"Why These Calculations Matter"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,margin:"0 0 10px"}}>{"Tax calculators provide estimates only. Actual tax results depend on your filing status, income, depreciation history, passive activity limitations, state tax rules, and other factors specific to your situation."}</p>
+        <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,margin:0}}>{"RealtyTaxTools was built by a licensed CPA to help investors understand common real estate tax calculations using IRS rules and publicly available guidance. For complex transactions — including cost segregation studies, 1031 exchanges, depreciation recapture planning, or large property sales — consult a qualified tax professional."}</p>
       </div>
 
-      <div style={{padding:"14px 18px",background:"rgba(74,111,168,0.08)",border:"1px solid #2a3848",borderRadius:8,marginBottom:16}}>
-        <p style={{fontSize:12,fontWeight:600,color:"#6a9fd8",margin:"0 0 6px"}}>{"⚠ CPA Note"}</p>
-        <p style={{fontSize:12,color:T.textMid,margin:0,lineHeight:1.7}}>{"Underpayment penalty calculations depend on your quarterly payment dates and amounts. The safe harbor rules (90% current year / 110% prior year for AGI over $150K) eliminate the penalty entirely when met. If you received a large unexpected gain — from a property sale, bonus, or other income — increasing your W-2 withholding before year-end may eliminate penalties for earlier quarters. Consult a licensed CPA for penalty waiver options."}</p>
+      <div style={{padding:"14px 18px",background:"rgba(74,111,168,0.08)",border:"1px solid #CFD8D3",borderRadius:8,marginBottom:16}}>
+        <p style={{fontSize:13.5,fontWeight:600,color:"#2D5B8A",margin:"0 0 6px"}}>{"⚠ CPA Note"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,margin:0,lineHeight:1.7}}>{"Underpayment penalty calculations depend on your quarterly payment dates and amounts. The safe harbor rules (90% current year / 110% prior year for AGI over $150K) eliminate the penalty entirely when met. If you received a large unexpected gain — from a property sale, bonus, or other income — increasing your W-2 withholding before year-end may eliminate penalties for earlier quarters. Consult a licensed CPA for penalty waiver options."}</p>
       </div>
-      <div style={{padding:"12px 16px",background:"rgba(200,169,110,0.05)",border:"1px solid "+T.border,borderRadius:8,marginBottom:16}}>
-        <p style={{fontSize:12,fontWeight:600,color:T.gold,margin:"0 0 6px"}}>{"Why This Matters"}</p>
-        <p style={{fontSize:12,color:T.textMid,margin:0,lineHeight:1.7}}>{"Real estate investors are particularly vulnerable to underpayment penalties because rental income, capital gains, and depreciation recapture have no automatic withholding. Running this estimate before each quarterly deadline — and adjusting payments proactively — can prevent a penalty that is entirely avoidable with proper planning."}</p>
+      <div style={{padding:"12px 16px",background:"rgba(30,91,71,0.05)",border:"1px solid "+T.border,borderRadius:8,marginBottom:16}}>
+        <p style={{fontSize:13.5,fontWeight:600,color:T.gold,margin:"0 0 6px"}}>{"Why This Matters"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,margin:0,lineHeight:1.7}}>{"Real estate investors are particularly vulnerable to underpayment penalties because rental income, capital gains, and depreciation recapture have no automatic withholding. Running this estimate before each quarterly deadline — and adjusting payments proactively — can prevent a penalty that is entirely avoidable with proper planning."}</p>
       </div>
 
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"Related Calculators"}
       </h2>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:32}}>
@@ -1514,8 +1516,8 @@ function UnderpaymentSEOBlock(){
         ].map((c,i)=>(<div key={i} style={{padding:"14px 16px",background:T.bgCard,border:"1px solid "+T.border,borderRadius:8,cursor:"pointer",transition:"border-color 0.15s"}}
           onMouseEnter={e=>e.currentTarget.style.borderColor=T.goldDim}
           onMouseLeave={e=>e.currentTarget.style.borderColor=T.border}>
-          <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 4px"}}>{c.label}</p>
-          <p style={{fontSize:11,color:T.textMid,margin:0}}>{c.sub}</p>
+          <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 4px"}}>{c.label}</p>
+          <p style={{fontSize:12.5,color:T.textMid,margin:0}}>{c.sub}</p>
         </div>))}
       </div>
 
@@ -1530,7 +1532,7 @@ function SRow({label,value,color,bold,indent,note}){
     <tr>
       <td style={{padding:"4px 0",color:bold?T.gold:T.textMid,fontWeight:bold?700:400,
         fontSize:bold?13:11,paddingLeft:indent?14:0,lineHeight:1.3}}>{label}
-        {note&&<span style={{fontSize:9,color:T.textDim,marginLeft:6,fontStyle:"italic"}}>{note}</span>}
+        {note&&<span style={{fontSize:10.5,color:T.textDim,marginLeft:6,fontStyle:"normal"}}>{note}</span>}
       </td>
       <td style={{padding:"4px 0",textAlign:"right",color:color||T.text,
         fontWeight:bold?700:400,fontSize:bold?13:11}}>{value}</td>
@@ -1539,23 +1541,23 @@ function SRow({label,value,color,bold,indent,note}){
 }
 function Div(){return<tr><td colSpan={2}><div style={{borderTop:"1px solid "+T.border,margin:"4px 0"}}/></td></tr>;}
 function SecHdr({text,color,bg}){
-  return<div style={{padding:"8px 12px 6px",background:bg||"rgba(0,0,0,0.3)",
+  return<div style={{padding:"8px 12px 6px",background:bg||"rgba(21,32,28,0.06)",
     borderLeft:"3px solid "+(color||T.gold),marginBottom:8,marginTop:4}}>
-    <p style={{margin:0,fontSize:9,fontWeight:700,letterSpacing:"0.1em",
-      textTransform:"uppercase",color:color||T.gold}}>{text}</p>
+    <p style={{margin:0,fontSize:10.5,fontWeight:700,letterSpacing:"0.005em",
+      textTransform:"none",color:color||T.gold}}>{text}</p>
   </div>;
 }
 function MF({label,value,onChange,hint,credit,income}){
   const isCredit=credit||income;
   return(
     <div style={{marginBottom:10}}>
-      <div style={{fontSize:11,color:isCredit?T.amber:T.textMid,marginBottom:3,
+      <div style={{fontSize:12.5,color:isCredit?T.amber:T.textMid,marginBottom:3,
         fontWeight:isCredit?600:400,lineHeight:1.3}}>
         {label}
-        {credit&&<span style={{fontSize:9,color:T.amber,marginLeft:4,display:"inline-block"}}>← reduces basis</span>}
-        {income&&<span style={{fontSize:9,color:T.red,marginLeft:4,display:"inline-block"}}>← taxable income</span>}
+        {credit&&<span style={{fontSize:10.5,color:T.amber,marginLeft:4,display:"inline-block"}}>← reduces basis</span>}
+        {income&&<span style={{fontSize:10.5,color:T.red,marginLeft:4,display:"inline-block"}}>← taxable income</span>}
       </div>
-      {hint&&<div style={{fontSize:9,color:T.textDim,marginBottom:4,fontStyle:"italic",lineHeight:1.4}}>{hint}</div>}
+      {hint&&<div style={{fontSize:10.5,color:T.textDim,marginBottom:4,fontStyle:"normal",lineHeight:1.4}}>{hint}</div>}
       <div style={{position:"relative"}}>
         <span style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)",
           color:T.goldDim,fontSize:15,pointerEvents:"none",userSelect:"none"}}>$</span>
@@ -1565,7 +1567,7 @@ function MF({label,value,onChange,hint,credit,income}){
           value={value}
           onChange={e=>onChange(e.target.value)}
           placeholder="0.00"
-          style={{width:"100%",background:"#0a0c0f",
+          style={{width:"100%",background:"#FFFFFF",
             border:"2px solid "+(isCredit?T.amber+"60":T.border),
             borderRadius:8,padding:"12px 14px 12px 28px",fontSize:16,color:T.text,
             fontFamily:"inherit",outline:"none",
@@ -1581,12 +1583,12 @@ function SB({color,tc,title,children,defaultOpen=false,badge}){
       style={{padding:"9px 12px",background:color||T.border,opacity:0.9,cursor:"pointer",
         display:"flex",justifyContent:"space-between",alignItems:"center",userSelect:"none"}}>
       <div style={{display:"flex",alignItems:"center",gap:8}}>
-        <p style={{margin:0,fontSize:9,fontWeight:700,letterSpacing:"0.08em",
-          textTransform:"uppercase",color:tc||T.white}}>{title}</p>
-        {badge&&<span style={{fontSize:8,padding:"1px 5px",borderRadius:3,
-          background:"rgba(255,255,255,0.15)",color:tc||T.white}}>{badge}</span>}
+        <p style={{margin:0,fontSize:10.5,fontWeight:700,letterSpacing:"0.005em",
+          textTransform:"none",color:tc||T.white}}>{title}</p>
+        {badge&&<span style={{fontSize:10,padding:"1px 5px",borderRadius:3,
+          background:"rgba(255,255,255,0.65)",color:tc||T.white}}>{badge}</span>}
       </div>
-      <span style={{fontSize:11,color:tc||T.white,opacity:0.7,transform:open?"rotate(180deg)":"rotate(0deg)",
+      <span style={{fontSize:12.5,color:tc||T.white,opacity:0.7,transform:open?"rotate(180deg)":"rotate(0deg)",
         transition:"transform 0.2s",display:"inline-block"}}>{"▾"}</span>
     </div>
     {open&&<div style={{padding:"12px 12px 8px",background:T.bgCard2}}>{children}</div>}
@@ -1603,8 +1605,8 @@ function DeprecSection({title,color,tc,open:defaultOpen=false,children}){
     <div style={{marginBottom:8,border:"1px solid "+(color||T.border)+"50",borderRadius:8,overflow:"hidden"}}>
       <div onClick={()=>setOpen(o=>!o)} style={{padding:"9px 14px",background:color||T.border,
         cursor:"pointer",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
-        <span style={{fontSize:9,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",color:tc||T.white}}>{title}</span>
-        <span style={{color:tc||T.white,fontSize:12,transform:open?"rotate(180deg)":"none",transition:"transform 0.2s"}}>{open?"▾":"▸"}</span>
+        <span style={{fontSize:10.5,fontWeight:700,letterSpacing:"0.005em",textTransform:"none",color:tc||T.white}}>{title}</span>
+        <span style={{color:tc||T.white,fontSize:13.5,transform:open?"rotate(180deg)":"none",transition:"transform 0.2s"}}>{open?"▾":"▸"}</span>
       </div>
       {open&&<div style={{padding:"12px",background:T.bgCard2}}>{children}</div>}
     </div>
@@ -1615,81 +1617,81 @@ function QuickMode({inp,s,fmt,pct,quickBasis,quickLandR,quickBuilding,quickDepr,
     return(
     <div>
       <div style={{marginBottom:10}}>
-        <div style={{fontSize:11,color:T.textMid,marginBottom:3}}>{"Purchase Price"}</div>
+        <div style={{fontSize:12.5,color:T.textMid,marginBottom:3}}>{"Purchase Price"}</div>
         <div style={{position:"relative"}}>
           <span style={{position:"absolute",left:10,top:"50%",transform:"translateY(-50%)",color:T.goldDim,fontSize:14,pointerEvents:"none"}}>$</span>
           <input type="text" inputMode="decimal" value={inp.purchasePrice}
             onChange={e=>s("purchasePrice",e.target.value)} placeholder="0"
-            style={{width:"100%",background:"#0a0c0f",border:"1px solid "+T.border,
+            style={{width:"100%",background:"#FFFFFF",border:"1px solid "+T.border,
               borderRadius:6,padding:"10px 14px 10px 24px",fontSize:15,color:T.text,
               fontFamily:"inherit",outline:"none",boxSizing:"border-box"}}/>
         </div>
       </div>
       <div style={{marginBottom:10}}>
-        <div style={{fontSize:11,color:T.textMid,marginBottom:3}}>{"Total Closing Costs Added to Basis"}</div>
-        <div style={{fontSize:9,color:T.textDim,marginBottom:3,fontStyle:"italic"}}>{"Owner's title policy, deed recording, settlement fee, attorney, survey — NOT loan costs (lender's title, mortgage recording) or prepaids"}</div>
+        <div style={{fontSize:12.5,color:T.textMid,marginBottom:3}}>{"Total Closing Costs Added to Basis"}</div>
+        <div style={{fontSize:10.5,color:T.textDim,marginBottom:3,fontStyle:"normal"}}>{"Owner's title policy, deed recording, settlement fee, attorney, survey — NOT loan costs (lender's title, mortgage recording) or prepaids"}</div>
         <div style={{position:"relative"}}>
           <span style={{position:"absolute",left:10,top:"50%",transform:"translateY(-50%)",color:T.goldDim,fontSize:14,pointerEvents:"none"}}>$</span>
           <input type="text" inputMode="decimal" value={inp.quickClosing}
             onChange={e=>s("quickClosing",e.target.value)} placeholder="0"
-            style={{width:"100%",background:"#0a0c0f",border:"1px solid "+T.border,
+            style={{width:"100%",background:"#FFFFFF",border:"1px solid "+T.border,
               borderRadius:6,padding:"10px 14px 10px 24px",fontSize:15,color:T.text,
               fontFamily:"inherit",outline:"none",boxSizing:"border-box"}}/>
         </div>
       </div>
       <div style={{marginBottom:10}}>
-        <div style={{fontSize:11,color:T.textMid,marginBottom:3}}>{"Land % of Value"}</div>
-        <div style={{fontSize:9,color:T.textDim,marginBottom:3,fontStyle:"italic"}}>{"From county assessor. Land cannot be depreciated. Typical 15–35%."}</div>
+        <div style={{fontSize:12.5,color:T.textMid,marginBottom:3}}>{"Land % of Value"}</div>
+        <div style={{fontSize:10.5,color:T.textDim,marginBottom:3,fontStyle:"normal"}}>{"From county assessor. Land cannot be depreciated. Typical 15–35%."}</div>
         <input type="text" inputMode="decimal" value={inp.quickLandPct}
           onChange={e=>s("quickLandPct",e.target.value)} placeholder="25"
-          style={{width:"100%",background:"#0a0c0f",border:"1px solid "+T.border,
+          style={{width:"100%",background:"#FFFFFF",border:"1px solid "+T.border,
             borderRadius:6,padding:"10px 14px",fontSize:15,color:T.text,
             fontFamily:"inherit",outline:"none",boxSizing:"border-box"}}/>
       </div>
       {quickBasis>0&&quickLandR>0&&(
-        <div style={{background:"linear-gradient(135deg,#0a1a0e,#080e0a)",border:"1px solid #1a4020",borderRadius:10,padding:"16px",marginBottom:12}}>
-          <div style={{fontSize:10,color:T.green,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",marginBottom:12}}>{"Quick Estimate"}</div>
+        <div style={{background:"linear-gradient(135deg,#EAF5EE,#FFFFFF)",border:"1px solid #CFE6D8",borderRadius:10,padding:"16px",marginBottom:12}}>
+          <div style={{fontSize:11.5,color:T.green,fontWeight:700,letterSpacing:"0.005em",textTransform:"none",marginBottom:12}}>{"Quick Estimate"}</div>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
             <div>
-              <div style={{fontSize:9,color:T.textDim,textTransform:"uppercase",letterSpacing:"0.06em",marginBottom:2}}>{"Total Basis"}</div>
-              <div style={{fontSize:20,color:T.gold,fontWeight:300}}>{fmt(quickBasis)}</div>
+              <div style={{fontSize:10.5,color:T.textDim,textTransform:"none",letterSpacing:"0.005em",marginBottom:2}}>{"Total Basis"}</div>
+              <div style={{fontSize:20,color:T.gold,fontWeight:750}}>{fmt(quickBasis)}</div>
             </div>
             <div>
-              <div style={{fontSize:9,color:T.textDim,textTransform:"uppercase",letterSpacing:"0.06em",marginBottom:2}}>{"Building Basis"}</div>
-              <div style={{fontSize:20,color:T.gold,fontWeight:300}}>{fmt(quickBuilding)}</div>
+              <div style={{fontSize:10.5,color:T.textDim,textTransform:"none",letterSpacing:"0.005em",marginBottom:2}}>{"Building Basis"}</div>
+              <div style={{fontSize:20,color:T.gold,fontWeight:750}}>{fmt(quickBuilding)}</div>
             </div>
             <div>
-              <div style={{fontSize:9,color:T.textDim,textTransform:"uppercase",letterSpacing:"0.06em",marginBottom:2}}>{"Annual Depreciation"}</div>
-              <div style={{fontSize:24,color:T.green,fontWeight:300}}>{fmt(quickDepr)}</div>
-              <div style={{fontSize:9,color:T.textDim}}>{"27.5yr / year"}</div>
+              <div style={{fontSize:10.5,color:T.textDim,textTransform:"none",letterSpacing:"0.005em",marginBottom:2}}>{"Annual Depreciation"}</div>
+              <div style={{fontSize:24,color:T.green,fontWeight:750}}>{fmt(quickDepr)}</div>
+              <div style={{fontSize:10.5,color:T.textDim}}>{"27.5yr / year"}</div>
             </div>
             <div>
-              <div style={{fontSize:9,color:T.textDim,textTransform:"uppercase",letterSpacing:"0.06em",marginBottom:2}}>{"Tax Saving @ 22%"}</div>
-              <div style={{fontSize:24,color:T.green,fontWeight:300}}>{fmt(Math.round(quickDepr*0.22))}</div>
-              <div style={{fontSize:9,color:T.textDim}}>{"per year (est.)"}</div>
+              <div style={{fontSize:10.5,color:T.textDim,textTransform:"none",letterSpacing:"0.005em",marginBottom:2}}>{"Tax Saving @ 22%"}</div>
+              <div style={{fontSize:24,color:T.green,fontWeight:750}}>{fmt(Math.round(quickDepr*0.22))}</div>
+              <div style={{fontSize:10.5,color:T.textDim}}>{"per year (est.)"}</div>
             </div>
           </div>
         </div>
       )}
-      <p style={{fontSize:9,color:T.textDim,textAlign:"center",margin:"4px 0 10px"}}>
+      <p style={{fontSize:10.5,color:T.textDim,textAlign:"center",margin:"4px 0 10px"}}>
         {"IRS straight-line method (27.5yr MACRS). Same formula CPAs use — just enter 3 numbers. For full HUD-1 analysis use Detailed Mode."}
       </p>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
         <button onClick={()=>setMode("detail")}
           style={{padding:"10px",borderRadius:7,cursor:"pointer",fontFamily:"inherit",
-            background:"rgba(200,169,110,0.06)",border:"1px solid "+T.goldDim,color:T.gold,fontSize:12}}>
-          {"📋 Detailed Mode"}
+            background:"rgba(30,91,71,0.06)",border:"1px solid "+T.goldDim,color:T.gold,fontSize:13.5}}>
+          {"Detailed Mode"}
         </button>
         <button onClick={()=>{setMode("detail");setStep(1);}}
           disabled={!canGo0}
           style={{padding:"10px",borderRadius:7,cursor:"pointer",fontFamily:"inherit",
-            background:canGo0?"linear-gradient(135deg,"+T.gold+","+T.goldLight+")":"rgba(200,169,110,0.1)",
-            border:"none",color:canGo0?"#050608":T.goldDim,fontSize:12,fontWeight:canGo0?700:400,
+            background:canGo0?"linear-gradient(135deg,"+T.gold+","+T.goldLight+")":"rgba(30,91,71,0.1)",
+            border:"none",color:canGo0?"#FFFFFF":T.goldDim,fontSize:13.5,fontWeight:canGo0?700:400,
             opacity:canGo0?1:0.5}}>
           {"Next → Land Split"}
         </button>
       </div>
-      {!canGo0&&<p style={{fontSize:9,color:T.textDim,textAlign:"center",marginTop:4}}>{"Enter purchase price to continue"}</p>}
+      {!canGo0&&<p style={{fontSize:10.5,color:T.textDim,textAlign:"center",marginTop:4}}>{"Enter purchase price to continue"}</p>}
     </div>
     );
   }
@@ -1697,17 +1699,17 @@ function DeprecRow({label,value,onChange,hint,credit,income}){
   const isC=credit||income;
   return(
     <div style={{marginBottom:10}}>
-      <div style={{fontSize:11,color:isC?T.amber:T.textMid,marginBottom:3,fontWeight:isC?600:400}}>
+      <div style={{fontSize:12.5,color:isC?T.amber:T.textMid,marginBottom:3,fontWeight:isC?600:400}}>
         {label}
-        {credit&&<span style={{fontSize:9,color:T.amber,marginLeft:6}}>← reduces basis</span>}
-        {income&&<span style={{fontSize:9,color:T.red,marginLeft:6}}>← taxable income</span>}
+        {credit&&<span style={{fontSize:10.5,color:T.amber,marginLeft:6}}>← reduces basis</span>}
+        {income&&<span style={{fontSize:10.5,color:T.red,marginLeft:6}}>← taxable income</span>}
       </div>
-      {hint&&<div style={{fontSize:9,color:T.textDim,marginBottom:3,fontStyle:"italic"}}>{hint}</div>}
+      {hint&&<div style={{fontSize:10.5,color:T.textDim,marginBottom:3,fontStyle:"normal"}}>{hint}</div>}
       <div style={{position:"relative"}}>
         <span style={{position:"absolute",left:10,top:"50%",transform:"translateY(-50%)",color:T.goldDim,fontSize:14,pointerEvents:"none"}}>$</span>
         <input type="text" inputMode="decimal" value={value}
           onChange={e=>onChange(e.target.value)} placeholder="0"
-          style={{width:"100%",background:"#0a0c0f",border:"1px solid "+T.border,
+          style={{width:"100%",background:"#FFFFFF",border:"1px solid "+T.border,
             borderRadius:6,padding:"10px 14px 10px 24px",fontSize:15,color:T.text,
             fontFamily:"inherit",outline:"none",boxSizing:"border-box"}}/>
       </div>
@@ -1818,15 +1820,15 @@ function DepreciationCalc({lang:L="en"}){
     return{annual:Math.round(remaining*yr2Rate*100)/100,bonus,firstYear:bonus+firstYearDB};
   }
   const classes=[
-    {key:"alloc27",label:"Residential structure (27.5yr)",life:27.5,isReal:true,color:"#4a9060",
+    {key:"alloc27",label:"Residential structure (27.5yr)",life:27.5,isReal:true,color:"#2A7650",
      basis:inp.propType==="residential"?parse(inp.alloc27)||Math.max(0,buildingBasis-parse(inp.alloc15)-parse(inp.alloc7)-parse(inp.alloc5)):0,
      show:inp.propType==="residential"},
-    {key:"alloc39",label:"Non-residential (39yr)",life:39,isReal:true,color:"#4a6fa8",
+    {key:"alloc39",label:"Non-residential (39yr)",life:39,isReal:true,color:"#2D5B8A",
      basis:inp.propType==="nonresidential"?parse(inp.alloc39)||Math.max(0,buildingBasis-parse(inp.alloc15)-parse(inp.alloc7)-parse(inp.alloc5)):0,
      show:inp.propType==="nonresidential"},
-    {key:"alloc15",label:"Land improvements (15yr)",life:15,isReal:false,color:"#9a7a60",basis:parse(inp.alloc15),show:true},
-    {key:"alloc7",label:"Furniture/equipment (7yr)",life:7,isReal:false,color:"#7a6a9a",basis:parse(inp.alloc7),show:true},
-    {key:"alloc5",label:"Appliances/carpet (5yr)",life:5,isReal:false,color:"#c8a96e",basis:parse(inp.alloc5),show:true},
+    {key:"alloc15",label:"Land improvements (15yr)",life:15,isReal:false,color:"#8A5A40",basis:parse(inp.alloc15),show:true},
+    {key:"alloc7",label:"Furniture/equipment (7yr)",life:7,isReal:false,color:"#5E4489",basis:parse(inp.alloc7),show:true},
+    {key:"alloc5",label:"Appliances/carpet (5yr)",life:5,isReal:false,color:"#1E5B47",basis:parse(inp.alloc5),show:true},
   ].filter(c=>c.show&&c.basis>0);
   const classResults=classes.map(c=>({...c,...calcDepr(c.basis,c.life,c.isReal,mp)}));
   const totalAnnual=classResults.reduce((a,c)=>a+c.annual,0);
@@ -1908,8 +1910,8 @@ function DepreciationCalc({lang:L="en"}){
   return(
     <div>
       <div style={{marginBottom:14}}>
-        <h3 style={{margin:"0 0 4px",fontSize:15,fontWeight:400,color:T.gold}}>{"Closing Statement Analysis & Depreciation"}</h3>
-        <p style={{margin:0,fontSize:12,color:T.textDim}}>{"HUD-1/CD basis calculation • Cash-to-close reconciliation • Depreciation schedule"}</p>
+        <h3 style={{margin:"0 0 6px",fontSize:22,fontWeight:800,letterSpacing:"-0.02em",color:T.text}}>{"Closing Statement Analysis & Depreciation"}</h3>
+        <p style={{margin:0,fontSize:13.5,color:T.textDim}}>{"HUD-1/CD basis calculation • Cash-to-close reconciliation • Depreciation schedule"}</p>
       </div>
 
       {/* Progress */}
@@ -1918,7 +1920,7 @@ function DepreciationCalc({lang:L="en"}){
           {["Closing","Land","Classes","Results"].map((st,i)=>(
             <div key={i} style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",gap:3}}>
               <div style={{height:2,width:"100%",borderRadius:1,background:(i<step||i===step)?T.gold:T.border}}/>
-              <span style={{fontSize:8,letterSpacing:"0.06em",textTransform:"uppercase",textAlign:"center",
+              <span style={{fontSize:10,letterSpacing:"0.005em",textTransform:"none",textAlign:"center",
                 color:i===step?T.gold:i<step?T.goldDim:T.textDim}}>{st}</span>
             </div>
           ))}
@@ -1928,13 +1930,13 @@ function DepreciationCalc({lang:L="en"}){
       {/* Mode toggle — only on step 0 */}
       {(mode==="quick"||step===0)&&(
         <div style={{display:"flex",gap:4,marginBottom:12,padding:"3px",background:T.bgCard,borderRadius:8,border:"1px solid "+T.border}}>
-          {[{v:"quick",l:"⚡ Quick Estimate",d:"Most investors start here"},{v:"detail",l:"📋 Exact (HUD-1)",d:"Upload closing disclosure"}].map(m=>(
+          {[{v:"quick",l:"Quick Estimate",d:"Most investors start here"},{v:"detail",l:"Exact (HUD-1)",d:"Upload closing disclosure"}].map(m=>(
             <button key={m.v} onClick={()=>{setMode(m.v);setStep(0);}}
               style={{flex:1,padding:"7px",borderRadius:6,cursor:"pointer",fontFamily:"inherit",border:"none",
                 background:mode===m.v?"linear-gradient(135deg,"+T.gold+","+T.goldLight+")":T.bgCard2,
-                color:mode===m.v?"#050608":T.textMid}}>
-              <div style={{fontSize:12,fontWeight:mode===m.v?700:400}}>{m.l}</div>
-              <div style={{fontSize:9,opacity:0.7}}>{m.d}</div>
+                color:mode===m.v?"#FFFFFF":T.textMid}}>
+              <div style={{fontSize:13.5,fontWeight:mode===m.v?700:400}}>{m.l}</div>
+              <div style={{fontSize:10.5,opacity:0.7}}>{m.d}</div>
             </button>
           ))}
         </div>
@@ -1952,20 +1954,20 @@ function DepreciationCalc({lang:L="en"}){
               {/* PDF Upload */}
               <div style={{padding:"14px",background:T.bgCard2,border:"2px dashed "+(pdfLoading?T.gold:T.border),
                 borderRadius:8,textAlign:"center",marginBottom:10}}>
-                <div style={{fontSize:22,marginBottom:6}}>{pdfLoading?"🤖":"📄"}</div>
-                <p style={{fontSize:12,color:T.textMid,margin:"0 0 8px"}}>{pdfLoading?"Reading every line item...":"Upload HUD-1 or Closing Disclosure to auto-fill"}</p>
+                <div style={{fontSize:22,marginBottom:6}}>{pdfLoading?"":""}</div>
+                <p style={{fontSize:13.5,color:T.textMid,margin:"0 0 8px"}}>{pdfLoading?"Reading every line item...":"Upload HUD-1 or Closing Disclosure to auto-fill"}</p>
                 {!pdfLoading&&(
-                  <label style={{display:"inline-block",padding:"7px 16px",borderRadius:6,fontSize:12,
+                  <label style={{display:"inline-block",padding:"7px 16px",borderRadius:6,fontSize:13.5,
                     fontFamily:"inherit",cursor:"pointer",fontWeight:600,
-                    background:"linear-gradient(135deg,"+T.gold+","+T.goldLight+")",color:"#050608"}}>
+                    background:"linear-gradient(135deg,"+T.gold+","+T.goldLight+")",color:"#FFFFFF"}}>
                     Choose PDF<input type="file" accept=".pdf" onChange={handlePDF} style={{display:"none"}}/>
                   </label>
                 )}
               </div>
               {pdfFlags.length>0&&(
                 <div style={{marginBottom:10}}>
-                  {pdfFlags.map((f,i)=><div key={i} style={{fontSize:11,color:T.textMid,padding:"4px 10px",
-                    background:T.bgCard2,borderRadius:4,marginBottom:3}}>📝 {f}</div>)}
+                  {pdfFlags.map((f,i)=><div key={i} style={{fontSize:12.5,color:T.textMid,padding:"4px 10px",
+                    background:T.bgCard2,borderRadius:4,marginBottom:3}}>{f}</div>)}
                 </div>
               )}
 
@@ -1974,13 +1976,13 @@ function DepreciationCalc({lang:L="en"}){
               </div>
 
               {/* A — Purchase Price */}
-              <DeprecSection title="A — Purchase Price" color="#2a5a3a" tc="#90d4a0" open={true}>
+              <DeprecSection title="A — Purchase Price" color="#E3F1E8" tc="#1F5C3E" open={true}>
                 <DeprecRow label="Purchase price (from sales contract / HUD-1 Line 101)" value={inp.purchasePrice} onChange={v=>s("purchasePrice",v)}/>
               </DeprecSection>
 
               {/* B — Basis */}
-              <DeprecSection title="B — HUD-1 Expenses Added to Property Cost Basis" color="#2a3a6a" tc="#90b0f0">
-                <div style={{fontSize:9,color:"#60a0e0",marginBottom:8,fontStyle:"italic"}}>
+              <DeprecSection title="B — HUD-1 Expenses Added to Property Cost Basis" color="#E4ECF7" tc="#24497A">
+                <div style={{fontSize:10.5,color:"#2D5B8A",marginBottom:8,fontStyle:"normal"}}>
                   {"Owner's title policy and other 'Title -' fees go here (except the lender's title policy — that's a loan cost in Section C). These items add to your depreciable basis."}
                 </div>
                 <DeprecRow label="Title Insurance — Owner's Policy" hint="HUD-1 line 1103" value={inp.titleInsuranceOwner} onChange={v=>s("titleInsuranceOwner",v)}/>
@@ -1995,27 +1997,27 @@ function DepreciationCalc({lang:L="en"}){
                 <DeprecRow label="Inspections — See CPA Note ⚠" hint="Pre-purchase inspection fees are generally NOT depreciable basis. May be currently deductible. Consult your CPA before including here." value={inp.inspections} onChange={v=>s("inspections",v)}/>
                 <DeprecRow label="Appraisal — Buyer's Own (not required by lender)" value={inp.appraisalBasis} onChange={v=>s("appraisalBasis",v)}/>
                 <DeprecRow label="Buyer Agent Commission / HOA Transfer Fee / Other Acquisition Costs" hint="Buyer agent commission, HOA transfer fee, condo transfer fee = add to basis. Home warranty = deductible expense, NOT basis." value={inp.otherBasis} onChange={v=>s("otherBasis",v)}/>
-                {basisCC>0&&<div style={{marginTop:6,padding:"5px 10px",background:"rgba(74,111,168,0.1)",borderRadius:4,fontSize:11,color:"#6a8ac0"}}>
+                {basisCC>0&&<div style={{marginTop:6,padding:"5px 10px",background:"rgba(74,111,168,0.1)",borderRadius:4,fontSize:12.5,color:"#2D5B8A"}}>
                   Section B Total: <strong>{fmt(basisCC)}</strong>
                 </div>}
               </DeprecSection>
 
               {/* POC */}
-              <DeprecSection title="Paid Outside Closing (POC)" color="#4a4a1a" tc="#d4c840">
-                <div style={{fontSize:9,color:T.textDim,marginBottom:8,fontStyle:"italic"}}>
+              <DeprecSection title="Paid Outside Closing (POC)" color="#F6F0D9" tc="#6E5A0E">
+                <div style={{fontSize:10.5,color:T.textDim,marginBottom:8,fontStyle:"normal"}}>
                   {"Items paid before/outside closing. Does NOT affect cash-to-close."}
                 </div>
                 <DeprecRow label="Appraisal paid outside closing (POC)" value={inp.pocAppraisal} onChange={v=>s("pocAppraisal",v)}/>
                 <div style={{marginBottom:10}}>
-                  <div style={{fontSize:11,color:T.textMid,marginBottom:6}}>{"Where does this POC appraisal belong?"}</div>
+                  <div style={{fontSize:12.5,color:T.textMid,marginBottom:6}}>{"Where does this POC appraisal belong?"}</div>
                   <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>
                     {[{v:"Loan Cost (C)",d:"Required by lender"},{v:"Property Basis (B)",d:"Buyer's choice"}].map(o=>(
                       <button key={o.v} onClick={()=>s("pocDestination",o.v)}
                         style={{padding:"7px",borderRadius:6,cursor:"pointer",fontFamily:"inherit",textAlign:"left",
-                          background:inp.pocDestination===o.v?"rgba(200,169,110,0.1)":T.bgCard,
+                          background:inp.pocDestination===o.v?"rgba(30,91,71,0.1)":T.bgCard,
                           border:"1px solid "+(inp.pocDestination===o.v?T.gold:T.border)}}>
-                        <div style={{fontSize:11,color:inp.pocDestination===o.v?T.gold:T.textMid,fontWeight:500}}>{o.v}</div>
-                        <div style={{fontSize:9,color:T.textDim}}>{o.d}</div>
+                        <div style={{fontSize:12.5,color:inp.pocDestination===o.v?T.gold:T.textMid,fontWeight:500}}>{o.v}</div>
+                        <div style={{fontSize:10.5,color:T.textDim}}>{o.d}</div>
                       </button>
                     ))}
                   </div>
@@ -2026,8 +2028,8 @@ function DepreciationCalc({lang:L="en"}){
 
               {/* C — Loan Costs */}
               {hasloan&&(
-                <DeprecSection title="C — Loan Costs (amortize over loan term)" color="#5a3a6a" tc="#c090d8">
-                  <div style={{fontSize:9,color:T.textDim,marginBottom:8,fontStyle:"italic"}}>
+                <DeprecSection title="C — Loan Costs (amortize over loan term)" color="#EFE7F5" tc="#5E4489">
+                  <div style={{fontSize:10.5,color:T.textDim,marginBottom:8,fontStyle:"normal"}}>
                     {"Costs of getting the loan — including the lender's title policy and the mortgage recording fee. Amortized over the loan term, not added to basis."}
                   </div>
                   <DeprecRow label="Title Insurance — Lender's Policy" hint="HUD-1 line 1101 / CD 'Title - Lender's Title Insurance'. A cost of obtaining the loan — amortized, not basis." value={inp.titleInsuranceLender} onChange={v=>s("titleInsuranceLender",v)}/>
@@ -2043,17 +2045,17 @@ function DepreciationCalc({lang:L="en"}){
                     <DeprecRow label="Lender Credit → Enter as POSITIVE (reduces loan cost)" credit value={inp.lenderCredit} onChange={v=>s("lenderCredit",v)}/>
                   </div>
                   {(grossLoanCosts>0||pocLoan>0)&&(
-                    <div style={{marginTop:8,padding:"10px 12px",background:"rgba(90,58,106,0.12)",borderRadius:6,fontSize:11}}>
-                      <div style={{fontWeight:700,color:"#c090d8",marginBottom:6}}>{"Loan Cost Summary"}</div>
+                    <div style={{marginTop:8,padding:"10px 12px",background:"rgba(90,58,106,0.12)",borderRadius:6,fontSize:12.5}}>
+                      <div style={{fontWeight:700,color:"#5E4489",marginBottom:6}}>{"Loan Cost Summary"}</div>
                       <div style={{display:"grid",gap:3}}>
                         {grossLoanCosts>0&&<div style={{display:"flex",justifyContent:"space-between"}}><span style={{color:T.textMid}}>{"On HUD-1 (Section C)"}</span><span>{fmt(grossLoanCosts)}</span></div>}
                         {pocLoan>0&&<div style={{display:"flex",justifyContent:"space-between"}}><span style={{color:T.textMid}}>{"+ POC (paid outside closing)"}</span><span>{fmt(pocLoan)}</span></div>}
                         {lenderCreditAmt>0&&<div style={{display:"flex",justifyContent:"space-between"}}><span style={{color:T.green}}>{"− Lender credit"}</span><span style={{color:T.green}}>{"("+fmt(lenderCreditAmt)+")"}</span></div>}
                         <div style={{display:"flex",justifyContent:"space-between",borderTop:"1px solid rgba(90,58,106,0.3)",paddingTop:4,marginTop:2}}>
-                          <span style={{color:"#c090d8",fontWeight:700}}>{"= Total Loan Cost Basis"}</span>
-                          <span style={{color:"#c090d8",fontWeight:700}}>{fmt(netLoanCosts)}</span>
+                          <span style={{color:"#5E4489",fontWeight:700}}>{"= Total Loan Cost Basis"}</span>
+                          <span style={{color:"#5E4489",fontWeight:700}}>{fmt(netLoanCosts)}</span>
                         </div>
-                        <div style={{fontSize:9,color:T.textDim,marginTop:4,fontStyle:"italic"}}>
+                        <div style={{fontSize:10.5,color:T.textDim,marginTop:4,fontStyle:"normal"}}>
                           {"Amortize over loan term — not immediately deductible. Deducted as interest expense over life of loan."}
                         </div>
                       </div>
@@ -2063,7 +2065,7 @@ function DepreciationCalc({lang:L="en"}){
               )}
 
               {/* D — Deductible */}
-              <DeprecSection title="D — Currently Deductible This Year" color="#1a4a3a" tc="#70d0a0">
+              <DeprecSection title="D — Currently Deductible This Year" color="#E0F2EA" tc="#1E6B4F">
                 <DeprecRow label={"Property Taxes Paid at Closing (deductible)"} hint="Only if YOU pay taxes at closing as a charge. If seller gives you a credit for their unpaid taxes, enter that amount in Section F below." value={inp.propertyTaxClosing} onChange={v=>s("propertyTaxClosing",v)}/>
                 <DeprecRow label="Prepaid Mortgage Interest (deductible)" hint="Closing date to month-end · Schedule E" value={inp.prepaidInterest} onChange={v=>s("prepaidInterest",v)}/>
                 <DeprecRow label="Homeowners Insurance + Upfront MIP/PMI (rental expense — premiums covering more than 12 months are deducted over the coverage period)" value={inp.insuranceMIP} onChange={v=>s("insuranceMIP",v)}/>
@@ -2071,7 +2073,7 @@ function DepreciationCalc({lang:L="en"}){
               </DeprecSection>
 
               {/* E — Escrow */}
-              <DeprecSection title="E — Reserves and Escrow Deposits" color="#3a2a5a" tc="#a080c8">
+              <DeprecSection title="E — Reserves and Escrow Deposits" color="#ECE8F6" tc="#5E4489">
                 <DeprecRow label="Homeowners Insurance Escrow" value={inp.escrowInsurance} onChange={v=>s("escrowInsurance",v)}/>
                 <DeprecRow label="Property Tax Escrow" value={inp.escrowTax} onChange={v=>s("escrowTax",v)}/>
                 <DeprecRow label="Mortgage Insurance Escrow" value={inp.escrowMortgageIns} onChange={v=>s("escrowMortgageIns",v)}/>
@@ -2079,7 +2081,7 @@ function DepreciationCalc({lang:L="en"}){
               </DeprecSection>
 
               {/* F — Reductions */}
-              <DeprecSection title="F — Reductions to Amount Due (all POSITIVE)" color="#5a2a1a" tc="#e09060">
+              <DeprecSection title="F — Reductions to Amount Due (all POSITIVE)" color="#FBE7DF" tc="#93402A">
                 <DeprecRow label="Earnest Money Deposit" hint="Cash paid by buyer — no basis effect" value={inp.earnestMoney} onChange={v=>s("earnestMoney",v)}/>
                 <DeprecRow label="Loan Funds (Mortgage Amount)" value={inp.loanFunds} onChange={v=>s("loanFunds",v)}/>
                 <DeprecRow label="Seller Credit / Concession" credit value={inp.sellerCredit} onChange={v=>s("sellerCredit",v)}/>
@@ -2093,13 +2095,13 @@ function DepreciationCalc({lang:L="en"}){
                 <div style={{marginBottom:12}}>
 
                   {/* Cash-to-Close Reconciliation */}
-                  <div style={{background:"linear-gradient(135deg,#08100a,#050a06)",border:"1px solid #1a4020",borderRadius:10,padding:"12px 14px",marginBottom:10}}>
-                    <p style={{fontSize:10,color:T.green,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",margin:"0 0 10px"}}>
-                      {"💵 Cash-to-Close Reconciliation (Line 303)"}
+                  <div style={{background:"linear-gradient(135deg,#F2F7F4,#FFFFFF)",border:"1px solid #CFE6D8",borderRadius:10,padding:"12px 14px",marginBottom:10}}>
+                    <p style={{fontSize:11.5,color:T.green,fontWeight:700,letterSpacing:"0.005em",textTransform:"none",margin:"0 0 10px"}}>
+                      {"Cash-to-Close Reconciliation (Line 303)"}
                     </p>
                     <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:0}}>
                       <div style={{borderRight:"1px solid "+T.border,paddingRight:8}}>
-                        <div style={{fontSize:9,color:T.textDim,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.06em",marginBottom:6}}>{"Charges to Buyer"}</div>
+                        <div style={{fontSize:10.5,color:T.textDim,fontWeight:700,textTransform:"none",letterSpacing:"0.005em",marginBottom:6}}>{"Charges to Buyer"}</div>
                         {[
                           {l:"Purchase price",v:parse(inp.purchasePrice)},
                           {l:"Closing costs (B)",v:basisCC,show:basisCC>0},
@@ -2107,19 +2109,19 @@ function DepreciationCalc({lang:L="en"}){
                           {l:"Prepaids (D)",v:deductibleNow,show:deductibleNow>0},
                           {l:"Escrow (E)",v:Math.max(0,escrowTotal),show:escrowTotal>0},
                         ].filter(r=>r.show!==false).map((r,i)=>(
-                          <div key={i} style={{display:"flex",justifyContent:"space-between",fontSize:10,padding:"2px 0",color:T.textMid}}>
+                          <div key={i} style={{display:"flex",justifyContent:"space-between",fontSize:11.5,padding:"2px 0",color:T.textMid}}>
                             <span>{r.l}</span><span>{fmt(r.v)}</span>
                           </div>
                         ))}
                         {(()=>{
                           const gross=parse(inp.purchasePrice)+basisCC+grossLoanCosts+deductibleNow+Math.max(0,escrowTotal);
-                          return<div style={{display:"flex",justifyContent:"space-between",borderTop:"1px solid "+T.border,marginTop:4,paddingTop:4,fontSize:11,fontWeight:700}}>
+                          return<div style={{display:"flex",justifyContent:"space-between",borderTop:"1px solid "+T.border,marginTop:4,paddingTop:4,fontSize:12.5,fontWeight:700}}>
                             <span>{"Total"}</span><span>{fmt(gross)}</span>
                           </div>;
                         })()}
                       </div>
                       <div style={{paddingLeft:8}}>
-                        <div style={{fontSize:9,color:T.textDim,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.06em",marginBottom:6}}>{"Credits to Buyer"}</div>
+                        <div style={{fontSize:10.5,color:T.textDim,fontWeight:700,textTransform:"none",letterSpacing:"0.005em",marginBottom:6}}>{"Credits to Buyer"}</div>
                         {[
                           {l:"Earnest money",v:earnestAmt,show:earnestAmt>0},
                           {l:"Loan funds",v:parse(inp.loanFunds),show:parse(inp.loanFunds)>0},
@@ -2130,13 +2132,13 @@ function DepreciationCalc({lang:L="en"}){
                           {l:"HOA/other",v:proratedHOAAmt,show:proratedHOAAmt>0},
                           {l:"Agg. adj",v:parse(inp.aggregateAdj),show:parse(inp.aggregateAdj)>0},
                         ].filter(r=>r.show).map((r,i)=>(
-                          <div key={i} style={{display:"flex",justifyContent:"space-between",fontSize:10,padding:"2px 0",color:T.green}}>
+                          <div key={i} style={{display:"flex",justifyContent:"space-between",fontSize:11.5,padding:"2px 0",color:T.green}}>
                             <span>{r.l}</span><span>{fmt(r.v)}</span>
                           </div>
                         ))}
                         {(()=>{
                           const totalCr=earnestAmt+parse(inp.loanFunds)+sellerCrAmt+lenderCreditAmt+taxAdjAmt+optionFeeAmt+proratedHOAAmt+parse(inp.aggregateAdj);
-                          return<div style={{display:"flex",justifyContent:"space-between",borderTop:"1px solid "+T.border,marginTop:4,paddingTop:4,fontSize:11,fontWeight:700,color:T.green}}>
+                          return<div style={{display:"flex",justifyContent:"space-between",borderTop:"1px solid "+T.border,marginTop:4,paddingTop:4,fontSize:12.5,fontWeight:700,color:T.green}}>
                             <span>{"Total"}</span><span>{fmt(totalCr)}</span>
                           </div>;
                         })()}
@@ -2150,25 +2152,25 @@ function DepreciationCalc({lang:L="en"}){
                       const diff=actual>0?Math.abs(actual-calcCtC):0;
                       const match=diff<50;
                       return(<>
-                        <div style={{marginTop:10,padding:"8px 12px",background:"rgba(200,169,110,0.08)",borderRadius:6,display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+                        <div style={{marginTop:10,padding:"8px 12px",background:"rgba(30,91,71,0.08)",borderRadius:6,display:"flex",justifyContent:"space-between",alignItems:"center"}}>
                           <div>
-                            <div style={{fontSize:10,color:T.gold,fontWeight:700}}>{"Est. Cash to Close"}</div>
-                            <div style={{fontSize:9,color:T.textDim}}>{"From your HUD-1 — enter actual to verify"}</div>
+                            <div style={{fontSize:11.5,color:T.gold,fontWeight:700}}>{"Est. Cash to Close"}</div>
+                            <div style={{fontSize:10.5,color:T.textDim}}>{"From your HUD-1 — enter actual to verify"}</div>
                           </div>
-                          <div style={{fontSize:22,color:T.gold,fontWeight:300}}>{fmt(calcCtC)}</div>
+                          <div style={{fontSize:22,color:T.gold,fontWeight:750}}>{fmt(calcCtC)}</div>
                         </div>
                         <div style={{marginTop:8,display:"flex",gap:8,alignItems:"center"}}>
                           <div style={{position:"relative",flex:1}}>
-                            <span style={{position:"absolute",left:10,top:"50%",transform:"translateY(-50%)",color:T.goldDim,fontSize:13,pointerEvents:"none"}}>{"$"}</span>
+                            <span style={{position:"absolute",left:10,top:"50%",transform:"translateY(-50%)",color:T.goldDim,fontSize:14,pointerEvents:"none"}}>{"$"}</span>
                             <input type="text" inputMode="decimal" value={inp.actualCashToClose}
                               onChange={e=>s("actualCashToClose",e.target.value)}
                               placeholder="Enter actual Line 303 from HUD-1"
-                              style={{width:"100%",background:"#0a0c0f",border:"1px solid "+T.border,
-                                borderRadius:6,padding:"7px 12px 7px 22px",fontSize:12,color:T.text,
+                              style={{width:"100%",background:"#FFFFFF",border:"1px solid "+T.border,
+                                borderRadius:6,padding:"7px 12px 7px 22px",fontSize:13.5,color:T.text,
                                 fontFamily:"inherit",outline:"none",boxSizing:"border-box"}}/>
                           </div>
                           {actual>0&&(
-                            <div style={{padding:"5px 10px",borderRadius:6,fontSize:11,fontWeight:700,whiteSpace:"nowrap",
+                            <div style={{padding:"5px 10px",borderRadius:6,fontSize:12.5,fontWeight:700,whiteSpace:"nowrap",
                               background:match?"rgba(74,144,96,0.15)":"rgba(192,112,80,0.15)",
                               color:match?T.green:T.red}}>
                               {match?"✓ Match!":"Δ "+fmt(diff)+" off"}
@@ -2180,12 +2182,12 @@ function DepreciationCalc({lang:L="en"}){
                   </div>
 
                   {/* Property Cost Basis Summary */}
-                  <div style={{background:"rgba(200,169,110,0.04)",border:"1px solid "+T.goldDim+"30",borderRadius:8,padding:"10px 12px"}}>
-                    <p style={{fontSize:10,color:T.gold,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",margin:"0 0 8px"}}>{"Property Cost Basis"}</p>
-                    <div style={{fontSize:11,display:"grid",gap:3}}>
+                  <div style={{background:"rgba(30,91,71,0.04)",border:"1px solid "+T.goldDim+"30",borderRadius:8,padding:"10px 12px"}}>
+                    <p style={{fontSize:11.5,color:T.gold,fontWeight:700,letterSpacing:"0.005em",textTransform:"none",margin:"0 0 8px"}}>{"Property Cost Basis"}</p>
+                    <div style={{fontSize:12.5,display:"grid",gap:3}}>
                       <div style={{display:"flex",justifyContent:"space-between"}}><span style={{color:T.textMid}}>{"Purchase price"}</span><span>{fmt(parse(inp.purchasePrice))}</span></div>
-                      {basisCC>0&&<div style={{display:"flex",justifyContent:"space-between"}}><span style={{color:T.textMid}}>{"+ HUD-1 closing costs (B)"}</span><span style={{color:"#6a8fc0"}}>{fmt(basisCC)}</span></div>}
-                      {pocBasis>0&&<div style={{display:"flex",justifyContent:"space-between"}}><span style={{color:T.textMid}}>{"+ POC basis items"}</span><span style={{color:"#6a8fc0"}}>{fmt(pocBasis)}</span></div>}
+                      {basisCC>0&&<div style={{display:"flex",justifyContent:"space-between"}}><span style={{color:T.textMid}}>{"+ HUD-1 closing costs (B)"}</span><span style={{color:"#2D5B8A"}}>{fmt(basisCC)}</span></div>}
+                      {pocBasis>0&&<div style={{display:"flex",justifyContent:"space-between"}}><span style={{color:T.textMid}}>{"+ POC basis items"}</span><span style={{color:"#2D5B8A"}}>{fmt(pocBasis)}</span></div>}
                       {taxAdjAmt>0&&<div style={{display:"flex",justifyContent:"space-between"}}><span style={{color:T.textMid}}>{"− Tax adjustment"}</span><span style={{color:T.amber}}>{"("+fmt(taxAdjAmt)+")"}</span></div>}
                       {sellerCrAmt>0&&<div style={{display:"flex",justifyContent:"space-between"}}><span style={{color:T.textMid}}>{"− Seller credit"}</span><span style={{color:T.amber}}>{"("+fmt(sellerCrAmt)+")"}</span></div>}
                       {proratedHOAAmt>0&&<div style={{display:"flex",justifyContent:"space-between"}}><span style={{color:T.textMid}}>{"− Prorated HOA/other"}</span><span style={{color:T.amber}}>{"("+fmt(proratedHOAAmt)+")"}</span></div>}
@@ -2195,9 +2197,9 @@ function DepreciationCalc({lang:L="en"}){
                       </div>
                       {netLoanCosts>0&&(
                         <div style={{marginTop:4,paddingTop:4,borderTop:"1px solid "+T.border+"40"}}>
-                          <div style={{display:"flex",justifyContent:"space-between",fontSize:10}}>
-                            <span style={{color:"#a080c8"}}>{"Loan cost basis (amortize over loan term)"}</span>
-                            <span style={{color:"#a080c8"}}>{fmt(netLoanCosts)}</span>
+                          <div style={{display:"flex",justifyContent:"space-between",fontSize:11.5}}>
+                            <span style={{color:"#5E4489"}}>{"Loan cost basis (amortize over loan term)"}</span>
+                            <span style={{color:"#5E4489"}}>{fmt(netLoanCosts)}</span>
                           </div>
                         </div>
                       )}
@@ -2223,9 +2225,9 @@ function DepreciationCalc({lang:L="en"}){
                 {[{v:"assessed",l:"Enter Assessed Values"},{v:"direct",l:"Enter % Directly"}].map(o=>(
                   <button key={o.v} onClick={()=>s("landRatioMode",o.v)}
                     style={{padding:"10px",borderRadius:7,cursor:"pointer",fontFamily:"inherit",
-                      background:inp.landRatioMode===o.v?"rgba(200,169,110,0.12)":T.bgCard,
+                      background:inp.landRatioMode===o.v?"rgba(30,91,71,0.12)":T.bgCard,
                       border:"1px solid "+(inp.landRatioMode===o.v?T.gold:T.border)}}>
-                    <div style={{fontSize:12,color:inp.landRatioMode===o.v?T.gold:T.text,fontWeight:500}}>{o.l}</div>
+                    <div style={{fontSize:13.5,color:inp.landRatioMode===o.v?T.gold:T.text,fontWeight:500}}>{o.l}</div>
                   </button>
                 ))}
               </div>
@@ -2252,8 +2254,8 @@ function DepreciationCalc({lang:L="en"}){
                 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
                   {[{v:"residential",l:"Residential — 27.5yr"},{v:"nonresidential",l:"Non-residential — 39yr"}].map(o=>(
                     <button key={o.v} onClick={()=>s("propType",o.v)}
-                      style={{padding:"9px",borderRadius:7,cursor:"pointer",fontFamily:"inherit",fontSize:11,
-                        background:inp.propType===o.v?"rgba(200,169,110,0.12)":T.bgCard,
+                      style={{padding:"9px",borderRadius:7,cursor:"pointer",fontFamily:"inherit",fontSize:12.5,
+                        background:inp.propType===o.v?"rgba(30,91,71,0.12)":T.bgCard,
                         border:"1px solid "+(inp.propType===o.v?T.gold:T.border),color:inp.propType===o.v?T.gold:T.textMid}}>
                       {o.l}
                     </button>
@@ -2262,8 +2264,8 @@ function DepreciationCalc({lang:L="en"}){
               </Fld>
               <div style={{padding:"12px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,marginBottom:10}}>
                 <div style={{display:"flex",justifyContent:"space-between",marginBottom:8}}>
-                  <span style={{fontSize:10,color:T.gold,fontWeight:700,textTransform:"uppercase"}}>{"Building Basis Allocation"}</span>
-                  <span style={{fontSize:11,color:T.textMid}}>{fmt(buildingBasis)+" total"}</span>
+                  <span style={{fontSize:11.5,color:T.gold,fontWeight:700,textTransform:"none"}}>{"Building Basis Allocation"}</span>
+                  <span style={{fontSize:12.5,color:T.textMid}}>{fmt(buildingBasis)+" total"}</span>
                 </div>
                 {inp.propType==="residential"&&<Fld label="Residential structure — 27.5yr (leave blank = auto)" optional optLbl="optional">
                   <Inp value={inp.alloc27} onChange={v=>s("alloc27",v)} placeholder={fmt(Math.max(0,buildingBasis-parse(inp.alloc15)-parse(inp.alloc7)-parse(inp.alloc5)))} prefix="$"/></Fld>}
@@ -2292,27 +2294,27 @@ function DepreciationCalc({lang:L="en"}){
           {step===3&&res&&(
             <div>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:14}}>
-                <div style={{background:"linear-gradient(135deg,#0d1a08,#0a1205)",border:"1px solid #1a4020",borderRadius:10,padding:"14px"}}>
-                  <div style={{fontSize:9,color:"#2a6030",textTransform:"uppercase",letterSpacing:"0.2em",marginBottom:6}}>{"Year 1 Depreciation"}</div>
-                  <div style={{fontSize:32,color:T.green,fontWeight:300}}>{fmt(res.totalFirstYear)}</div>
-                  {res.totalBonus>0&&<div style={{fontSize:10,color:"#3a7040",marginTop:2}}>{"incl. bonus "+fmt(res.totalBonus)}</div>}
-                  <div style={{fontSize:11,color:"#3a7040",marginTop:6}}>{"Year 2: "}<strong>{fmt(res.totalAnnual)}</strong></div>
+                <div style={{background:"linear-gradient(135deg,#F2F7F4,#FFFFFF)",border:"1px solid #CFE6D8",borderRadius:10,padding:"14px"}}>
+                  <div style={{fontSize:10.5,color:"#23664A",textTransform:"none",letterSpacing:"0.005em",marginBottom:6}}>{"Year 1 Depreciation"}</div>
+                  <div style={{fontSize:32,color:T.green,fontWeight:750}}>{fmt(res.totalFirstYear)}</div>
+                  {res.totalBonus>0&&<div style={{fontSize:11.5,color:"#2A7650",marginTop:2}}>{"incl. bonus "+fmt(res.totalBonus)}</div>}
+                  <div style={{fontSize:12.5,color:"#2A7650",marginTop:6}}>{"Year 2: "}<strong>{fmt(res.totalAnnual)}</strong></div>
                 </div>
-                <div style={{background:"linear-gradient(135deg,#0a100a,#060a06)",border:"1px solid "+T.goldDim,borderRadius:10,padding:"14px"}}>
-                  <div style={{fontSize:9,color:T.goldDim,textTransform:"uppercase",letterSpacing:"0.2em",marginBottom:6}}>{"Property Cost Basis"}</div>
-                  <div style={{fontSize:32,color:T.gold,fontWeight:300}}>{fmt(res.totalBasis)}</div>
-                  {res.netLoanCosts>0&&<div style={{fontSize:10,color:T.goldDim,marginTop:2}}>{"Loan cost basis: "+fmt(res.netLoanCosts)}</div>}
-                  <div style={{fontSize:11,color:T.goldDim,marginTop:6}}>{"Building: "}<strong>{fmt(res.buildingBasis)}</strong></div>
+                <div style={{background:"linear-gradient(135deg,#F2F7F4,#FFFFFF)",border:"1px solid "+T.goldDim,borderRadius:10,padding:"14px"}}>
+                  <div style={{fontSize:10.5,color:T.goldDim,textTransform:"none",letterSpacing:"0.005em",marginBottom:6}}>{"Property Cost Basis"}</div>
+                  <div style={{fontSize:32,color:T.gold,fontWeight:750}}>{fmt(res.totalBasis)}</div>
+                  {res.netLoanCosts>0&&<div style={{fontSize:11.5,color:T.goldDim,marginTop:2}}>{"Loan cost basis: "+fmt(res.netLoanCosts)}</div>}
+                  <div style={{fontSize:12.5,color:T.goldDim,marginTop:6}}>{"Building: "}<strong>{fmt(res.buildingBasis)}</strong></div>
                 </div>
               </div>
               <Card>
                 <CardTitle>{"Depreciation Schedule"}</CardTitle>
                 <div style={{overflowX:"auto",marginTop:8}}>
-                  <table style={{width:"100%",borderCollapse:"collapse",fontSize:11,minWidth:400}}>
+                  <table style={{width:"100%",borderCollapse:"collapse",fontSize:12.5,minWidth:400}}>
                     <thead>
                       <tr style={{borderBottom:"1px solid "+T.border}}>
                         {["Asset Class","Life","Basis","Bonus","Year 1","Year 2"].map((h,i)=>(
-                          <th key={i} style={{textAlign:"left",padding:"5px 4px",color:T.textDim,fontWeight:400,fontSize:8,textTransform:"uppercase"}}>{h}</th>
+                          <th key={i} style={{textAlign:"left",padding:"5px 4px",color:T.textDim,fontWeight:400,fontSize:10,textTransform:"none"}}>{h}</th>
                         ))}
                       </tr>
                     </thead>
@@ -2339,14 +2341,14 @@ function DepreciationCalc({lang:L="en"}){
                 </div>
                 <IBox tone="amber">{"⚠ When you sell: all depreciation recaptured at max 25% (§1250). Consider a 1031 exchange to defer."}</IBox>
               </Card>
-              <p style={{fontSize:10,color:T.textDim,textAlign:"center",marginTop:10}}>{"Estimates only — not tax advice. Consult a CPA before claiming."}</p>
-              <div style={{marginTop:12,padding:"10px 14px",background:"rgba(200,169,110,0.04)",border:"1px solid "+T.goldDim+"30",borderRadius:8}}>
-                <p style={{fontSize:10,color:T.gold,fontWeight:700,margin:"0 0 8px",letterSpacing:"0.06em",textTransform:"uppercase"}}>{"📤 Share Your Results"}</p>
-                <p style={{fontSize:10,color:T.textDim,margin:"0 0 8px"}}>{"Share with your CPA, partner, or save for your records."}</p>
+              <p style={{fontSize:11.5,color:T.textDim,textAlign:"center",marginTop:10}}>{"Estimates only — not tax advice. Consult a CPA before claiming."}</p>
+              <div style={{marginTop:12,padding:"10px 14px",background:"rgba(30,91,71,0.04)",border:"1px solid "+T.goldDim+"30",borderRadius:8}}>
+                <p style={{fontSize:11.5,color:T.gold,fontWeight:700,margin:"0 0 8px",letterSpacing:"0.005em",textTransform:"none"}}>{"Share Your Results"}</p>
+                <p style={{fontSize:11.5,color:T.textDim,margin:"0 0 8px"}}>{"Share with your CPA, partner, or save for your records."}</p>
                 <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
                   <button onClick={()=>{
                     const txt=[
-                      "🏠 RENTAL PROPERTY DEPRECIATION ANALYSIS",
+                      "RENTAL PROPERTY DEPRECIATION ANALYSIS",
                       "Generated by RealtyTaxTools.com",
                       "",
                       "PROPERTY COST BASIS",
@@ -2370,11 +2372,11 @@ function DepreciationCalc({lang:L="en"}){
                       setCopied(true); setTimeout(()=>setCopied(false),2500);
                     });
                   }}
-                    style={{padding:"7px 14px",borderRadius:6,cursor:"pointer",fontFamily:"inherit",fontSize:11,fontWeight:600,
-                      background:copied?"rgba(74,144,96,0.2)":"rgba(200,169,110,0.1)",
+                    style={{padding:"7px 14px",borderRadius:6,cursor:"pointer",fontFamily:"inherit",fontSize:12.5,fontWeight:600,
+                      background:copied?"rgba(74,144,96,0.2)":"rgba(30,91,71,0.1)",
                       border:"1px solid "+(copied?T.green:T.goldDim),
                       color:copied?T.green:T.gold}}>
-                    {copied?"✓ Copied!":"📋 Copy Summary"}
+                    {copied?"✓ Copied!":"Copy Summary"}
                   </button>
                   <button onClick={()=>{
                     const subject="Rental Property Depreciation Analysis — "+fmt(parse(res.inp.purchasePrice));
@@ -2392,9 +2394,9 @@ function DepreciationCalc({lang:L="en"}){
                     ].join("\n");
                     window.location.href="mailto:?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
                   }}
-                    style={{padding:"7px 14px",borderRadius:6,cursor:"pointer",fontFamily:"inherit",fontSize:11,
-                      background:"rgba(74,96,168,0.1)",border:"1px solid rgba(74,96,168,0.3)",color:"#6a8ac0"}}>
-                    {"✉ Email to CPA"}
+                    style={{padding:"7px 14px",borderRadius:6,cursor:"pointer",fontFamily:"inherit",fontSize:12.5,
+                      background:"rgba(74,96,168,0.1)",border:"1px solid rgba(74,96,168,0.3)",color:"#2D5B8A"}}>
+                    {"Email to CPA"}
                   </button>
                 </div>
               </div>
@@ -2414,7 +2416,7 @@ function DepreciationCalc({lang:L="en"}){
 function DepreciationSEOBlock(){
   return(
     <div style={{maxWidth:800,margin:"40px auto 0",padding:"0 20px 40px"}}>
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,marginBottom:16,borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,marginBottom:16,borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"How Rental Property Depreciation Works"}
       </h2>
       {[
@@ -2426,7 +2428,7 @@ function DepreciationSEOBlock(){
       ].map((p,i)=>(
         <p key={i} style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:14}}>{p}</p>
       ))}
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"Frequently Asked Questions"}
       </h2>
       {[
@@ -2445,14 +2447,14 @@ function DepreciationSEOBlock(){
       ].map((f,i)=>(
         <div key={i} style={{marginBottom:20,padding:"16px",background:T.bgCard,borderRadius:8,border:"1px solid "+T.border}}>
           <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{f.q}</p>
-          <p style={{fontSize:13,color:T.textMid,lineHeight:1.7,margin:0}}>{f.a}</p>
+          <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,margin:0}}>{f.a}</p>
         </div>
       ))}
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"Real-World Example: Complete Depreciation Calculation"}
       </h2>
       <div style={{background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,padding:"20px 24px",marginBottom:20}}>
-        <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"Scenario: Single-family rental purchased in March"}</p>
+        <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"Scenario: Single-family rental purchased in March"}</p>
         {[
           {label:"Purchase price",value:"$285,000"},
           {label:"+ Owner's title insurance",value:"$1,050"},
@@ -2463,29 +2465,29 @@ function DepreciationSEOBlock(){
           {label:"÷ 27.5 years",value:"= $8,549/year"},
           {label:"First year (March) — mid-month convention × 9.5/12",value:"= $6,768"},
         ].map((row,i)=>(<div key={i} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"7px 0",borderBottom:i<7?"1px solid "+T.border:"none"}}>
-          <span style={{fontSize:12,color:i===7?T.gold:T.textMid,fontWeight:i===7?600:400}}>{row.label}</span>
-          <span style={{fontSize:12,color:i===7?T.gold:T.text,fontWeight:i===7?700:500,fontFamily:"monospace"}}>{row.value}</span>
+          <span style={{fontSize:13.5,color:i===7?T.gold:T.textMid,fontWeight:i===7?600:400}}>{row.label}</span>
+          <span style={{fontSize:13.5,color:i===7?T.gold:T.text,fontWeight:i===7?700:500,fontVariantNumeric:"tabular-nums"}}>{row.value}</span>
         </div>))}
-        <p style={{fontSize:11,color:T.textDim,marginTop:14,marginBottom:0,fontStyle:"italic"}}>
+        <p style={{fontSize:12.5,color:T.textDim,marginTop:14,marginBottom:0,fontStyle:"normal"}}>
           {"Over 27.5 years this property generates $235,094 in total depreciation deductions — sheltering roughly $8,549 of rental income from tax every year."}
         </p>
         <div style={{marginTop:12,padding:"10px 14px",background:"rgba(74,144,96,0.08)",borderRadius:6,border:"1px solid rgba(74,144,96,0.2)"}}>
-          <p style={{fontSize:12,color:T.green,fontWeight:600,margin:"0 0 4px"}}>{"Dollar impact at a 24% federal tax bracket:"}</p>
-          <p style={{fontSize:12,color:T.textMid,margin:"0 0 4px"}}>{"$8,549 annual deduction × 24% = "}
+          <p style={{fontSize:13.5,color:T.green,fontWeight:600,margin:"0 0 4px"}}>{"Dollar impact at a 24% federal tax bracket:"}</p>
+          <p style={{fontSize:13.5,color:T.textMid,margin:"0 0 4px"}}>{"$8,549 annual deduction × 24% = "}
             <strong style={{color:T.green}}>{"$2,052 in federal tax savings per year"}</strong>
           </p>
-          <p style={{fontSize:12,color:T.textMid,margin:0}}>{"Over the full 27.5-year recovery period, total tax savings could exceed "}
+          <p style={{fontSize:13.5,color:T.textMid,margin:0}}>{"Over the full 27.5-year recovery period, total tax savings could exceed "}
             <strong style={{color:T.green}}>{"$56,000"}</strong>
             {" — before considering future tax law changes or capital improvements."}
           </p>
         </div>
       </div>
-      <div style={{padding:"12px 16px",background:"rgba(200,169,110,0.05)",border:"1px solid "+T.border,borderRadius:8,marginBottom:20}}>
-        <p style={{fontSize:12,fontWeight:600,color:T.gold,margin:"0 0 6px"}}>{"Why This Matters"}</p>
-        <p style={{fontSize:12,color:T.textMid,margin:0,lineHeight:1.7}}>{"A small error in basis allocation — such as using the wrong land percentage or missing qualifying closing costs — can affect your depreciation deduction for the entire 27.5-year recovery period and change your depreciation recapture tax when the property is eventually sold. Getting the basis right at acquisition is one of the highest-value things a CPA does on a rental property return."}</p>
+      <div style={{padding:"12px 16px",background:"rgba(30,91,71,0.05)",border:"1px solid "+T.border,borderRadius:8,marginBottom:20}}>
+        <p style={{fontSize:13.5,fontWeight:600,color:T.gold,margin:"0 0 6px"}}>{"Why This Matters"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,margin:0,lineHeight:1.7}}>{"A small error in basis allocation — such as using the wrong land percentage or missing qualifying closing costs — can affect your depreciation deduction for the entire 27.5-year recovery period and change your depreciation recapture tax when the property is eventually sold. Getting the basis right at acquisition is one of the highest-value things a CPA does on a rental property return."}</p>
       </div>
 
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"Related Calculators"}
       </h2>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:32}}>
@@ -2497,19 +2499,19 @@ function DepreciationSEOBlock(){
         ].map((c,i)=>(<div key={i} onClick={()=>{document.querySelector('[data-calc="'+c.id+'"]') && document.querySelector('[data-calc="'+c.id+'"]').click()}} style={{padding:"14px 16px",background:T.bgCard,border:"1px solid "+T.border,borderRadius:8,cursor:"pointer",transition:"border-color 0.15s"}}
           onMouseEnter={e=>e.currentTarget.style.borderColor=T.goldDim}
           onMouseLeave={e=>e.currentTarget.style.borderColor=T.border}>
-          <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 4px"}}>{c.label}</p>
-          <p style={{fontSize:11,color:T.textMid,margin:0}}>{c.sub}</p>
+          <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 4px"}}>{c.label}</p>
+          <p style={{fontSize:12.5,color:T.textMid,margin:0}}>{c.sub}</p>
         </div>))}
       </div>
 
-      <div style={{padding:"14px 18px",background:"rgba(74,111,168,0.08)",border:"1px solid #2a3848",borderRadius:8,marginBottom:16}}>
-        <p style={{fontSize:12,fontWeight:600,color:"#6a9fd8",margin:"0 0 6px"}}>{"⚠ CPA Note"}</p>
-        <p style={{fontSize:12,color:T.textMid,margin:0,lineHeight:1.7}}>{"Depreciation calculations depend on correctly identifying your depreciable basis, land allocation, and placed-in-service date. An error in any of these inputs affects your deduction for the entire 27.5-year recovery period and changes your depreciation recapture tax at sale. For properties with complex closing statements, cost segregation components, or prior missed deductions, consult a licensed CPA."}</p>
+      <div style={{padding:"14px 18px",background:"rgba(74,111,168,0.08)",border:"1px solid #CFD8D3",borderRadius:8,marginBottom:16}}>
+        <p style={{fontSize:13.5,fontWeight:600,color:"#2D5B8A",margin:"0 0 6px"}}>{"⚠ CPA Note"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,margin:0,lineHeight:1.7}}>{"Depreciation calculations depend on correctly identifying your depreciable basis, land allocation, and placed-in-service date. An error in any of these inputs affects your deduction for the entire 27.5-year recovery period and changes your depreciation recapture tax at sale. For properties with complex closing statements, cost segregation components, or prior missed deductions, consult a licensed CPA."}</p>
       </div>
       <div style={{marginTop:32,padding:"20px 24px",background:T.bgCard,borderRadius:8,border:"1px solid "+T.border}}>
-        <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{"Why These Calculations Matter"}</p>
-        <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,margin:"0 0 10px"}}>{"Tax calculators provide estimates only. Actual tax results depend on your filing status, income, depreciation history, passive activity limitations, state tax rules, and other factors specific to your situation."}</p>
-        <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,margin:0}}>{"RealtyTaxTools was built by a licensed CPA to help investors understand common real estate tax calculations using IRS rules and publicly available guidance. For complex transactions — including cost segregation studies, 1031 exchanges, depreciation recapture planning, or large property sales — consult a qualified tax professional."}</p>
+        <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{"Why These Calculations Matter"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,margin:"0 0 10px"}}>{"Tax calculators provide estimates only. Actual tax results depend on your filing status, income, depreciation history, passive activity limitations, state tax rules, and other factors specific to your situation."}</p>
+        <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,margin:0}}>{"RealtyTaxTools was built by a licensed CPA to help investors understand common real estate tax calculations using IRS rules and publicly available guidance. For complex transactions — including cost segregation studies, 1031 exchanges, depreciation recapture planning, or large property sales — consult a qualified tax professional."}</p>
       </div>
     </div>
   );
@@ -2613,10 +2615,10 @@ function CapGainsCalc({lang:L="en"}){
   return(
     <div>
       <div style={{marginBottom:16}}>
-        <h3 style={{margin:"0 0 4px",fontSize:15,fontWeight:400,color:T.gold}}>
+        <h3 style={{margin:"0 0 6px",fontSize:22,fontWeight:800,letterSpacing:"-0.02em",color:T.text}}>
           {L==="vi"?"Thuế Lợi Vốn Bán Nhà":L==="es"?"Impuesto Ganancias de Capital":"Capital Gains Tax on Property Sale"}
         </h3>
-        <p style={{margin:0,fontSize:12,color:T.textDim}}>
+        <p style={{margin:0,fontSize:13.5,color:T.textDim}}>
           {"Federal capital gains tax estimate — uses taxable income stacking for accurate bracket calculation"}
         </p>
       </div>
@@ -2625,13 +2627,13 @@ function CapGainsCalc({lang:L="en"}){
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:4}}>
         <Fld label={"Purchase Date"} hint={"Determines short vs long-term"}>
           <input type="date" value={inp.purchaseDate} onChange={e=>s("purchaseDate",e.target.value)}
-            style={{width:"100%",background:"#0a0c0f",border:`1px solid ${T.border}`,borderRadius:6,
+            style={{width:"100%",background:"#FFFFFF",border:`1px solid ${T.border}`,borderRadius:6,
               padding:"10px 12px",fontSize:14,color:T.text,fontFamily:"inherit",outline:"none",
               boxSizing:"border-box",colorScheme:"dark"}}/>
         </Fld>
         <Fld label={"Sale Date"}>
           <input type="date" value={inp.saleDate} onChange={e=>s("saleDate",e.target.value)}
-            style={{width:"100%",background:"#0a0c0f",border:`1px solid ${T.border}`,borderRadius:6,
+            style={{width:"100%",background:"#FFFFFF",border:`1px solid ${T.border}`,borderRadius:6,
               padding:"10px 12px",fontSize:14,color:T.text,fontFamily:"inherit",outline:"none",
               boxSizing:"border-box",colorScheme:"dark"}}/>
         </Fld>
@@ -2639,7 +2641,7 @@ function CapGainsCalc({lang:L="en"}){
       {hp&&(
         <div style={{marginBottom:12,padding:"8px 12px",borderRadius:6,
           background:hp.longTerm?"rgba(74,144,96,0.08)":"rgba(192,112,80,0.08)",
-          border:`1px solid ${hp.longTerm?T.green:T.red}40`,fontSize:12,
+          border:`1px solid ${hp.longTerm?T.green:T.red}40`,fontSize:13.5,
           color:hp.longTerm?T.green:T.red,fontWeight:500}}>
           {hp.longTerm?"✓ ":"⚠ "}{hp.label}
         </div>
@@ -2665,28 +2667,28 @@ function CapGainsCalc({lang:L="en"}){
       {/* Primary home */}
       <div style={{margin:"8px 0"}}>
         <div onClick={()=>s("primary",!inp.primary)} style={{display:"flex",alignItems:"center",gap:10,cursor:"pointer",padding:"10px 14px",borderRadius:7,
-          background:inp.primary?"rgba(200,169,110,0.08)":T.bgCard,border:`1px solid ${inp.primary?T.goldDim:T.border}`,transition:"all 0.15s"}}>
+          background:inp.primary?"rgba(30,91,71,0.08)":T.bgCard,border:`1px solid ${inp.primary?T.goldDim:T.border}`,transition:"all 0.15s"}}>
           <div style={{width:18,height:18,borderRadius:4,border:`1px solid ${inp.primary?T.gold:T.border}`,background:inp.primary?T.gold:"transparent",
-            display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,color:"#050608",flexShrink:0}}>
+            display:"flex",alignItems:"center",justifyContent:"center",fontSize:12.5,color:"#FFFFFF",flexShrink:0}}>
             {inp.primary&&"✓"}
           </div>
-          <span style={{fontSize:13,color:inp.primary?T.gold:T.textMid}}>{"This is / was my primary residence (Section 121 exclusion)"}</span>
+          <span style={{fontSize:14,color:inp.primary?T.gold:T.textMid}}>{"This is / was my primary residence (Section 121 exclusion)"}</span>
         </div>
         {inp.primary&&(
           <div style={{marginTop:8,padding:"12px 14px",background:T.bgCard2,border:"1px solid "+T.goldDim+"40",borderRadius:8}}>
-            <p style={{fontSize:10,color:T.textDim,margin:"0 0 10px",fontStyle:"italic"}}>
+            <p style={{fontSize:11.5,color:T.textDim,margin:"0 0 10px",fontStyle:"normal"}}>
               {"Section 121 requires you lived in the home as your primary residence for at least 2 of the last 5 years before sale. Excludes up to $250,000 (single) or $500,000 (MFJ) of gain."}
             </p>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
               <Fld label={"Date you moved IN as primary home"} hint={"When you started living here as your main home"}>
                 <input type="date" value={inp.moveInDate} onChange={e=>s("moveInDate",e.target.value)}
-                  style={{width:"100%",background:"#0a0c0f",border:"1px solid "+T.border,borderRadius:6,
+                  style={{width:"100%",background:"#FFFFFF",border:"1px solid "+T.border,borderRadius:6,
                     padding:"10px 12px",fontSize:14,color:T.text,fontFamily:"inherit",outline:"none",
                     boxSizing:"border-box",colorScheme:"dark"}}/>
               </Fld>
               <Fld label={"Date you moved OUT (or sale date)"} hint={"Leave blank if still living there"}>
                 <input type="date" value={inp.moveOutDate} onChange={e=>s("moveOutDate",e.target.value)}
-                  style={{width:"100%",background:"#0a0c0f",border:"1px solid "+T.border,borderRadius:6,
+                  style={{width:"100%",background:"#FFFFFF",border:"1px solid "+T.border,borderRadius:6,
                     padding:"10px 12px",fontSize:14,color:T.text,fontFamily:"inherit",outline:"none",
                     boxSizing:"border-box",colorScheme:"dark"}}/>
               </Fld>
@@ -2715,7 +2717,7 @@ function CapGainsCalc({lang:L="en"}){
               return(
                 <div style={{marginTop:10}}>
                   <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6,marginBottom:8}}>
-                    <div style={{padding:"6px 10px",background:T.bgCard,borderRadius:5,fontSize:11}}>
+                    <div style={{padding:"6px 10px",background:T.bgCard,borderRadius:5,fontSize:12.5}}>
                       <div style={{color:T.textDim,marginBottom:2}}>{"Time lived as primary home"}</div>
                       <div style={{color:qualifiesLived?T.green:T.red,fontWeight:600}}>
                         {yearsLived.toFixed(1)+" years in last 5"}
@@ -2723,7 +2725,7 @@ function CapGainsCalc({lang:L="en"}){
                       </div>
                     </div>
                     {yearsOwned!==null&&(
-                      <div style={{padding:"6px 10px",background:T.bgCard,borderRadius:5,fontSize:11}}>
+                      <div style={{padding:"6px 10px",background:T.bgCard,borderRadius:5,fontSize:12.5}}>
                         <div style={{color:T.textDim,marginBottom:2}}>{"Time owned"}</div>
                         <div style={{color:qualifiesOwned?T.green:T.red,fontWeight:600}}>
                           {yearsOwned.toFixed(1)+" years"}
@@ -2736,10 +2738,10 @@ function CapGainsCalc({lang:L="en"}){
                     background:qualifies?"rgba(74,144,96,0.1)":"rgba(192,112,80,0.1)",
                     border:"1px solid "+(qualifies?T.green:T.red)+"50"}}>
                     {qualifies
-                      ?<><span style={{color:T.green,fontWeight:600,fontSize:12}}>{"✅ Qualifies for Section 121 exclusion"}</span>
-                        <span style={{color:T.textMid,fontSize:11,display:"block",marginTop:2}}>{"Up to "+fmt(excl)+" of gain excluded — calculated automatically below"}</span></>
-                      :<><span style={{color:T.red,fontWeight:600,fontSize:12}}>{"❌ Does not qualify for Section 121"}</span>
-                        <span style={{color:T.textMid,fontSize:11,display:"block",marginTop:2}}>{"Need 2+ years lived as primary home in the last 5 years before sale"}</span></>
+                      ?<><span style={{color:T.green,fontWeight:600,fontSize:13.5}}>{"Qualifies for Section 121 exclusion"}</span>
+                        <span style={{color:T.textMid,fontSize:12.5,display:"block",marginTop:2}}>{"Up to "+fmt(excl)+" of gain excluded — calculated automatically below"}</span></>
+                      :<><span style={{color:T.red,fontWeight:600,fontSize:13.5}}>{"Does not qualify for Section 121"}</span>
+                        <span style={{color:T.textMid,fontSize:12.5,display:"block",marginTop:2}}>{"Need 2+ years lived as primary home in the last 5 years before sale"}</span></>
                     }
                   </div>
                 </div>
@@ -2749,19 +2751,19 @@ function CapGainsCalc({lang:L="en"}){
         )}
       </div>
 
-      <details style={{margin:"12px 0",background:"rgba(200,169,110,0.04)",border:"1px solid "+T.goldDim+"60",borderRadius:8}}>
-        <summary style={{padding:"10px 14px",cursor:"pointer",fontSize:12,color:T.goldDim,fontWeight:600,listStyle:"none",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+      <details style={{margin:"12px 0",background:"rgba(30,91,71,0.04)",border:"1px solid "+T.goldDim+"60",borderRadius:8}}>
+        <summary style={{padding:"10px 14px",cursor:"pointer",fontSize:13.5,color:T.goldDim,fontWeight:600,listStyle:"none",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
           {"ℹ️  How This Calculation Works"}
-          <span style={{fontSize:10,color:T.textDim}}>{"click to expand"}</span>
+          <span style={{fontSize:11.5,color:T.textDim}}>{"click to expand"}</span>
         </summary>
-        <div style={{padding:"0 14px 14px",fontSize:11,color:T.textMid,lineHeight:1.7}}>
+        <div style={{padding:"0 14px 14px",fontSize:12.5,color:T.textMid,lineHeight:1.7}}>
           <p style={{margin:"8px 0 4px",color:T.text,fontWeight:600}}>{"Step 1 — Realized Gain"}</p>
-          <p style={{margin:"0 0 8px",fontFamily:"monospace",fontSize:10,color:T.textDim,background:"#0a0c0f",padding:"6px 10px",borderRadius:4}}>
+          <p style={{margin:"0 0 8px",fontVariantNumeric:"tabular-nums",fontSize:11.5,color:T.textDim,background:"#FFFFFF",padding:"6px 10px",borderRadius:4}}>
             {"Realized Gain = Sale Price − Selling Expenses − Adjusted Basis"}<br/>
             {"Adjusted Basis = Purchase Price + Improvements − Depreciation Claimed"}
           </p>
           <p style={{margin:"8px 0 4px",color:T.text,fontWeight:600}}>{"Step 2 — Three Types of Tax"}</p>
-          <div style={{display:"grid",gridTemplateColumns:"auto 1fr",gap:"2px 10px",fontSize:11}}>
+          <div style={{display:"grid",gridTemplateColumns:"auto 1fr",gap:"2px 10px",fontSize:12.5}}>
             <span style={{color:T.red,fontWeight:600}}>{"§1250 Recapture:"}</span>
             <span>{"All depreciation claimed → taxed at max 25% (Unrecaptured Section 1250 Gain)"}</span>
             <span style={{color:T.amber,fontWeight:600}}>{"LTCG:"}</span>
@@ -2784,7 +2786,7 @@ function CapGainsCalc({lang:L="en"}){
         {res.isLoss&&(
           <div style={{padding:"16px",background:"rgba(74,144,96,0.08)",border:"1px solid "+T.green,borderRadius:10,marginBottom:12}}>
             <div style={{fontSize:14,color:T.green,fontWeight:600,marginBottom:4}}>{"No Capital Gain — Property Sold at a Loss or Break-Even"}</div>
-            <div style={{fontSize:12,color:T.textMid}}>{"Realized gain: "}<strong style={{color:T.green}}>{fmt(res.realizedGain)}</strong>{" — rental property losses may offset other income (subject to PAL rules)"}</div>
+            <div style={{fontSize:13.5,color:T.textMid}}>{"Realized gain: "}<strong style={{color:T.green}}>{fmt(res.realizedGain)}</strong>{" — rental property losses may offset other income (subject to PAL rules)"}</div>
           </div>
         )}
         {!res.isLoss&&(<>
@@ -2792,16 +2794,16 @@ function CapGainsCalc({lang:L="en"}){
           <div style={{padding:"10px 14px",borderRadius:7,marginBottom:12,
             background:res.isLongTerm?"rgba(74,144,96,0.1)":"rgba(192,112,80,0.1)",
             border:`1px solid ${res.isLongTerm?T.green:T.red}50`}}>
-            <span style={{fontSize:12,color:res.isLongTerm?T.green:T.red,fontWeight:600}}>
+            <span style={{fontSize:13.5,color:res.isLongTerm?T.green:T.red,fontWeight:600}}>
               {res.isLongTerm?"✓ Long-term gain — preferential rates":"⚠ Short-term gain — taxed as ordinary income"}
             </span>
-            {!hp&&<span style={{fontSize:10,color:T.textDim,marginLeft:8}}>{"(add purchase/sale dates for precise calculation)"}</span>}
+            {!hp&&<span style={{fontSize:11.5,color:T.textDim,marginLeft:8}}>{"(add purchase/sale dates for precise calculation)"}</span>}
           </div>
 
           {/* Gain calculation breakdown */}
           <Card>
             <CardTitle>{"Gain Calculation"}</CardTitle>
-            <table style={{width:"100%",borderCollapse:"collapse",fontSize:12,marginTop:8}}>
+            <table style={{width:"100%",borderCollapse:"collapse",fontSize:13.5,marginTop:8}}>
               <tbody>
                 <tr style={{borderBottom:"1px solid "+T.border}}>
                   <td style={{padding:"6px 0",color:T.textMid}}>{"Sale price"}</td>
@@ -2816,22 +2818,22 @@ function CapGainsCalc({lang:L="en"}){
                   <td style={{padding:"6px 0",textAlign:"right",color:T.text,fontWeight:500}}>{fmt(res.amtRealized)}</td>
                 </tr>
                 <tr style={{borderBottom:"1px solid "+T.border}}>
-                  <td style={{padding:"6px 0",color:T.textDim,paddingLeft:12,fontSize:11}}>{"Original basis: "+fmt(parse(inp.basis))}</td>
+                  <td style={{padding:"6px 0",color:T.textDim,paddingLeft:12,fontSize:12.5}}>{"Original basis: "+fmt(parse(inp.basis))}</td>
                   <td style={{padding:"6px 0"}}/>
                 </tr>
                 {parse(inp.improvements)>0&&<tr style={{borderBottom:"1px solid "+T.border}}>
-                  <td style={{padding:"4px 0",color:T.textDim,paddingLeft:12,fontSize:11}}>{"+ Improvements: "+fmt(parse(inp.improvements))}</td>
+                  <td style={{padding:"4px 0",color:T.textDim,paddingLeft:12,fontSize:12.5}}>{"+ Improvements: "+fmt(parse(inp.improvements))}</td>
                   <td style={{padding:"4px 0"}}/>
                 </tr>}
                 {parse(inp.depreciation)>0&&<tr style={{borderBottom:"1px solid "+T.border}}>
-                  <td style={{padding:"4px 0",color:T.textDim,paddingLeft:12,fontSize:11}}>{"− Depreciation claimed: ("+fmt(parse(inp.depreciation))+")"}</td>
+                  <td style={{padding:"4px 0",color:T.textDim,paddingLeft:12,fontSize:12.5}}>{"− Depreciation claimed: ("+fmt(parse(inp.depreciation))+")"}</td>
                   <td style={{padding:"4px 0"}}/>
                 </tr>}
                 <tr style={{borderBottom:"1px solid "+T.border}}>
                   <td style={{padding:"6px 0",color:T.textMid}}>{"− Adjusted Basis"}</td>
                   <td style={{padding:"6px 0",textAlign:"right",color:T.text}}>{"("+fmt(res.adjBasis)+")"}</td>
                 </tr>
-                <tr style={{background:"rgba(200,169,110,0.06)"}}>
+                <tr style={{background:"rgba(30,91,71,0.06)"}}>
                   <td style={{padding:"8px 0",color:T.gold,fontWeight:700}}>{"= Total Realized Gain"}</td>
                   <td style={{padding:"8px 0",textAlign:"right",color:T.gold,fontWeight:700}}>{fmt(res.realizedGain)}</td>
                 </tr>
@@ -2839,7 +2841,7 @@ function CapGainsCalc({lang:L="en"}){
                   <tr style={{borderBottom:"1px solid "+T.border}}>
                     <td style={{padding:"6px 0",color:T.green}}>
                       {"− Section 121 Exclusion"}
-                      <div style={{fontSize:9,color:T.textDim}}>{"Primary home — owned 2+ yrs, lived 2+ yrs of last 5"}</div>
+                      <div style={{fontSize:10.5,color:T.textDim}}>{"Primary home — owned 2+ yrs, lived 2+ yrs of last 5"}</div>
                     </td>
                     <td style={{padding:"6px 0",textAlign:"right",color:T.green,fontWeight:600}}>{"("+fmt(res.exclusion)+")"}</td>
                   </tr>
@@ -2847,11 +2849,11 @@ function CapGainsCalc({lang:L="en"}){
                 {inp.primary&&!res.exclusion&&res.realizedGain>0&&<>
                   <tr style={{borderBottom:"1px solid "+T.border}}>
                     <td colSpan={2} style={{padding:"6px 0"}}>
-                      <div style={{fontSize:11,color:T.red}}>{"❌ Section 121 exclusion does not apply — must own AND live as primary home for 2+ of last 5 years"}</div>
+                      <div style={{fontSize:12.5,color:T.red}}>{"Section 121 exclusion does not apply — must own AND live as primary home for 2+ of last 5 years"}</div>
                     </td>
                   </tr>
                 </>}
-                <tr style={{background:"rgba(200,169,110,0.06)"}}>
+                <tr style={{background:"rgba(30,91,71,0.06)"}}>
                   <td style={{padding:"8px 0",color:T.gold,fontWeight:600}}>{"= Gain Subject to Tax"}</td>
                   <td style={{padding:"8px 0",textAlign:"right",color:T.gold,fontWeight:600}}>{fmt(res.gainAfterExclusion)}</td>
                 </tr>
@@ -2862,13 +2864,13 @@ function CapGainsCalc({lang:L="en"}){
           {/* Tax breakdown */}
           <Card>
             <CardTitle>{"Tax Breakdown"}</CardTitle>
-            <table style={{width:"100%",borderCollapse:"collapse",fontSize:12,marginTop:8}}>
+            <table style={{width:"100%",borderCollapse:"collapse",fontSize:13.5,marginTop:8}}>
               <tbody>
                 {res.recapture>0&&<>
                   <tr style={{borderBottom:"1px solid "+T.border}}>
                     <td style={{padding:"6px 0",color:T.textMid}}>
                       {"Depreciation Recapture — Unrecaptured §1250 Gain"}
-                      <div style={{fontSize:10,color:T.textDim}}>{fmt(res.recapture)+" → taxed at your ordinary rate, capped at 25%"}</div>
+                      <div style={{fontSize:11.5,color:T.textDim}}>{fmt(res.recapture)+" → taxed at your ordinary rate, capped at 25%"}</div>
                     </td>
                     <td style={{padding:"6px 0",textAlign:"right",color:T.red,fontWeight:600}}>{fmt(res.recaptureTax)}</td>
                   </tr>
@@ -2877,7 +2879,7 @@ function CapGainsCalc({lang:L="en"}){
                   <tr style={{borderBottom:"1px solid "+T.border}}>
                     <td style={{padding:"6px 0",color:T.textMid}}>
                       {"Long-term capital gains tax"}
-                      <div style={{fontSize:10,color:T.textDim}}>
+                      <div style={{fontSize:11.5,color:T.textDim}}>
                         {fmt(res.capitalGain)+" stacked on top of "+fmt(parse(inp.agi))+" other income — bracket stacking method"}
                       </div>
                     </td>
@@ -2888,7 +2890,7 @@ function CapGainsCalc({lang:L="en"}){
                   <tr style={{borderBottom:"1px solid "+T.border}}>
                     <td style={{padding:"6px 0",color:T.textMid}}>
                       {"Short-term capital gains tax"}
-                      <div style={{fontSize:10,color:T.textDim}}>{"Held 1 year or less — the entire gain (including depreciation) is taxed at ordinary rates (10%–37%)"}</div>
+                      <div style={{fontSize:11.5,color:T.textDim}}>{"Held 1 year or less — the entire gain (including depreciation) is taxed at ordinary rates (10%–37%)"}</div>
                     </td>
                     <td style={{padding:"6px 0",textAlign:"right",color:T.red,fontWeight:600}}>{fmt(res.shortTermTax)}</td>
                   </tr>
@@ -2896,7 +2898,7 @@ function CapGainsCalc({lang:L="en"}){
                 {res.niit>0&&<tr style={{borderBottom:"1px solid "+T.border}}>
                   <td style={{padding:"6px 0",color:T.textMid}}>
                     {"Net Investment Income Tax (3.8%)"}
-                    <div style={{fontSize:10,color:T.textDim}}>{"Applies when total AGI exceeds $"+(inp.fs==="mfj"?"250,000":inp.fs==="mfs"?"125,000":"200,000")}</div>
+                    <div style={{fontSize:11.5,color:T.textDim}}>{"Applies when total AGI exceeds $"+(inp.fs==="mfj"?"250,000":inp.fs==="mfs"?"125,000":"200,000")}</div>
                   </td>
                   <td style={{padding:"6px 0",textAlign:"right",color:T.red}}>{fmt(res.niit)}</td>
                 </tr>}
@@ -2905,7 +2907,7 @@ function CapGainsCalc({lang:L="en"}){
                   <td style={{padding:"10px 0",textAlign:"right",color:T.gold,fontWeight:700,fontSize:16}}>{fmt(res.total)}</td>
                 </tr>
                 {res.effectiveRate>0&&<tr>
-                  <td colSpan={2} style={{padding:"6px 0",fontSize:11,color:T.textDim,textAlign:"right"}}>
+                  <td colSpan={2} style={{padding:"6px 0",fontSize:12.5,color:T.textDim,textAlign:"right"}}>
                     {"Effective rate on gain: "+(res.effectiveRate*100).toFixed(1)+"%"}
                   </td>
                 </tr>}
@@ -2923,10 +2925,10 @@ function CapGainsCalc({lang:L="en"}){
           {!res.isLongTerm&&<IBox tone="red">
             {"⚠ Short-term: held ≤ 1 year — gain taxed at ordinary income rates (10%–37%). Consider holding until long-term if possible."}
           </IBox>}
-          <IBox>{"💡 A 1031 exchange can defer ALL of this tax. See our 1031 Exchange calculator."}</IBox>
+          <IBox>{"A 1031 exchange can defer ALL of this tax. See our 1031 Exchange calculator."}</IBox>
         </>)}
         <SaleReviewCTA source="Capital Gains calculator"/>
-        <p style={{fontSize:10,color:T.textDim,textAlign:"center",lineHeight:1.6,marginTop:12}}>
+        <p style={{fontSize:11.5,color:T.textDim,textAlign:"center",lineHeight:1.6,marginTop:12}}>
           {"Federal estimate only. State taxes, passive loss rules, Section 1245 recapture on cost-segregated components, and individual tax situations may affect your final tax liability. Consult a CPA before filing."}
         </p>
       </div>)}
@@ -2937,7 +2939,7 @@ function CapGainsCalc({lang:L="en"}){
 function CapGainsSEOBlock(){
   return(
     <div style={{maxWidth:800,margin:"40px auto 0",padding:"0 20px 40px"}}>
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,marginBottom:16,borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,marginBottom:16,borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"How Capital Gains Tax Works on Rental Property Sales"}
       </h2>
       {[
@@ -2948,7 +2950,7 @@ function CapGainsSEOBlock(){
       ].map((p,i)=>(
         <p key={i} style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:14}}>{p}</p>
       ))}
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"Frequently Asked Questions"}
       </h2>
       {[
@@ -2971,14 +2973,14 @@ function CapGainsSEOBlock(){
       ].map((f,i)=>(
         <div key={i} style={{marginBottom:20,padding:"16px",background:T.bgCard,borderRadius:8,border:"1px solid "+T.border}}>
           <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{f.q}</p>
-          <p style={{fontSize:13,color:T.textMid,lineHeight:1.7,margin:0}}>{f.a}</p>
+          <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,margin:0}}>{f.a}</p>
         </div>
       ))}
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"Real-World Example: Capital Gains Tax on a Rental Property Sale"}
       </h2>
       <div style={{background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,padding:"20px 24px",marginBottom:16}}>
-        <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"Step 1 — Calculate adjusted basis"}</p>
+        <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"Step 1 — Calculate adjusted basis"}</p>
         {[
           {label:"Original purchase price",value:"$300,000"},
           {label:"+ Qualifying closing costs",value:"$4,500"},
@@ -2987,13 +2989,13 @@ function CapGainsSEOBlock(){
           {label:"= Adjusted basis at sale",value:"$244,500",bold:true},
         ].map((row,i)=>(
           <div key={i} style={{display:"flex",justifyContent:"space-between",padding:"6px 0",borderBottom:"1px solid "+T.border+"50"}}>
-            <span style={{fontSize:12,color:row.bold?T.gold:T.textMid,fontWeight:row.bold?600:400}}>{row.label}</span>
-            <span style={{fontSize:12,color:row.bold?T.gold:T.text,fontWeight:row.bold?700:500,fontFamily:"monospace"}}>{row.value}</span>
+            <span style={{fontSize:13.5,color:row.bold?T.gold:T.textMid,fontWeight:row.bold?600:400}}>{row.label}</span>
+            <span style={{fontSize:13.5,color:row.bold?T.gold:T.text,fontWeight:row.bold?700:500,fontVariantNumeric:"tabular-nums"}}>{row.value}</span>
           </div>
         ))}
       </div>
       <div style={{background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,padding:"20px 24px",marginBottom:16}}>
-        <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"Step 2 — Subtract selling costs (most investors forget this)"}</p>
+        <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"Step 2 — Subtract selling costs (most investors forget this)"}</p>
         {[
           {label:"Sale price",value:"$420,000"},
           {label:"− Selling costs (agent commission, closing fees)",value:"($25,000)"},
@@ -3002,17 +3004,17 @@ function CapGainsSEOBlock(){
           {label:"= Total realized gain",value:"$150,500",bold:true},
         ].map((row,i)=>(
           <div key={i} style={{display:"flex",justifyContent:"space-between",padding:"6px 0",borderBottom:"1px solid "+T.border+"50"}}>
-            <span style={{fontSize:12,color:row.bold?T.gold:T.textMid,fontWeight:row.bold?600:400}}>{row.label}</span>
-            <span style={{fontSize:12,color:row.bold?T.gold:T.text,fontWeight:row.bold?700:500,fontFamily:"monospace"}}>{row.value}</span>
+            <span style={{fontSize:13.5,color:row.bold?T.gold:T.textMid,fontWeight:row.bold?600:400}}>{row.label}</span>
+            <span style={{fontSize:13.5,color:row.bold?T.gold:T.text,fontWeight:row.bold?700:500,fontVariantNumeric:"tabular-nums"}}>{row.value}</span>
           </div>
         ))}
-        <p style={{fontSize:11,color:T.textDim,marginTop:10,marginBottom:0,fontStyle:"italic"}}>
+        <p style={{fontSize:12.5,color:T.textDim,marginTop:10,marginBottom:0,fontStyle:"normal"}}>
           {"Selling costs (realtor commissions, title fees, closing costs) reduce your net proceeds and therefore reduce your taxable gain. Many investors calculate gain on the full $420,000 and overpay taxes as a result."}
         </p>
       </div>
       <div style={{background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,padding:"20px 24px",marginBottom:16}}>
-        <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"Step 3 — What most investors miss: the tax layers"}</p>
-        <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,marginBottom:14}}>
+        <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"Step 3 — What most investors miss: the tax layers"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,marginBottom:14}}>
           {"Total gain of $150,500 is split into two buckets — each taxed differently:"}
         </p>
         {[
@@ -3021,28 +3023,28 @@ function CapGainsSEOBlock(){
         ].map((row,i)=>(
           <div key={i} style={{padding:"10px 14px",background:T.bgCard,borderRadius:6,border:"1px solid "+T.border,marginBottom:8}}>
             <div style={{display:"flex",justifyContent:"space-between",marginBottom:4}}>
-              <span style={{fontSize:12,color:T.text,fontWeight:600}}>{row.label}</span>
-              <span style={{fontSize:13,color:T.gold,fontWeight:700,fontFamily:"monospace"}}>{row.value}</span>
+              <span style={{fontSize:13.5,color:T.text,fontWeight:600}}>{row.label}</span>
+              <span style={{fontSize:14,color:T.gold,fontWeight:700,fontVariantNumeric:"tabular-nums"}}>{row.value}</span>
             </div>
-            <p style={{fontSize:11,color:T.textMid,margin:0,fontStyle:"italic"}}>{row.sub}</p>
+            <p style={{fontSize:12.5,color:T.textMid,margin:0,fontStyle:"normal"}}>{row.sub}</p>
           </div>
         ))}
-        <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,marginTop:12,marginBottom:0}}>
+        <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,marginTop:12,marginBottom:0}}>
           {"Many investors expect to pay 15% on the entire $150,500 gain. The reality: the $80,000 recapture portion is taxed at your ordinary rate up to 25% — for anyone in the 24% bracket or higher that's 25%, adding roughly "}
           <strong style={{color:T.red}}>{"$8,000 in unexpected tax"}</strong>
           {" compared to a simple capital gains calculation. Selling costs and recapture together can surprise investors who don't plan ahead."}
         </p>
       </div>
-      <div style={{padding:"12px 16px",background:"rgba(200,169,110,0.05)",border:"1px solid "+T.border,borderRadius:8,marginBottom:16}}>
-        <p style={{fontSize:12,fontWeight:600,color:T.gold,margin:"0 0 6px"}}>{"Why This Matters"}</p>
-        <p style={{fontSize:12,color:T.textMid,margin:0,lineHeight:1.7}}>{"Understanding the difference between capital gains tax and depreciation recapture — and remembering to subtract selling expenses — can prevent expensive surprises at closing. Many investors list a property without first running these numbers and are shocked when their net proceeds are $20,000–$40,000 less than expected."}</p>
+      <div style={{padding:"12px 16px",background:"rgba(30,91,71,0.05)",border:"1px solid "+T.border,borderRadius:8,marginBottom:16}}>
+        <p style={{fontSize:13.5,fontWeight:600,color:T.gold,margin:"0 0 6px"}}>{"Why This Matters"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,margin:0,lineHeight:1.7}}>{"Understanding the difference between capital gains tax and depreciation recapture — and remembering to subtract selling expenses — can prevent expensive surprises at closing. Many investors list a property without first running these numbers and are shocked when their net proceeds are $20,000–$40,000 less than expected."}</p>
       </div>
-      <div style={{padding:"14px 18px",background:"rgba(74,111,168,0.08)",border:"1px solid #2a3848",borderRadius:8,marginBottom:20}}>
-        <p style={{fontSize:12,fontWeight:600,color:"#6a9fd8",margin:"0 0 6px"}}>{"⚠ CPA Note"}</p>
-        <p style={{fontSize:12,color:T.textMid,margin:0,lineHeight:1.7}}>{"The example above is a simplified illustration. Actual tax results depend on your filing status, income, depreciation history, state taxes, passive activity limitations, and holding period. Texas has no state income tax — if you are selling property in another state, add that amount to your total. Consult a licensed CPA before selling a rental property."}</p>
+      <div style={{padding:"14px 18px",background:"rgba(74,111,168,0.08)",border:"1px solid #CFD8D3",borderRadius:8,marginBottom:20}}>
+        <p style={{fontSize:13.5,fontWeight:600,color:"#2D5B8A",margin:"0 0 6px"}}>{"⚠ CPA Note"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,margin:0,lineHeight:1.7}}>{"The example above is a simplified illustration. Actual tax results depend on your filing status, income, depreciation history, state taxes, passive activity limitations, and holding period. Texas has no state income tax — if you are selling property in another state, add that amount to your total. Consult a licensed CPA before selling a rental property."}</p>
       </div>
 
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"Related Calculators"}
       </h2>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:32}}>
@@ -3054,15 +3056,15 @@ function CapGainsSEOBlock(){
         ].map((c,i)=>(<div key={i} style={{padding:"14px 16px",background:T.bgCard,border:"1px solid "+T.border,borderRadius:8,cursor:"pointer",transition:"border-color 0.15s"}}
           onMouseEnter={e=>e.currentTarget.style.borderColor=T.goldDim}
           onMouseLeave={e=>e.currentTarget.style.borderColor=T.border}>
-          <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 4px"}}>{c.label}</p>
-          <p style={{fontSize:11,color:T.textMid,margin:0}}>{c.sub}</p>
+          <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 4px"}}>{c.label}</p>
+          <p style={{fontSize:12.5,color:T.textMid,margin:0}}>{c.sub}</p>
         </div>))}
       </div>
 
       <div style={{marginTop:32,padding:"20px 24px",background:T.bgCard,borderRadius:8,border:"1px solid "+T.border}}>
-        <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{"Why These Calculations Matter"}</p>
-        <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,margin:"0 0 10px"}}>{"Tax calculators provide estimates only. Actual tax results depend on your filing status, income, depreciation history, passive activity limitations, state tax rules, and other factors specific to your situation."}</p>
-        <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,margin:0}}>{"RealtyTaxTools was built by a licensed CPA to help investors understand common real estate tax calculations using IRS rules and publicly available guidance. For complex transactions — including cost segregation studies, 1031 exchanges, depreciation recapture planning, or large property sales — consult a qualified tax professional."}</p>
+        <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{"Why These Calculations Matter"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,margin:"0 0 10px"}}>{"Tax calculators provide estimates only. Actual tax results depend on your filing status, income, depreciation history, passive activity limitations, state tax rules, and other factors specific to your situation."}</p>
+        <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,margin:0}}>{"RealtyTaxTools was built by a licensed CPA to help investors understand common real estate tax calculations using IRS rules and publicly available guidance. For complex transactions — including cost segregation studies, 1031 exchanges, depreciation recapture planning, or large property sales — consult a qualified tax professional."}</p>
       </div>
     </div>
   );
@@ -3184,19 +3186,19 @@ function STRCalc({lang:L="en"}){
   return(
     <div>
       <div style={{marginBottom:16}}>
-        <h3 style={{margin:"0 0 4px",fontSize:15,fontWeight:400,color:T.gold}}>{"Short-Term Rental Tax Calculator (Airbnb / VRBO)"}</h3>
-        <p style={{margin:0,fontSize:12,color:T.textDim}}>{"Includes cost segregation depreciation, personal use allocation, and passive activity rules"}</p>
+        <h3 style={{margin:"0 0 6px",fontSize:22,fontWeight:800,letterSpacing:"-0.02em",color:T.text}}>{"Short-Term Rental Tax Calculator (Airbnb / VRBO)"}</h3>
+        <p style={{margin:0,fontSize:13.5,color:T.textDim}}>{"Includes cost segregation depreciation, personal use allocation, and passive activity rules"}</p>
       </div>
 
       {/* Days */}
       <div style={{padding:"10px 14px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,marginBottom:10}}>
-        <p style={{fontSize:10,color:T.gold,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",margin:"0 0 10px"}}>{"Usage Days"}</p>
+        <p style={{fontSize:11.5,color:T.gold,fontWeight:700,letterSpacing:"0.005em",textTransform:"none",margin:"0 0 10px"}}>{"Usage Days"}</p>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
           <Fld label={"Rental days"} hint={"Days rented to guests"}><Inp value={inp.rentalDays} onChange={v=>s("rentalDays",v)} placeholder="0"/></Fld>
           <Fld label={"Personal use days"} hint={"Days you or family used it"}><Inp value={inp.personalDays} onChange={v=>s("personalDays",v)} placeholder="0"/></Fld>
         </div>
         {(rd>0||pd>0)&&(
-          <div style={{marginTop:8,padding:"6px 10px",background:"rgba(200,169,110,0.06)",borderRadius:5,fontSize:11,color:T.gold}}>
+          <div style={{marginTop:8,padding:"6px 10px",background:"rgba(30,91,71,0.06)",borderRadius:5,fontSize:12.5,color:T.gold}}>
             {"Rental %: "}<strong>{pct(rentalPct)}</strong>
             {" — only this portion of expenses and depreciation is deductible"}
           </div>
@@ -3205,19 +3207,19 @@ function STRCalc({lang:L="en"}){
 
       {/* Income */}
       <div style={{padding:"10px 14px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,marginBottom:10}}>
-        <p style={{fontSize:10,color:T.gold,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",margin:"0 0 10px"}}>{"Rental Income"}</p>
+        <p style={{fontSize:11.5,color:T.gold,fontWeight:700,letterSpacing:"0.005em",textTransform:"none",margin:"0 0 10px"}}>{"Rental Income"}</p>
         <Fld label={"Total rental income received"}><Inp value={inp.income} onChange={v=>s("income",v)} placeholder="0" prefix="$"/></Fld>
       </div>
 
       {/* Operating Expenses */}
       <div style={{padding:"10px 14px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,marginBottom:10}}>
-        <p style={{fontSize:10,color:T.gold,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",margin:"0 0 4px"}}>{"Operating Expenses"}</p>
-        <p style={{fontSize:10,color:T.textDim,margin:"0 0 10px",fontStyle:"italic"}}>{"Mortgage interest, insurance, utilities, repairs, Airbnb fees, management, HOA — enter TOTAL. Calculator allocates by rental %."}</p>
+        <p style={{fontSize:11.5,color:T.gold,fontWeight:700,letterSpacing:"0.005em",textTransform:"none",margin:"0 0 4px"}}>{"Operating Expenses"}</p>
+        <p style={{fontSize:11.5,color:T.textDim,margin:"0 0 10px",fontStyle:"normal"}}>{"Mortgage interest, insurance, utilities, repairs, Airbnb fees, management, HOA — enter TOTAL. Calculator allocates by rental %."}</p>
         <Fld label={"Total operating expenses (full year)"} hint={"Do NOT include depreciation here — enter below separately"}>
           <Inp value={inp.operatingExp} onChange={v=>s("operatingExp",v)} placeholder="0" prefix="$"/>
         </Fld>
         {allocatedOpExp>0&&(
-          <div style={{fontSize:11,color:T.textMid,marginTop:4}}>
+          <div style={{fontSize:12.5,color:T.textMid,marginTop:4}}>
             {"Deductible portion: "}<strong style={{color:T.green}}>{fmt(allocatedOpExp)}</strong>
             {" ("+pct(rentalPct)+" of "+fmt(parse(inp.operatingExp))+")"}
           </div>
@@ -3226,8 +3228,8 @@ function STRCalc({lang:L="en"}){
 
       {/* Depreciation — separate section */}
       <div style={{padding:"10px 14px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,marginBottom:10}}>
-        <p style={{fontSize:10,color:T.gold,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",margin:"0 0 4px"}}>{"Depreciation (Separate from Operating Expenses)"}</p>
-        <p style={{fontSize:10,color:T.textDim,margin:"0 0 10px",fontStyle:"italic"}}>{"Depreciation is NOT an out-of-pocket expense. It is a non-cash deduction. Personal use days reduce the deductible portion to zero for those days."}</p>
+        <p style={{fontSize:11.5,color:T.gold,fontWeight:700,letterSpacing:"0.005em",textTransform:"none",margin:"0 0 4px"}}>{"Depreciation (Separate from Operating Expenses)"}</p>
+        <p style={{fontSize:11.5,color:T.textDim,margin:"0 0 10px",fontStyle:"normal"}}>{"Depreciation is NOT an out-of-pocket expense. It is a non-cash deduction. Personal use days reduce the deductible portion to zero for those days."}</p>
 
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
           <Fld label={"Building depreciable basis"} hint={"Purchase price + closing costs − land value"}>
@@ -3241,7 +3243,7 @@ function STRCalc({lang:L="en"}){
           </Fld>
           <Fld label={"Date placed in service"} hint={"Month affects Year 1 mid-month convention"}>
             <input type="date" value={inp.placedInServiceDate} onChange={e=>s("placedInServiceDate",e.target.value)}
-              style={{width:"100%",background:"#0a0c0f",border:"1px solid "+T.border,borderRadius:6,
+              style={{width:"100%",background:"#FFFFFF",border:"1px solid "+T.border,borderRadius:6,
                 padding:"10px 12px",fontSize:14,color:T.text,fontFamily:"inherit",outline:"none",
                 boxSizing:"border-box",colorScheme:"dark"}}/>
           </Fld>
@@ -3250,7 +3252,7 @@ function STRCalc({lang:L="en"}){
           </Fld>
         </div>
         {buildingBasis>0&&(
-          <div style={{marginTop:8,padding:"8px 10px",background:"rgba(74,96,168,0.08)",borderRadius:5,fontSize:11}}>
+          <div style={{marginTop:8,padding:"8px 10px",background:"rgba(74,96,168,0.08)",borderRadius:5,fontSize:12.5}}>
             {isBeforePlaced&&<div style={{color:T.red}}>{"⚠ Property not yet placed in service in "+calcYear+" — no depreciation allowed"}</div>}
             {!isBeforePlaced&&<>
               <div style={{color:T.textMid}}>{"Full annual depreciation: "}<strong style={{color:T.text}}>{fmt(buildingAnnual)}</strong></div>
@@ -3280,8 +3282,8 @@ function STRCalc({lang:L="en"}){
         </div>
 
         {inp.hasCostSeg&&(
-          <div style={{marginTop:10,padding:"10px 14px",background:"rgba(200,169,110,0.04)",border:"1px solid "+T.goldDim+"30",borderRadius:6}}>
-            <p style={{fontSize:10,color:T.goldDim,fontWeight:600,margin:"0 0 8px"}}>{"Cost Segregation Components (from your study)"}</p>
+          <div style={{marginTop:10,padding:"10px 14px",background:"rgba(30,91,71,0.04)",border:"1px solid "+T.goldDim+"30",borderRadius:6}}>
+            <p style={{fontSize:11.5,color:T.goldDim,fontWeight:600,margin:"0 0 8px"}}>{"Cost Segregation Components (from your study)"}</p>
             <div style={{display:"grid",gridTemplateColumns:"1fr",gap:0}}>
               <Fld label={"5-year property basis"} hint={"Appliances, carpet, fixtures — 200% DB"}>
                 <Inp value={inp.seg5Basis} onChange={v=>s("seg5Basis",v)} placeholder="0" prefix="$"/>
@@ -3297,9 +3299,9 @@ function STRCalc({lang:L="en"}){
               </Fld>
             </div>
             {(seg5.year1+seg7.year1+seg15.year1)>0&&(
-              <div style={{padding:"8px 10px",background:"rgba(74,144,96,0.08)",borderRadius:5,fontSize:11,marginTop:4}}>
+              <div style={{padding:"8px 10px",background:"rgba(74,144,96,0.08)",borderRadius:5,fontSize:12.5,marginTop:4}}>
                 <div style={{color:T.textMid}}>{"Year 1 cost seg deduction (incl. bonus): "}<strong style={{color:T.green}}>{fmt(seg5.year1+seg7.year1+seg15.year1)}</strong></div>
-                <div style={{color:T.textDim,fontSize:9,marginTop:2}}>{"(already reduced by "+pct(rentalPct)+" rental use — personal days excluded)"}</div>
+                <div style={{color:T.textDim,fontSize:10.5,marginTop:2}}>{"(already reduced by "+pct(rentalPct)+" rental use — personal days excluded)"}</div>
                 <div style={{color:T.textMid,marginTop:2}}>{"Annual (Yr 2+): "}<strong>{fmt(seg5.annual+seg7.annual+seg15.annual)}</strong></div>
               </div>
             )}
@@ -3309,7 +3311,7 @@ function STRCalc({lang:L="en"}){
 
       {/* Tax context */}
       <div style={{padding:"10px 14px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,marginBottom:10}}>
-        <p style={{fontSize:10,color:T.gold,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",margin:"0 0 10px"}}>{"Your Tax Situation"}</p>
+        <p style={{fontSize:11.5,color:T.gold,fontWeight:700,letterSpacing:"0.005em",textTransform:"none",margin:"0 0 10px"}}>{"Your Tax Situation"}</p>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
           <Fld label={"Filing status"}><Sel value={inp.fs} onChange={v=>s("fs",v)} options={[
             {value:"single",label:"Single"},
@@ -3322,16 +3324,16 @@ function STRCalc({lang:L="en"}){
           </Fld>
         </div>
         <div style={{marginTop:10}}>
-          <div style={{fontSize:11,color:T.textMid,fontWeight:600,marginBottom:6}}>{"Material Participation Test — meet ONE:"}</div>
+          <div style={{fontSize:12.5,color:T.textMid,fontWeight:600,marginBottom:6}}>{"Material Participation Test — meet ONE:"}</div>
           <Sel value={inp.mpTest} onChange={v=>s("mpTest",v)} options={[
-            {value:"none",label:"❌  None — I do NOT materially participate"},
-            {value:"500hrs",label:"✅  Test 1 — 500+ hours in this rental this year"},
-            {value:"allwork",label:"✅  Test 2 — Substantially all work done by me"},
-            {value:"100hrs",label:"✅  Test 3 — 100+ hours AND more than anyone else"},
-            {value:"sig500",label:"✅  Test 4 — Significant participation activities total 500+ hrs combined"},
-            {value:"prior5",label:"✅  Test 5 — Materially participated in 5 of last 10 years"},
+            {value:"none",label:" None — I do NOT materially participate"},
+            {value:"500hrs",label:" Test 1 — 500+ hours in this rental this year"},
+            {value:"allwork",label:" Test 2 — Substantially all work done by me"},
+            {value:"100hrs",label:" Test 3 — 100+ hours AND more than anyone else"},
+            {value:"sig500",label:" Test 4 — Significant participation activities total 500+ hrs combined"},
+            {value:"prior5",label:" Test 5 — Materially participated in 5 of last 10 years"},
           ]}/>
-          <div style={{fontSize:9,color:T.textDim,marginTop:6,lineHeight:1.5,fontStyle:"italic"}}>
+          <div style={{fontSize:10.5,color:T.textDim,marginTop:6,lineHeight:1.5,fontStyle:"normal"}}>
             {"STR (avg stay ≤7 days) + material participation → NON-PASSIVE. Losses offset any income. Without material participation → OTHER PASSIVE (no $25k allowance)."}
           </div>
         </div>
@@ -3339,9 +3341,9 @@ function STRCalc({lang:L="en"}){
 
       {/* Live deduction summary before calc */}
       {(parse(inp.income)>0||allocatedOpExp>0||totalDeprYear1>0)&&(
-        <div style={{padding:"10px 14px",background:"rgba(200,169,110,0.04)",border:"1px solid "+T.goldDim+"40",borderRadius:8,marginBottom:10}}>
-          <p style={{fontSize:10,color:T.goldDim,fontWeight:700,margin:"0 0 8px",textTransform:"uppercase",letterSpacing:"0.06em"}}>{"Live Summary"}</p>
-          <table style={{width:"100%",borderCollapse:"collapse",fontSize:11}}>
+        <div style={{padding:"10px 14px",background:"rgba(30,91,71,0.04)",border:"1px solid "+T.goldDim+"40",borderRadius:8,marginBottom:10}}>
+          <p style={{fontSize:11.5,color:T.goldDim,fontWeight:700,margin:"0 0 8px",textTransform:"none",letterSpacing:"0.005em"}}>{"Live Summary"}</p>
+          <table style={{width:"100%",borderCollapse:"collapse",fontSize:12.5}}>
             <tbody>
               <tr><td style={{padding:"3px 0",color:T.textMid}}>{"Gross rental income"}</td><td style={{textAlign:"right"}}>{fmt(parse(inp.income))}</td></tr>
               {allocatedOpExp>0&&<tr><td style={{padding:"3px 0",color:T.textMid}}>{"− Operating expenses ("+pct(rentalPct)+")"}</td><td style={{textAlign:"right",color:T.green}}>{fmt(allocatedOpExp)}</td></tr>}
@@ -3371,8 +3373,8 @@ function STRCalc({lang:L="en"}){
         {!res.rule14&&(<>
           {/* Deduction breakdown */}
           <div style={{background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,padding:"12px 14px",marginBottom:10}}>
-            <p style={{fontSize:10,fontWeight:700,color:T.gold,margin:"0 0 10px",letterSpacing:"0.08em",textTransform:"uppercase"}}>{"Deduction Breakdown"}</p>
-            <table style={{width:"100%",borderCollapse:"collapse",fontSize:12}}>
+            <p style={{fontSize:11.5,fontWeight:700,color:T.gold,margin:"0 0 10px",letterSpacing:"0.005em",textTransform:"none"}}>{"Deduction Breakdown"}</p>
+            <table style={{width:"100%",borderCollapse:"collapse",fontSize:13.5}}>
               <tbody>
                 <tr style={{borderBottom:"1px solid "+T.border}}>
                   <td style={{padding:"5px 0",color:T.textMid}}>{"Gross rental income"}</td>
@@ -3381,14 +3383,14 @@ function STRCalc({lang:L="en"}){
                 <tr style={{borderBottom:"1px solid "+T.border}}>
                   <td style={{padding:"5px 0",color:T.textMid}}>
                     {"− Operating expenses"}
-                    <div style={{fontSize:9,color:T.textDim}}>{fmt(parse(inp.operatingExp))+" total × "+pct(res.rentalPct)+" rental use"}</div>
+                    <div style={{fontSize:10.5,color:T.textDim}}>{fmt(parse(inp.operatingExp))+" total × "+pct(res.rentalPct)+" rental use"}</div>
                   </td>
                   <td style={{padding:"5px 0",textAlign:"right",color:T.green}}>{fmt(res.allocatedOpExp)}</td>
                 </tr>
                 <tr style={{borderBottom:"1px solid "+T.border}}>
                   <td style={{padding:"5px 0",color:T.textMid}}>
                     {"− Building depreciation (non-cash)"}
-                    <div style={{fontSize:9,color:T.textDim}}>
+                    <div style={{fontSize:10.5,color:T.textDim}}>
                       {res.isYear1&&res.placedDate
                         ?"Year 1 mid-month: "+fmt(res.buildingDeprForYear)+" × "+pct(res.rentalPct)+" rental use"
                         :fmt(buildingAnnual)+" annual × "+pct(res.rentalPct)+" rental use"}
@@ -3401,7 +3403,7 @@ function STRCalc({lang:L="en"}){
                   <tr style={{borderBottom:"1px solid "+T.border}}>
                     <td style={{padding:"5px 0",color:T.textMid}}>
                       {"− Cost segregation (Year 1 incl. bonus)"}
-                      <div style={{fontSize:9,color:T.textDim}}>
+                      <div style={{fontSize:10.5,color:T.textDim}}>
                         {parse(inp.seg5Basis)>0&&"5yr: "+fmt(res.seg5.year1)+"  "}
                         {parse(inp.seg7Basis)>0&&"7yr: "+fmt(res.seg7.year1)+"  "}
                         {parse(inp.seg15Basis)>0&&"15yr: "+fmt(res.seg15.year1)}
@@ -3410,7 +3412,7 @@ function STRCalc({lang:L="en"}){
                     <td style={{padding:"5px 0",textAlign:"right",color:T.green}}>{fmt(res.seg5.year1+res.seg7.year1+res.seg15.year1)}</td>
                   </tr>
                 )}
-                <tr style={{background:"rgba(200,169,110,0.06)"}}>
+                <tr style={{background:"rgba(30,91,71,0.06)"}}>
                   <td style={{padding:"7px 0",fontWeight:600,color:res.netIncome>=0?T.gold:T.red}}>
                     {"= Net rental "+(res.netIncome>=0?"income":"loss")}
                   </td>
@@ -3423,18 +3425,18 @@ function STRCalc({lang:L="en"}){
           </div>
 
           {/* Classification banner */}
-          <div style={{padding:"8px 12px",borderRadius:6,marginBottom:10,fontSize:11,fontWeight:600,
-            background:res.isVacationHome?"rgba(200,169,110,0.1)":res.isNonPassive?"rgba(74,144,96,0.1)":"rgba(192,112,80,0.08)",
+          <div style={{padding:"8px 12px",borderRadius:6,marginBottom:10,fontSize:12.5,fontWeight:600,
+            background:res.isVacationHome?"rgba(30,91,71,0.1)":res.isNonPassive?"rgba(74,144,96,0.1)":"rgba(192,112,80,0.08)",
             color:res.isVacationHome?T.amber:res.isNonPassive?T.green:T.amber}}>
-            {res.isVacationHome&&"🏖 Vacation Home — expenses capped at rental income. Losses not deductible."}
-            {!res.isVacationHome&&res.isNonPassive&&"✅ NON-PASSIVE — material participation qualifies. Losses offset any ordinary income."}
+            {res.isVacationHome&&"Vacation Home — expenses capped at rental income. Losses not deductible."}
+            {!res.isVacationHome&&res.isNonPassive&&"NON-PASSIVE — material participation qualifies. Losses offset any ordinary income."}
             {!res.isVacationHome&&!res.isNonPassive&&"⚠ OTHER PASSIVE — no material participation. Losses carry forward only. No $25k allowance for STR."}
           </div>
 
           {/* Tax picture */}
           <div style={{background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,padding:"12px 14px",marginBottom:10}}>
-            <p style={{fontSize:10,fontWeight:700,color:T.gold,margin:"0 0 10px",letterSpacing:"0.08em",textTransform:"uppercase"}}>{"Your Complete Tax Picture"}</p>
-            <table style={{width:"100%",borderCollapse:"collapse",fontSize:12}}>
+            <p style={{fontSize:11.5,fontWeight:700,color:T.gold,margin:"0 0 10px",letterSpacing:"0.005em",textTransform:"none"}}>{"Your Complete Tax Picture"}</p>
+            <table style={{width:"100%",borderCollapse:"collapse",fontSize:13.5}}>
               <tbody>
                 <tr style={{borderBottom:"1px solid "+T.border}}>
                   <td style={{padding:"5px 0",color:T.textMid}}>{"Other income (AGI)"}</td>
@@ -3467,7 +3469,7 @@ function STRCalc({lang:L="en"}){
                   </td>
                   <td style={{padding:"5px 0",textAlign:"right",color:T.green}}>{fmt(res.stdDed)}</td>
                 </tr>
-                <tr style={{background:"rgba(200,169,110,0.08)"}}>
+                <tr style={{background:"rgba(30,91,71,0.08)"}}>
                   <td style={{padding:"8px 0",fontWeight:700,color:T.gold}}>{"= Taxable Income"}</td>
                   <td style={{padding:"8px 0",textAlign:"right",fontWeight:700,color:T.gold}}>{fmt(res.taxableAfterDeduction)}</td>
                 </tr>
@@ -3477,8 +3479,8 @@ function STRCalc({lang:L="en"}){
 
           {/* Tax estimate */}
           <div style={{background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,padding:"12px 14px",marginBottom:10}}>
-            <p style={{fontSize:10,fontWeight:700,color:T.gold,margin:"0 0 10px",letterSpacing:"0.08em",textTransform:"uppercase"}}>{"Estimated Federal Tax"}</p>
-            <table style={{width:"100%",borderCollapse:"collapse",fontSize:12}}>
+            <p style={{fontSize:11.5,fontWeight:700,color:T.gold,margin:"0 0 10px",letterSpacing:"0.005em",textTransform:"none"}}>{"Estimated Federal Tax"}</p>
+            <table style={{width:"100%",borderCollapse:"collapse",fontSize:13.5}}>
               <tbody>
                 <tr style={{borderBottom:"1px solid "+T.border}}>
                   <td style={{padding:"5px 0",color:T.textMid}}>{"Tax without this rental"}</td>
@@ -3492,28 +3494,28 @@ function STRCalc({lang:L="en"}){
                     {res.rentalTaxEffect>=0?fmt(res.rentalTaxEffect):"("+fmt(Math.abs(res.rentalTaxEffect))+")"}
                   </td>
                 </tr>
-                <tr style={{background:"rgba(200,169,110,0.08)"}}>
+                <tr style={{background:"rgba(30,91,71,0.08)"}}>
                   <td style={{padding:"8px 0",fontWeight:700,color:T.gold}}>{"= Est. Total Federal Tax"}</td>
                   <td style={{padding:"8px 0",textAlign:"right",fontWeight:700,color:T.gold,fontSize:14}}>{fmt(res.taxWithRental)}</td>
                 </tr>
               </tbody>
             </table>
             {(!res.isVacationHome&&!res.isNonPassive&&res.netIncome<0)&&(
-              <div style={{marginTop:8,padding:"6px 10px",background:"rgba(192,112,80,0.06)",borderRadius:5,fontSize:11,color:T.amber}}>
+              <div style={{marginTop:8,padding:"6px 10px",background:"rgba(192,112,80,0.06)",borderRadius:5,fontSize:12.5,color:T.amber}}>
                 {"⚠ Passive loss of "+fmt(Math.abs(res.netIncome))+" carries forward. Deductible when: (1) future passive income, or (2) property sold. Qualify for material participation to unlock current deduction."}
               </div>
             )}
             {res.isNonPassive&&res.netIncome<0&&(
-              <div style={{marginTop:8,padding:"6px 10px",background:"rgba(74,144,96,0.08)",borderRadius:5,fontSize:11,color:T.green}}>
-                {"✅ Non-passive loss of "+fmt(Math.abs(res.netIncome))+" offsets your W-2 and other ordinary income — no PAL limitation."}
+              <div style={{marginTop:8,padding:"6px 10px",background:"rgba(74,144,96,0.08)",borderRadius:5,fontSize:12.5,color:T.green}}>
+                {"Non-passive loss of "+fmt(Math.abs(res.netIncome))+" offsets your W-2 and other ordinary income — no PAL limitation."}
               </div>
             )}
-            <p style={{fontSize:9,color:T.textDim,marginTop:8,lineHeight:1.5,fontStyle:"italic"}}>
+            <p style={{fontSize:10.5,color:T.textDim,marginTop:8,lineHeight:1.5,fontStyle:"normal"}}>
               {"Federal estimate only. Standard deduction used. State taxes not included. No SE tax for typical STR (Schedule E). Consult a CPA."}
             </p>
           </div>
         </>)}
-        <IBox>{"📋 Schedule E — not Schedule C for typical STR. Cost seg requires an engineering study by a qualified firm. Personal use days permanently reduce depreciation deduction to $0 for those days."}</IBox>
+        <IBox>{"Schedule E — not Schedule C for typical STR. Cost seg requires an engineering study by a qualified firm. Personal use days permanently reduce depreciation deduction to $0 for those days."}</IBox>
       </div>)}
     </div>
   );
@@ -3526,7 +3528,7 @@ function STRCalc({lang:L="en"}){
 function STRSEOBlock(){
   return(
     <div style={{maxWidth:800,margin:"40px auto 0",padding:"0 20px 40px"}}>
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,marginBottom:16,borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,marginBottom:16,borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"How Short-Term Rental Taxes Work"}
       </h2>
       {[
@@ -3538,7 +3540,7 @@ function STRSEOBlock(){
       ].map((p,i)=>(
         <p key={i} style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:14}}>{p}</p>
       ))}
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"Frequently Asked Questions"}
       </h2>
       {[
@@ -3555,14 +3557,14 @@ function STRSEOBlock(){
       ].map((f,i)=>(
         <div key={i} style={{marginBottom:20,padding:"16px",background:T.bgCard,borderRadius:8,border:"1px solid "+T.border}}>
           <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{f.q}</p>
-          <p style={{fontSize:13,color:T.textMid,lineHeight:1.7,margin:0}}>{f.a}</p>
+          <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,margin:0}}>{f.a}</p>
         </div>
       ))}
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"Real-World Example: STR Tax With and Without Material Participation"}
       </h2>
       <div style={{background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,padding:"20px 24px",marginBottom:16}}>
-        <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"Scenario: Airbnb property, 200 rental days, 20 personal days, W-2 income $120,000"}</p>
+        <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"Scenario: Airbnb property, 200 rental days, 20 personal days, W-2 income $120,000"}</p>
         {[
           {label:"Gross rental income",value:"$28,000"},
           {label:"− Operating expenses (allocated 90.9%)",value:"($24,000)"},
@@ -3570,42 +3572,42 @@ function STRSEOBlock(){
           {label:"= Net rental loss",value:"($3,636)",bold:true},
         ].map((row,i)=>(
           <div key={i} style={{display:"flex",justifyContent:"space-between",padding:"6px 0",borderBottom:"1px solid "+T.border+"50"}}>
-            <span style={{fontSize:12,color:row.bold?T.gold:T.textMid,fontWeight:row.bold?600:400}}>{row.label}</span>
-            <span style={{fontSize:12,color:row.bold?T.gold:T.text,fontWeight:row.bold?700:500,fontFamily:"monospace"}}>{row.value}</span>
+            <span style={{fontSize:13.5,color:row.bold?T.gold:T.textMid,fontWeight:row.bold?600:400}}>{row.label}</span>
+            <span style={{fontSize:13.5,color:row.bold?T.gold:T.text,fontWeight:row.bold?700:500,fontVariantNumeric:"tabular-nums"}}>{row.value}</span>
           </div>
         ))}
-        <p style={{fontSize:11,color:T.textDim,marginTop:10,marginBottom:0,fontStyle:"italic"}}>
+        <p style={{fontSize:12.5,color:T.textDim,marginTop:10,marginBottom:0,fontStyle:"normal"}}>
           {"Operating expenses include mortgage interest, insurance, utilities, Airbnb fees, cleaning, and repairs — allocated by 90.9% rental use."}
         </p>
       </div>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:16}}>
         <div style={{padding:"16px",background:"rgba(192,112,80,0.06)",border:"1px solid rgba(192,112,80,0.3)",borderRadius:8}}>
-          <p style={{fontSize:12,fontWeight:600,color:T.red,margin:"0 0 10px"}}>{"Without material participation"}</p>
-          <p style={{fontSize:12,color:T.textMid,marginBottom:8}}>{"Loss is passive — cannot offset W-2 income"}</p>
-          <p style={{fontSize:12,color:T.textMid,marginBottom:8}}>{"$3,636 carries forward to future years"}</p>
-          <p style={{fontSize:12,color:T.textMid,marginBottom:0}}>{"Tax savings this year: "}
+          <p style={{fontSize:13.5,fontWeight:600,color:T.red,margin:"0 0 10px"}}>{"Without material participation"}</p>
+          <p style={{fontSize:13.5,color:T.textMid,marginBottom:8}}>{"Loss is passive — cannot offset W-2 income"}</p>
+          <p style={{fontSize:13.5,color:T.textMid,marginBottom:8}}>{"$3,636 carries forward to future years"}</p>
+          <p style={{fontSize:13.5,color:T.textMid,marginBottom:0}}>{"Tax savings this year: "}
             <strong style={{color:T.red}}>{"$0"}</strong>
           </p>
         </div>
         <div style={{padding:"16px",background:"rgba(74,144,96,0.06)",border:"1px solid rgba(74,144,96,0.3)",borderRadius:8}}>
-          <p style={{fontSize:12,fontWeight:600,color:T.green,margin:"0 0 10px"}}>{"With material participation (500+ hrs)"}</p>
-          <p style={{fontSize:12,color:T.textMid,marginBottom:8}}>{"Loss is non-passive — offsets W-2 income"}</p>
-          <p style={{fontSize:12,color:T.textMid,marginBottom:8}}>{"$3,636 reduces taxable income directly"}</p>
-          <p style={{fontSize:12,color:T.textMid,marginBottom:0}}>{"Tax savings @ 22% bracket: "}
+          <p style={{fontSize:13.5,fontWeight:600,color:T.green,margin:"0 0 10px"}}>{"With material participation (500+ hrs)"}</p>
+          <p style={{fontSize:13.5,color:T.textMid,marginBottom:8}}>{"Loss is non-passive — offsets W-2 income"}</p>
+          <p style={{fontSize:13.5,color:T.textMid,marginBottom:8}}>{"$3,636 reduces taxable income directly"}</p>
+          <p style={{fontSize:13.5,color:T.textMid,marginBottom:0}}>{"Tax savings @ 22% bracket: "}
             <strong style={{color:T.green}}>{"≈ $800"}</strong>
           </p>
         </div>
       </div>
-      <div style={{padding:"12px 16px",background:"rgba(200,169,110,0.05)",border:"1px solid "+T.border,borderRadius:8,marginBottom:16}}>
-        <p style={{fontSize:12,fontWeight:600,color:T.gold,margin:"0 0 6px"}}>{"Why This Matters"}</p>
-        <p style={{fontSize:12,color:T.textMid,margin:0,lineHeight:1.7}}>{"Material participation is often the difference between a deductible tax loss that reduces your W-2 taxes this year, and a suspended loss that cannot be used until a future year. For high-income investors with significant W-2 income, this distinction alone can determine whether an STR investment is worth pursuing."}</p>
+      <div style={{padding:"12px 16px",background:"rgba(30,91,71,0.05)",border:"1px solid "+T.border,borderRadius:8,marginBottom:16}}>
+        <p style={{fontSize:13.5,fontWeight:600,color:T.gold,margin:"0 0 6px"}}>{"Why This Matters"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,margin:0,lineHeight:1.7}}>{"Material participation is often the difference between a deductible tax loss that reduces your W-2 taxes this year, and a suspended loss that cannot be used until a future year. For high-income investors with significant W-2 income, this distinction alone can determine whether an STR investment is worth pursuing."}</p>
       </div>
-      <div style={{padding:"14px 18px",background:"rgba(74,111,168,0.08)",border:"1px solid #2a3848",borderRadius:8,marginBottom:20}}>
-        <p style={{fontSize:12,fontWeight:600,color:"#6a9fd8",margin:"0 0 6px"}}>{"⚠ CPA Note"}</p>
-        <p style={{fontSize:12,color:T.textMid,margin:0,lineHeight:1.7}}>{"The example above is a simplified illustration. Actual tax results depend on your rental/personal use days, income level, filing status, depreciation history, and whether you meet the IRS material participation tests. Document your participation hours throughout the year — the IRS requires contemporaneous records. Consult a licensed CPA before relying on STR loss deductions."}</p>
+      <div style={{padding:"14px 18px",background:"rgba(74,111,168,0.08)",border:"1px solid #CFD8D3",borderRadius:8,marginBottom:20}}>
+        <p style={{fontSize:13.5,fontWeight:600,color:"#2D5B8A",margin:"0 0 6px"}}>{"⚠ CPA Note"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,margin:0,lineHeight:1.7}}>{"The example above is a simplified illustration. Actual tax results depend on your rental/personal use days, income level, filing status, depreciation history, and whether you meet the IRS material participation tests. Document your participation hours throughout the year — the IRS requires contemporaneous records. Consult a licensed CPA before relying on STR loss deductions."}</p>
       </div>
 
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"Related Calculators"}
       </h2>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:32}}>
@@ -3617,15 +3619,15 @@ function STRSEOBlock(){
         ].map((c,i)=>(<div key={i} style={{padding:"14px 16px",background:T.bgCard,border:"1px solid "+T.border,borderRadius:8,cursor:"pointer",transition:"border-color 0.15s"}}
           onMouseEnter={e=>e.currentTarget.style.borderColor=T.goldDim}
           onMouseLeave={e=>e.currentTarget.style.borderColor=T.border}>
-          <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 4px"}}>{c.label}</p>
-          <p style={{fontSize:11,color:T.textMid,margin:0}}>{c.sub}</p>
+          <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 4px"}}>{c.label}</p>
+          <p style={{fontSize:12.5,color:T.textMid,margin:0}}>{c.sub}</p>
         </div>))}
       </div>
 
       <div style={{marginTop:32,padding:"20px 24px",background:T.bgCard,borderRadius:8,border:"1px solid "+T.border}}>
-        <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{"Why These Calculations Matter"}</p>
-        <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,margin:"0 0 10px"}}>{"Tax calculators provide estimates only. Actual tax results depend on your filing status, income, depreciation history, passive activity limitations, state tax rules, and other factors specific to your situation."}</p>
-        <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,margin:0}}>{"RealtyTaxTools was built by a licensed CPA to help investors understand common real estate tax calculations using IRS rules and publicly available guidance. For complex transactions — including cost segregation studies, 1031 exchanges, depreciation recapture planning, or large property sales — consult a qualified tax professional."}</p>
+        <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{"Why These Calculations Matter"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,margin:"0 0 10px"}}>{"Tax calculators provide estimates only. Actual tax results depend on your filing status, income, depreciation history, passive activity limitations, state tax rules, and other factors specific to your situation."}</p>
+        <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,margin:0}}>{"RealtyTaxTools was built by a licensed CPA to help investors understand common real estate tax calculations using IRS rules and publicly available guidance. For complex transactions — including cost segregation studies, 1031 exchanges, depreciation recapture planning, or large property sales — consult a qualified tax professional."}</p>
       </div>
     </div>
   );
@@ -3689,12 +3691,12 @@ function CostSegCalc({lang:L="en"}){
   return(
     <div>
       <div style={{marginBottom:16}}>
-        <h3 style={{margin:"0 0 4px",fontSize:15,fontWeight:400,color:T.gold}}>{"Cost Segregation Savings Estimator"}</h3>
-        <p style={{margin:0,fontSize:12,color:T.textDim}}>{"See how much extra depreciation you could unlock in Year 1 — and whether a cost seg study pays for itself."}</p>
+        <h3 style={{margin:"0 0 6px",fontSize:22,fontWeight:800,letterSpacing:"-0.02em",color:T.text}}>{"Cost Segregation Savings Estimator"}</h3>
+        <p style={{margin:0,fontSize:13.5,color:T.textDim}}>{"See how much extra depreciation you could unlock in Year 1 — and whether a cost seg study pays for itself."}</p>
       </div>
 
       <div style={{padding:"12px 14px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,marginBottom:8}}>
-        <p style={{fontSize:10,color:T.gold,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.08em",margin:"0 0 10px"}}>{"Property Details"}</p>
+        <p style={{fontSize:11.5,color:T.gold,fontWeight:700,textTransform:"none",letterSpacing:"0.005em",margin:"0 0 10px"}}>{"Property Details"}</p>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
           <Fld label="Purchase Price"><Inp value={inp.purchasePrice} onChange={v=>s("purchasePrice",v)} prefix="$" placeholder="350000"/></Fld>
           <Fld label="Building %" hint="Exclude land — typically 75–85%"><Inp value={inp.buildingPct} onChange={v=>s("buildingPct",v)} placeholder="80"/></Fld>
@@ -3704,7 +3706,7 @@ function CostSegCalc({lang:L="en"}){
           </Fld>
         </div>
         {/* Bonus % reference */}
-        <div style={{marginTop:8,padding:"6px 10px",background:"rgba(200,169,110,0.04)",borderRadius:4,fontSize:9,color:T.textDim,lineHeight:1.5}}>
+        <div style={{marginTop:8,padding:"6px 10px",background:"rgba(30,91,71,0.04)",borderRadius:4,fontSize:10.5,color:T.textDim,lineHeight:1.5}}>
           {"Bonus depreciation (5/7/15yr property only): 100% permanently for qualifying property acquired AND placed in service after 1/19/2025 (OBBBA). Property acquired before 1/20/2025 stays on the old phase-down (2024: 60% · 2025: 40% · 2026: 20%). Confirm your acquisition date with your CPA."}
         </div>
       </div>
@@ -3713,46 +3715,46 @@ function CostSegCalc({lang:L="en"}){
         <div>
           {/* Side by side Year 1 */}
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:8}}>
-            <div style={{padding:"12px",background:"rgba(40,40,60,0.5)",border:"1px solid "+T.border,borderRadius:8}}>
-              <p style={{fontSize:9,color:T.textDim,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.08em",margin:"0 0 8px"}}>{"Without Cost Seg"}</p>
-              <div style={{fontSize:9,color:T.textDim,marginBottom:4}}>{"Year 1 Depreciation"}</div>
-              <div style={{fontSize:24,color:T.textMid,fontWeight:300,marginBottom:4}}>{fmt(totalWithout)}</div>
-              <div style={{fontSize:9,color:T.textDim,marginBottom:8}}>{"27.5yr straight-line only"}</div>
+            <div style={{padding:"12px",background:"rgba(21,32,28,0.08)",border:"1px solid "+T.border,borderRadius:8}}>
+              <p style={{fontSize:10.5,color:T.textDim,fontWeight:700,textTransform:"none",letterSpacing:"0.005em",margin:"0 0 8px"}}>{"Without Cost Seg"}</p>
+              <div style={{fontSize:10.5,color:T.textDim,marginBottom:4}}>{"Year 1 Depreciation"}</div>
+              <div style={{fontSize:24,color:T.textMid,fontWeight:750,marginBottom:4}}>{fmt(totalWithout)}</div>
+              <div style={{fontSize:10.5,color:T.textDim,marginBottom:8}}>{"27.5yr straight-line only"}</div>
               <div style={{borderTop:"1px solid "+T.border,paddingTop:6}}>
-                <div style={{fontSize:9,color:T.textDim,marginBottom:2}}>{"Year 2+ (every year)"}</div>
-                <div style={{fontSize:16,color:T.textMid,fontWeight:300}}>{fmt(annualStandard)}</div>
+                <div style={{fontSize:10.5,color:T.textDim,marginBottom:2}}>{"Year 2+ (every year)"}</div>
+                <div style={{fontSize:16,color:T.textMid,fontWeight:750}}>{fmt(annualStandard)}</div>
               </div>
             </div>
-            <div style={{padding:"12px",background:"linear-gradient(135deg,#0a1a0e,#080e0a)",border:"1px solid #1a4020",borderRadius:8}}>
-              <p style={{fontSize:9,color:T.green,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.08em",margin:"0 0 8px"}}>{"With Cost Seg"}</p>
-              <div style={{fontSize:9,color:T.textDim,marginBottom:4}}>{"Year 1 Depreciation"}</div>
-              <div style={{fontSize:24,color:T.green,fontWeight:300,marginBottom:4}}>{fmt(totalWithCostSegYr1)}</div>
-              <div style={{fontSize:9,color:"#3a7040",marginBottom:8}}>{"Bonus + 5/15yr components"}</div>
+            <div style={{padding:"12px",background:"linear-gradient(135deg,#EAF5EE,#FFFFFF)",border:"1px solid #CFE6D8",borderRadius:8}}>
+              <p style={{fontSize:10.5,color:T.green,fontWeight:700,textTransform:"none",letterSpacing:"0.005em",margin:"0 0 8px"}}>{"With Cost Seg"}</p>
+              <div style={{fontSize:10.5,color:T.textDim,marginBottom:4}}>{"Year 1 Depreciation"}</div>
+              <div style={{fontSize:24,color:T.green,fontWeight:750,marginBottom:4}}>{fmt(totalWithCostSegYr1)}</div>
+              <div style={{fontSize:10.5,color:"#2A7650",marginBottom:8}}>{"Bonus + 5/15yr components"}</div>
               <div style={{borderTop:"1px solid rgba(74,144,96,0.3)",paddingTop:6}}>
-                <div style={{fontSize:9,color:T.textDim,marginBottom:2}}>{"Year 2+ (ongoing)"}</div>
-                <div style={{fontSize:16,color:T.green,fontWeight:300}}>{fmt(totalWithCostSegYr2)}</div>
-                <div style={{fontSize:9,color:"#3a7040"}}>{"Higher than standard — 5/15yr still running"}</div>
+                <div style={{fontSize:10.5,color:T.textDim,marginBottom:2}}>{"Year 2+ (ongoing)"}</div>
+                <div style={{fontSize:16,color:T.green,fontWeight:750}}>{fmt(totalWithCostSegYr2)}</div>
+                <div style={{fontSize:10.5,color:"#2A7650"}}>{"Higher than standard — 5/15yr still running"}</div>
               </div>
             </div>
           </div>
 
           {/* Key numbers */}
-          <div style={{background:"linear-gradient(135deg,#0d1a08,#0a1205)",border:"1px solid #1a4020",borderRadius:10,padding:"14px 16px",marginBottom:8}}>
-            <p style={{fontSize:10,color:T.green,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",margin:"0 0 12px"}}>{"Year 1 Impact"}</p>
+          <div style={{background:"linear-gradient(135deg,#F2F7F4,#FFFFFF)",border:"1px solid #CFE6D8",borderRadius:10,padding:"14px 16px",marginBottom:8}}>
+            <p style={{fontSize:11.5,color:T.green,fontWeight:700,letterSpacing:"0.005em",textTransform:"none",margin:"0 0 12px"}}>{"Year 1 Impact"}</p>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
               <div>
-                <div style={{fontSize:9,color:T.textDim,textTransform:"uppercase",letterSpacing:"0.06em",marginBottom:2}}>{"Extra Year 1 Deduction"}</div>
-                <div style={{fontSize:26,color:T.gold,fontWeight:300}}>{fmt(extraDeprYr1)}</div>
-                <div style={{fontSize:9,color:T.textDim}}>{"vs straight-line"}</div>
+                <div style={{fontSize:10.5,color:T.textDim,textTransform:"none",letterSpacing:"0.005em",marginBottom:2}}>{"Extra Year 1 Deduction"}</div>
+                <div style={{fontSize:26,color:T.gold,fontWeight:750}}>{fmt(extraDeprYr1)}</div>
+                <div style={{fontSize:10.5,color:T.textDim}}>{"vs straight-line"}</div>
               </div>
               <div>
-                <div style={{fontSize:9,color:T.textDim,textTransform:"uppercase",letterSpacing:"0.06em",marginBottom:2}}>{"Tax Saved @ "+inp.taxBracket+"%"}</div>
-                <div style={{fontSize:26,color:T.green,fontWeight:300}}>{fmt(taxSavingYr1)}</div>
-                <div style={{fontSize:9,color:T.textDim}}>{"Year 1 only"}</div>
+                <div style={{fontSize:10.5,color:T.textDim,textTransform:"none",letterSpacing:"0.005em",marginBottom:2}}>{"Tax Saved @ "+inp.taxBracket+"%"}</div>
+                <div style={{fontSize:26,color:T.green,fontWeight:750}}>{fmt(taxSavingYr1)}</div>
+                <div style={{fontSize:10.5,color:T.textDim}}>{"Year 1 only"}</div>
               </div>
             </div>
             {paybackYrs!==null&&(
-              <div style={{marginTop:12,padding:"8px 12px",background:"rgba(74,144,96,0.1)",borderRadius:6,fontSize:11}}>
+              <div style={{marginTop:12,padding:"8px 12px",background:"rgba(74,144,96,0.1)",borderRadius:6,fontSize:12.5}}>
                 {taxSavingYr1>0
                   ?<span style={{color:T.textMid}}>
                     {"Study costs ~$3,000–8,000. At your bracket, a $5,000 study pays back in "}
@@ -3769,9 +3771,9 @@ function CostSegCalc({lang:L="en"}){
 
           {/* Breakdown table */}
           <div style={{padding:"10px 14px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,marginBottom:8}}>
-            <p style={{fontSize:9,color:T.goldDim,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.08em",margin:"0 0 8px"}}>{"Estimated Component Breakdown"}</p>
-            <p style={{fontSize:9,color:T.textDim,margin:"0 0 8px",fontStyle:"italic"}}>{"Typical residential allocation, for illustration only. Your actual study results will differ."}</p>
-            <table style={{width:"100%",borderCollapse:"collapse",fontSize:10}}>
+            <p style={{fontSize:10.5,color:T.goldDim,fontWeight:700,textTransform:"none",letterSpacing:"0.005em",margin:"0 0 8px"}}>{"Estimated Component Breakdown"}</p>
+            <p style={{fontSize:10.5,color:T.textDim,margin:"0 0 8px",fontStyle:"normal"}}>{"Typical residential allocation, for illustration only. Your actual study results will differ."}</p>
+            <table style={{width:"100%",borderCollapse:"collapse",fontSize:11.5}}>
               <thead>
                 <tr style={{borderBottom:"1px solid "+T.border}}>
                   {["Asset Class","Basis","Year 1","Year 2+"].map((h,i)=>(
@@ -3783,7 +3785,7 @@ function CostSegCalc({lang:L="en"}){
                 {[
                   {l:"Structure (27.5yr SL)",basis:struct,yr1:yr1_struct,yr2:yr2_struct,c:T.textMid},
                   {l:"5yr property — appliances, carpet",basis:seg5,yr1:yr1_5,yr2:yr2_5,c:T.gold},
-                  {l:"15yr property — land improvements",basis:seg15,yr1:yr1_15,yr2:yr2_15,c:"#9a7a60"},
+                  {l:"15yr property — land improvements",basis:seg15,yr1:yr1_15,yr2:yr2_15,c:"#8A5A40"},
                 ].map((r,i)=>(
                   <tr key={i} style={{borderBottom:"1px solid "+T.border+"40"}}>
                     <td style={{padding:"5px 6px",color:r.c}}>{r.l}</td>
@@ -3811,12 +3813,12 @@ function CostSegCalc({lang:L="en"}){
           <IBox>{"This is an estimate only. A real cost segregation study requires an engineering analysis by a qualified firm. 100% bonus depreciation applies to 5/7/15yr property acquired and placed in service after 1/19/2025 (OBBBA); property acquired before 1/20/2025 stays on the old phase-down (40% if placed in service in 2025, 20% in 2026). Structure (27.5yr) does not qualify for bonus depreciation. Always confirm current rates with your CPA."}</IBox>
 
           {/* Fixed CTA — accurate description */}
-          <div style={{marginTop:12,padding:"12px 16px",background:"linear-gradient(135deg,rgba(200,169,110,0.08),rgba(200,169,110,0.04))",border:"1px solid "+T.goldDim+"50",borderRadius:10,textAlign:"center"}}>
-            <p style={{fontSize:12,color:T.gold,fontWeight:700,margin:"0 0 4px"}}>{"Track your full depreciation schedule"}</p>
-            <p style={{fontSize:11,color:T.textDim,margin:"0 0 10px"}}>{"The Real Estate Tax Workbook includes a depreciation schedule, basis calculator, and Schedule E tracker — all in one Excel file."}</p>
+          <div style={{marginTop:12,padding:"12px 16px",background:"linear-gradient(135deg,rgba(30,91,71,0.08),rgba(30,91,71,0.04))",border:"1px solid "+T.goldDim+"50",borderRadius:10,textAlign:"center"}}>
+            <p style={{fontSize:13.5,color:T.gold,fontWeight:700,margin:"0 0 4px"}}>{"Track your full depreciation schedule"}</p>
+            <p style={{fontSize:12.5,color:T.textDim,margin:"0 0 10px"}}>{"The Real Estate Tax Workbook includes a depreciation schedule, basis calculator, and Schedule E tracker — all in one Excel file."}</p>
             <a href="https://realtytaxtools.gumroad.com/l/xldteyv" target="_blank" rel="noopener noreferrer"
-              style={{display:"inline-block",padding:"9px 20px",borderRadius:7,fontSize:12,fontWeight:700,textDecoration:"none",
-                background:"linear-gradient(135deg,"+T.gold+","+T.goldLight+")",color:"#050608"}}>
+              style={{display:"inline-block",padding:"9px 20px",borderRadius:7,fontSize:13.5,fontWeight:700,textDecoration:"none",
+                background:"linear-gradient(135deg,"+T.gold+","+T.goldLight+")",color:"#FFFFFF"}}>
               {"Get the Workbook — $47 →"}
             </a>
           </div>
@@ -3824,7 +3826,7 @@ function CostSegCalc({lang:L="en"}){
       )}
 
       {!buildingBasis&&(
-        <div style={{padding:"24px",textAlign:"center",color:T.textDim,fontSize:12}}>
+        <div style={{padding:"24px",textAlign:"center",color:T.textDim,fontSize:13.5}}>
           {"Enter a purchase price above to see your estimated savings."}
         </div>
       )}
@@ -3835,7 +3837,7 @@ function CostSegCalc({lang:L="en"}){
 function CostSegSEOBlock(){
   return(
     <div style={{maxWidth:800,margin:"40px auto 0",padding:"0 20px 40px"}}>
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,marginBottom:16,borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,marginBottom:16,borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"What Is Cost Segregation and How Does It Save Taxes?"}
       </h2>
       <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:14}}>
@@ -3845,7 +3847,7 @@ function CostSegSEOBlock(){
         {"The primary benefit is timing. Cost segregation does not usually create additional depreciation — it allows investors to claim more depreciation earlier in the ownership period, improving cash flow and reducing current-year tax liability."}
       </p>
 
-      <h3 style={{fontSize:16,fontWeight:500,color:T.gold,margin:"24px 0 10px"}}>
+      <h3 style={{fontSize:16,fontWeight:750,color:T.gold,margin:"24px 0 10px"}}>
         {"Example: Cost Segregation Tax Savings"}
       </h3>
       <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:8}}>
@@ -3858,7 +3860,7 @@ function CostSegSEOBlock(){
         {"For an investor in a 30% combined federal and state tax bracket, that additional deduction could reduce taxes by roughly $15,000 to $25,000 in the first year alone."}
       </p>
 
-      <h3 style={{fontSize:16,fontWeight:500,color:T.gold,margin:"24px 0 10px"}}>
+      <h3 style={{fontSize:16,fontWeight:750,color:T.gold,margin:"24px 0 10px"}}>
         {"Asset Categories Identified in a Cost Segregation Study"}
       </h3>
       {[
@@ -3868,19 +3870,19 @@ function CostSegSEOBlock(){
         {cls:"27.5-year or 39-year property",items:"Building structure, roof, walls, foundation, and core building systems. Standard straight-line depreciation — does not qualify for bonus depreciation."},
       ].map((item,i)=>(
         <div key={i} style={{marginBottom:10,padding:"12px 16px",background:T.bgCard,borderRadius:8,border:"1px solid "+T.border}}>
-          <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 4px"}}>{item.cls}</p>
-          <p style={{fontSize:13,color:T.textMid,margin:0,lineHeight:1.6}}>{item.items}</p>
+          <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 4px"}}>{item.cls}</p>
+          <p style={{fontSize:14,color:T.textMid,margin:0,lineHeight:1.6}}>{item.items}</p>
         </div>
       ))}
 
-      <h3 style={{fontSize:16,fontWeight:500,color:T.gold,margin:"24px 0 10px"}}>
+      <h3 style={{fontSize:16,fontWeight:750,color:T.gold,margin:"24px 0 10px"}}>
         {"Bonus Depreciation and Cost Segregation"}
       </h3>
       <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:14}}>
         {"Bonus depreciation allows investors to immediately deduct a percentage of qualifying 5-, 7-, and 15-year property placed in service during the year. The One Big Beautiful Bill Act (OBBBA), signed into law in July 2025, permanently restored 100% bonus depreciation for qualifying property acquired and placed in service after January 19, 2025. Property acquired before that date remains on the older phase-down schedule (40% if placed in service in 2025, 20% in 2026) — consult your CPA about your acquisition date. Cost segregation identifies the assets eligible for bonus depreciation."}
       </p>
 
-      <h3 style={{fontSize:16,fontWeight:500,color:T.gold,margin:"24px 0 10px"}}>
+      <h3 style={{fontSize:16,fontWeight:750,color:T.gold,margin:"24px 0 10px"}}>
         {"Is Cost Segregation Worth It?"}
       </h3>
       <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:8}}>
@@ -3893,7 +3895,7 @@ function CostSegSEOBlock(){
         {"Use the Cost Segregation Estimator above to determine whether a study is likely to generate more tax savings than it costs."}
       </p>
 
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"Frequently Asked Questions"}
       </h2>
       {[
@@ -3918,14 +3920,14 @@ function CostSegSEOBlock(){
       ].map((f,i)=>(
         <div key={i} style={{marginBottom:20,padding:"16px",background:T.bgCard,borderRadius:8,border:"1px solid "+T.border}}>
           <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{f.q}</p>
-          <p style={{fontSize:13,color:T.textMid,lineHeight:1.7,margin:0}}>{f.a}</p>
+          <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,margin:0}}>{f.a}</p>
         </div>
       ))}
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"Real-World Example: Cost Segregation on a $500,000 Rental Property"}
       </h2>
       <div style={{background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,padding:"20px 24px",marginBottom:16}}>
-        <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"Step 1 — Standard depreciation (no cost seg)"}</p>
+        <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"Step 1 — Standard depreciation (no cost seg)"}</p>
         {[
           {label:"Purchase price",value:"$500,000"},
           {label:"Land allocation (20%)",value:"($100,000)"},
@@ -3933,13 +3935,13 @@ function CostSegSEOBlock(){
           {label:"Standard annual depreciation ($400,000 ÷ 27.5)",value:"$14,545/yr"},
         ].map((row,i)=>(
           <div key={i} style={{display:"flex",justifyContent:"space-between",padding:"6px 0",borderBottom:"1px solid "+T.border+"50"}}>
-            <span style={{fontSize:12,color:T.textMid}}>{row.label}</span>
-            <span style={{fontSize:12,color:T.text,fontFamily:"monospace"}}>{row.value}</span>
+            <span style={{fontSize:13.5,color:T.textMid}}>{row.label}</span>
+            <span style={{fontSize:13.5,color:T.text,fontVariantNumeric:"tabular-nums"}}>{row.value}</span>
           </div>
         ))}
       </div>
       <div style={{background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,padding:"20px 24px",marginBottom:16}}>
-        <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"Step 2 — After cost segregation study (20% reclassified = $80,000)"}</p>
+        <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"Step 2 — After cost segregation study (20% reclassified = $80,000)"}</p>
         {[
           {label:"Bonus depreciation (100% × $80,000 reclassified assets, OBBBA)",value:"$80,000",bold:false},
           {label:"Remaining accelerated assets on 5–15 year schedule",value:"$0",bold:false},
@@ -3949,28 +3951,28 @@ function CostSegSEOBlock(){
           {label:"Additional Year 1 deduction",value:"$77,091",bold:true},
         ].map((row,i)=>(
           <div key={i} style={{display:"flex",justifyContent:"space-between",padding:"6px 0",borderBottom:"1px solid "+T.border+"50"}}>
-            <span style={{fontSize:12,color:row.bold?T.gold:T.textMid,fontWeight:row.bold?600:400}}>{row.label}</span>
-            <span style={{fontSize:12,color:row.bold?T.gold:T.text,fontWeight:row.bold?700:400,fontFamily:"monospace"}}>{row.value}</span>
+            <span style={{fontSize:13.5,color:row.bold?T.gold:T.textMid,fontWeight:row.bold?600:400}}>{row.label}</span>
+            <span style={{fontSize:13.5,color:row.bold?T.gold:T.text,fontWeight:row.bold?700:400,fontVariantNumeric:"tabular-nums"}}>{row.value}</span>
           </div>
         ))}
         <div style={{marginTop:14,padding:"12px 16px",background:"rgba(74,144,96,0.08)",borderRadius:6,border:"1px solid rgba(74,144,96,0.25)"}}>
-          <p style={{fontSize:12,color:T.green,fontWeight:600,margin:"0 0 4px"}}>
+          <p style={{fontSize:13.5,color:T.green,fontWeight:600,margin:"0 0 4px"}}>
             {"At a 32% tax bracket → federal tax savings: "}
             <strong>{"≈ $24,669 in Year 1 alone"}</strong>
           </p>
-          <p style={{fontSize:12,color:T.textMid,margin:0}}>{"Study cost typically $5,000–$10,000. In this example, Year 1 tax savings exceed the study cost — making cost segregation cash-flow positive from day one."}</p>
+          <p style={{fontSize:13.5,color:T.textMid,margin:0}}>{"Study cost typically $5,000–$10,000. In this example, Year 1 tax savings exceed the study cost — making cost segregation cash-flow positive from day one."}</p>
         </div>
       </div>
-      <div style={{padding:"12px 16px",background:"rgba(200,169,110,0.05)",border:"1px solid "+T.border,borderRadius:8,marginBottom:16}}>
-        <p style={{fontSize:12,fontWeight:600,color:T.gold,margin:"0 0 6px"}}>{"Why This Matters"}</p>
-        <p style={{fontSize:12,color:T.textMid,margin:0,lineHeight:1.7}}>{"Cost segregation accelerates deductions into earlier years, improving cash flow when investors need it most — typically in the first 1–5 years of ownership when carrying costs are highest. The total depreciation over the property’s life is the same; cost segregation simply lets you use more of it sooner, when the tax savings have the most compounding value."}</p>
+      <div style={{padding:"12px 16px",background:"rgba(30,91,71,0.05)",border:"1px solid "+T.border,borderRadius:8,marginBottom:16}}>
+        <p style={{fontSize:13.5,fontWeight:600,color:T.gold,margin:"0 0 6px"}}>{"Why This Matters"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,margin:0,lineHeight:1.7}}>{"Cost segregation accelerates deductions into earlier years, improving cash flow when investors need it most — typically in the first 1–5 years of ownership when carrying costs are highest. The total depreciation over the property’s life is the same; cost segregation simply lets you use more of it sooner, when the tax savings have the most compounding value."}</p>
       </div>
-      <div style={{padding:"14px 18px",background:"rgba(74,111,168,0.08)",border:"1px solid #2a3848",borderRadius:8,marginBottom:20}}>
-        <p style={{fontSize:12,fontWeight:600,color:"#6a9fd8",margin:"0 0 6px"}}>{"⚠ CPA Note"}</p>
-        <p style={{fontSize:12,color:T.textMid,margin:0,lineHeight:1.7}}>{"The example above is a simplified illustration. Actual tax results depend on purchase price allocation, depreciation history, state taxes, passive activity limitations, holding period, and individual income level. Consult a licensed CPA before ordering a cost segregation study."}</p>
+      <div style={{padding:"14px 18px",background:"rgba(74,111,168,0.08)",border:"1px solid #CFD8D3",borderRadius:8,marginBottom:20}}>
+        <p style={{fontSize:13.5,fontWeight:600,color:"#2D5B8A",margin:"0 0 6px"}}>{"⚠ CPA Note"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,margin:0,lineHeight:1.7}}>{"The example above is a simplified illustration. Actual tax results depend on purchase price allocation, depreciation history, state taxes, passive activity limitations, holding period, and individual income level. Consult a licensed CPA before ordering a cost segregation study."}</p>
       </div>
 
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"Related Calculators"}
       </h2>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:32}}>
@@ -3982,15 +3984,15 @@ function CostSegSEOBlock(){
         ].map((c,i)=>(<div key={i} style={{padding:"14px 16px",background:T.bgCard,border:"1px solid "+T.border,borderRadius:8,cursor:"pointer",transition:"border-color 0.15s"}}
           onMouseEnter={e=>e.currentTarget.style.borderColor=T.goldDim}
           onMouseLeave={e=>e.currentTarget.style.borderColor=T.border}>
-          <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 4px"}}>{c.label}</p>
-          <p style={{fontSize:11,color:T.textMid,margin:0}}>{c.sub}</p>
+          <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 4px"}}>{c.label}</p>
+          <p style={{fontSize:12.5,color:T.textMid,margin:0}}>{c.sub}</p>
         </div>))}
       </div>
 
       <div style={{marginTop:32,padding:"20px 24px",background:T.bgCard,borderRadius:8,border:"1px solid "+T.border}}>
-        <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{"Why These Calculations Matter"}</p>
-        <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,margin:"0 0 10px"}}>{"Tax calculators provide estimates only. Actual tax results depend on your filing status, income, depreciation history, passive activity limitations, state tax rules, and other factors specific to your situation."}</p>
-        <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,margin:0}}>{"RealtyTaxTools was built by a licensed CPA to help investors understand common real estate tax calculations using IRS rules and publicly available guidance. For complex transactions — including cost segregation studies, 1031 exchanges, depreciation recapture planning, or large property sales — consult a qualified tax professional."}</p>
+        <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{"Why These Calculations Matter"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,margin:"0 0 10px"}}>{"Tax calculators provide estimates only. Actual tax results depend on your filing status, income, depreciation history, passive activity limitations, state tax rules, and other factors specific to your situation."}</p>
+        <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,margin:0}}>{"RealtyTaxTools was built by a licensed CPA to help investors understand common real estate tax calculations using IRS rules and publicly available guidance. For complex transactions — including cost segregation studies, 1031 exchanges, depreciation recapture planning, or large property sales — consult a qualified tax professional."}</p>
       </div>
     </div>
   );
@@ -4068,26 +4070,26 @@ function MortgageCalc({lang:L="en"}){
   return(
     <div>
       <div style={{marginBottom:16}}>
-        <h3 style={{margin:"0 0 4px",fontSize:15,fontWeight:400,color:T.gold}}>{"Mortgage & Investment Property Calculator"}</h3>
-        <p style={{margin:0,fontSize:12,color:T.textDim}}>{"Monthly payment, total cost, cash-on-cash return, cap rate — everything before you make an offer"}</p>
+        <h3 style={{margin:"0 0 6px",fontSize:22,fontWeight:800,letterSpacing:"-0.02em",color:T.text}}>{"Mortgage & Investment Property Calculator"}</h3>
+        <p style={{margin:0,fontSize:13.5,color:T.textDim}}>{"Monthly payment, total cost, cash-on-cash return, cap rate — everything before you make an offer"}</p>
       </div>
 
       {/* Mode toggle */}
       <div style={{display:"flex",gap:4,marginBottom:12,padding:"3px",background:T.bgCard,borderRadius:8,border:"1px solid "+T.border}}>
-        {[{v:"buy",l:"🏠 Buy / Primary",d:"Payment & affordability"},{v:"invest",l:"📈 Investment",d:"Cash flow & returns"}].map(m=>(
+        {[{v:"buy",l:"Buy / Primary",d:"Payment & affordability"},{v:"invest",l:"Investment",d:"Cash flow & returns"}].map(m=>(
           <button key={m.v} onClick={()=>s("mode",m.v)}
             style={{flex:1,padding:"7px",borderRadius:6,cursor:"pointer",fontFamily:"inherit",border:"none",
               background:inp.mode===m.v?"linear-gradient(135deg,"+T.gold+","+T.goldLight+")":T.bgCard2,
-              color:inp.mode===m.v?"#050608":T.textMid}}>
-            <div style={{fontSize:12,fontWeight:inp.mode===m.v?700:400}}>{m.l}</div>
-            <div style={{fontSize:9,opacity:0.7}}>{m.d}</div>
+              color:inp.mode===m.v?"#FFFFFF":T.textMid}}>
+            <div style={{fontSize:13.5,fontWeight:inp.mode===m.v?700:400}}>{m.l}</div>
+            <div style={{fontSize:10.5,opacity:0.7}}>{m.d}</div>
           </button>
         ))}
       </div>
 
       {/* Main inputs */}
       <div style={{padding:"12px 14px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,marginBottom:8}}>
-        <p style={{fontSize:10,color:T.gold,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.08em",margin:"0 0 10px"}}>{"Property & Loan"}</p>
+        <p style={{fontSize:11.5,color:T.gold,fontWeight:700,textTransform:"none",letterSpacing:"0.005em",margin:"0 0 10px"}}>{"Property & Loan"}</p>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
           <Fld label="Purchase Price"><Inp value={inp.price} onChange={v=>s("price",v)} prefix="$" placeholder="350000"/></Fld>
           <Fld label="Interest Rate" hint="Annual %"><Inp value={inp.rate} onChange={v=>s("rate",v)} placeholder="7.25"/></Fld>
@@ -4106,7 +4108,7 @@ function MortgageCalc({lang:L="en"}){
 
       {/* Monthly costs */}
       <div style={{padding:"12px 14px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,marginBottom:8}}>
-        <p style={{fontSize:10,color:T.gold,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.08em",margin:"0 0 10px"}}>{"Monthly Costs"}</p>
+        <p style={{fontSize:11.5,color:T.gold,fontWeight:700,textTransform:"none",letterSpacing:"0.005em",margin:"0 0 10px"}}>{"Monthly Costs"}</p>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
           <Fld label="Property Tax Rate %" hint="Annual. Find on county website."><Inp value={inp.propTaxRate} onChange={v=>s("propTaxRate",v)} placeholder="1.2"/></Fld>
           <Fld label="Homeowners Insurance /yr"><Inp value={inp.insurance} onChange={v=>s("insurance",v)} prefix="$" placeholder="1200"/></Fld>
@@ -4118,7 +4120,7 @@ function MortgageCalc({lang:L="en"}){
       {/* Investment inputs */}
       {inp.mode==="invest"&&(
         <div style={{padding:"12px 14px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,marginBottom:8}}>
-          <p style={{fontSize:10,color:T.gold,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.08em",margin:"0 0 10px"}}>{"Rental Income & Expenses"}</p>
+          <p style={{fontSize:11.5,color:T.gold,fontWeight:700,textTransform:"none",letterSpacing:"0.005em",margin:"0 0 10px"}}>{"Rental Income & Expenses"}</p>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
             <Fld label="Monthly Rent" hint="Gross rent collected"><Inp value={inp.monthlyRent} onChange={v=>s("monthlyRent",v)} prefix="$" placeholder="2800"/></Fld>
             <Fld label="Vacancy %" hint="Typical 5–10%"><Inp value={inp.vacancyPct} onChange={v=>s("vacancyPct",v)} placeholder="8"/></Fld>
@@ -4132,17 +4134,17 @@ function MortgageCalc({lang:L="en"}){
       {price>0&&parse(inp.rate)>0&&(
         <div>
           {/* Payment summary */}
-          <div style={{background:"linear-gradient(135deg,#0a100a,#060a06)",border:"1px solid "+T.goldDim+"60",borderRadius:10,padding:"14px 16px",marginBottom:10}}>
-            <p style={{fontSize:10,color:T.goldDim,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",margin:"0 0 12px"}}>{"Monthly Payment Breakdown"}</p>
+          <div style={{background:"linear-gradient(135deg,#F2F7F4,#FFFFFF)",border:"1px solid "+T.goldDim+"60",borderRadius:10,padding:"14px 16px",marginBottom:10}}>
+            <p style={{fontSize:11.5,color:T.goldDim,fontWeight:700,letterSpacing:"0.005em",textTransform:"none",margin:"0 0 12px"}}>{"Monthly Payment Breakdown"}</p>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:12}}>
               <div>
-                <div style={{fontSize:9,color:T.textDim,textTransform:"uppercase",letterSpacing:"0.06em",marginBottom:2}}>{"Principal & Interest"}</div>
+                <div style={{fontSize:10.5,color:T.textDim,textTransform:"none",letterSpacing:"0.005em",marginBottom:2}}>{"Principal & Interest"}</div>
                 <div style={{fontSize:28,color:T.gold,fontWeight:200}}>{fmt(pmt)}</div>
               </div>
               <div>
-                <div style={{fontSize:9,color:T.textDim,textTransform:"uppercase",letterSpacing:"0.06em",marginBottom:2}}>{"Total Monthly (PITI"+(hoa>0?"+HOA":"")+")"}</div>
-                <div style={{fontSize:28,color:pmt>0?"#c8a96e":T.textDim,fontWeight:200}}>{fmt(totalMonthly)}</div>
-                <div style={{fontSize:9,color:T.textDim}}>{pmi>0?"incl. PMI "+fmt(pmi)+"/mo":ltv<=0.80?"no PMI":""}</div>
+                <div style={{fontSize:10.5,color:T.textDim,textTransform:"none",letterSpacing:"0.005em",marginBottom:2}}>{"Total Monthly (PITI"+(hoa>0?"+HOA":"")+")"}</div>
+                <div style={{fontSize:28,color:pmt>0?"#1E5B47":T.textDim,fontWeight:200}}>{fmt(totalMonthly)}</div>
+                <div style={{fontSize:10.5,color:T.textDim}}>{pmi>0?"incl. PMI "+fmt(pmi)+"/mo":ltv<=0.80?"no PMI":""}</div>
               </div>
             </div>
             {/* Payment bar breakdown */}
@@ -4151,10 +4153,10 @@ function MortgageCalc({lang:L="en"}){
                 <div style={{height:8,borderRadius:4,overflow:"hidden",display:"flex",marginBottom:6}}>
                   {[
                     {v:pmt,c:T.gold},
-                    {v:propTax,c:"#4a6fa8"},
-                    {v:insurance,c:"#9a7060"},
-                    {v:pmi,c:"#c07050"},
-                    {v:hoa,c:"#6a9060"},
+                    {v:propTax,c:"#2D5B8A"},
+                    {v:insurance,c:"#8A5A40"},
+                    {v:pmi,c:"#A9472F"},
+                    {v:hoa,c:"#2A7650"},
                   ].filter(x=>x.v>0).map((x,i)=>(
                     <div key={i} style={{flex:x.v,background:x.c,opacity:0.8}}/>
                   ))}
@@ -4162,14 +4164,14 @@ function MortgageCalc({lang:L="en"}){
                 <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
                   {[
                     {l:"P&I",v:pmt,c:T.gold},
-                    {l:"Tax",v:propTax,c:"#4a6fa8"},
-                    {l:"Ins",v:insurance,c:"#9a7060"},
-                    pmi>0?{l:"PMI",v:pmi,c:"#c07050"}:null,
-                    hoa>0?{l:"HOA",v:hoa,c:"#6a9060"}:null,
+                    {l:"Tax",v:propTax,c:"#2D5B8A"},
+                    {l:"Ins",v:insurance,c:"#8A5A40"},
+                    pmi>0?{l:"PMI",v:pmi,c:"#A9472F"}:null,
+                    hoa>0?{l:"HOA",v:hoa,c:"#2A7650"}:null,
                   ].filter(Boolean).map((x,i)=>(
                     <div key={i} style={{display:"flex",alignItems:"center",gap:4}}>
                       <div style={{width:8,height:8,borderRadius:2,background:x.c,opacity:0.8,flexShrink:0}}/>
-                      <span style={{fontSize:9,color:T.textDim}}>{x.l+": "+fmt(x.v)}</span>
+                      <span style={{fontSize:10.5,color:T.textDim}}>{x.l+": "+fmt(x.v)}</span>
                     </div>
                   ))}
                 </div>
@@ -4185,17 +4187,17 @@ function MortgageCalc({lang:L="en"}){
               {l:"Total Cash to Close",v:totalCashNeeded,d:"Down + closing",bold:true},
             ].map((x,i)=>(
               <div key={i} style={{padding:"10px 12px",background:T.bgCard2,border:"1px solid "+(x.bold?T.goldDim+"60":T.border),borderRadius:8}}>
-                <div style={{fontSize:9,color:T.textDim,marginBottom:3}}>{x.l}</div>
+                <div style={{fontSize:10.5,color:T.textDim,marginBottom:3}}>{x.l}</div>
                 <div style={{fontSize:16,color:x.bold?T.gold:T.text,fontWeight:x.bold?600:300}}>{fmt(x.v)}</div>
-                <div style={{fontSize:9,color:T.textDim,marginTop:2}}>{x.d}</div>
+                <div style={{fontSize:10.5,color:T.textDim,marginTop:2}}>{x.d}</div>
               </div>
             ))}
           </div>
 
           {/* Loan summary */}
           <div style={{padding:"10px 14px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,marginBottom:10}}>
-            <p style={{fontSize:10,color:T.gold,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.08em",margin:"0 0 8px"}}>{"Loan Summary"}</p>
-            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6,fontSize:11}}>
+            <p style={{fontSize:11.5,color:T.gold,fontWeight:700,textTransform:"none",letterSpacing:"0.005em",margin:"0 0 8px"}}>{"Loan Summary"}</p>
+            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6,fontSize:12.5}}>
               <div style={{display:"flex",justifyContent:"space-between"}}><span style={{color:T.textDim}}>{"Loan amount"}</span><span>{fmt(loanAmt)}</span></div>
               <div style={{display:"flex",justifyContent:"space-between"}}><span style={{color:T.textDim}}>{"LTV ratio"}</span><span style={{color:ltv>0.8?T.red:T.green}}>{pct(ltv)}</span></div>
               <div style={{display:"flex",justifyContent:"space-between"}}><span style={{color:T.textDim}}>{"First month interest"}</span><span>{fmt(firstInterest)}</span></div>
@@ -4211,8 +4213,8 @@ function MortgageCalc({lang:L="en"}){
 
           {/* Investment analysis */}
           {inp.mode==="invest"&&rent>0&&(
-            <div style={{padding:"10px 14px",background:"linear-gradient(135deg,#0a1a0e,#080e0a)",border:"1px solid #1a4020",borderRadius:8,marginBottom:10}}>
-              <p style={{fontSize:10,color:T.green,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.08em",margin:"0 0 10px"}}>{"Investment Analysis"}</p>
+            <div style={{padding:"10px 14px",background:"linear-gradient(135deg,#EAF5EE,#FFFFFF)",border:"1px solid #CFE6D8",borderRadius:8,marginBottom:10}}>
+              <p style={{fontSize:11.5,color:T.green,fontWeight:700,textTransform:"none",letterSpacing:"0.005em",margin:"0 0 10px"}}>{"Investment Analysis"}</p>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:10}}>
                 {[
                   {l:"Monthly Cash Flow",v:cashFlow,big:true,color:cashFlow>=0?T.green:T.red,signed:true},
@@ -4221,15 +4223,15 @@ function MortgageCalc({lang:L="en"}){
                   {l:"Cap Rate",v:capRate+"%",big:false,color:capRate>=6?T.green:capRate>=4?T.gold:T.red},
                   {l:"Gross Rent Multiplier",v:grm+"x",big:false,color:grm<=12?T.green:grm<=15?T.gold:T.red},
                 ].map((x,i)=>(
-                  <div key={i} style={{padding:"8px 10px",background:"rgba(0,0,0,0.2)",borderRadius:6}}>
-                    <div style={{fontSize:9,color:T.textDim,marginBottom:2}}>{x.l}</div>
-                    <div style={{fontSize:x.big?20:16,color:x.color,fontWeight:300}}>
+                  <div key={i} style={{padding:"8px 10px",background:"rgba(21,32,28,0.04)",borderRadius:6}}>
+                    <div style={{fontSize:10.5,color:T.textDim,marginBottom:2}}>{x.l}</div>
+                    <div style={{fontSize:x.big?20:16,color:x.color,fontWeight:750}}>
                       {typeof x.v==="number"?(x.v>=0?fmt(x.v):"("+fmt(Math.abs(x.v))+")"):x.v}
                     </div>
                   </div>
                 ))}
               </div>
-              <div style={{fontSize:11,color:T.textDim,display:"grid",gap:3}}>
+              <div style={{fontSize:12.5,color:T.textDim,display:"grid",gap:3}}>
                 <div style={{display:"flex",justifyContent:"space-between"}}><span>{"Effective gross income"}</span><span>{fmt(effectiveRent)+" /mo"}</span></div>
                 <div style={{display:"flex",justifyContent:"space-between"}}><span>{"Operating expenses"}</span><span>{fmt(opExpenses+propTax+insurance+hoa)+" /mo"}</span></div>
                 <div style={{display:"flex",justifyContent:"space-between"}}><span>{"Net Operating Income (NOI)"}</span><span>{fmt(noi)+" /mo"}</span></div>
@@ -4241,14 +4243,14 @@ function MortgageCalc({lang:L="en"}){
                   <span style={{color:cashFlow>=0?T.green:T.red}}>{cashFlow>=0?fmt(cashFlow):"("+fmt(Math.abs(cashFlow))+")"}</span>
                 </div>
               </div>
-              <div style={{marginTop:10,padding:"6px 10px",background:"rgba(0,0,0,0.2)",borderRadius:5,fontSize:9,color:T.textDim,lineHeight:1.5}}>
+              <div style={{marginTop:10,padding:"6px 10px",background:"rgba(21,32,28,0.04)",borderRadius:5,fontSize:10.5,color:T.textDim,lineHeight:1.5}}>
                 {"Note: does not include depreciation tax savings. Use the Depreciation Calculator to see your full after-tax return."}
               </div>
               {/* Cross-sell */}
-              <div style={{marginTop:10,padding:"8px 12px",background:"rgba(200,169,110,0.06)",border:"1px solid "+T.goldDim+"30",borderRadius:6,display:"flex",justifyContent:"space-between",alignItems:"center",gap:8}}>
+              <div style={{marginTop:10,padding:"8px 12px",background:"rgba(30,91,71,0.06)",border:"1px solid "+T.goldDim+"30",borderRadius:6,display:"flex",justifyContent:"space-between",alignItems:"center",gap:8}}>
                 <div>
-                  <p style={{fontSize:10,color:T.gold,fontWeight:600,margin:"0 0 2px"}}>{"Calculate your depreciation deduction →"}</p>
-                  <p style={{fontSize:9,color:T.textDim,margin:0}}>{"Annual depreciation on this property could offset your cash flow tax."}</p>
+                  <p style={{fontSize:11.5,color:T.gold,fontWeight:600,margin:"0 0 2px"}}>{"Calculate your depreciation deduction →"}</p>
+                  <p style={{fontSize:10.5,color:T.textDim,margin:0}}>{"Annual depreciation on this property could offset your cash flow tax."}</p>
                 </div>
               </div>
             </div>
@@ -4257,19 +4259,19 @@ function MortgageCalc({lang:L="en"}){
           {/* Amortization chart */}
           {amortData.length>0&&(
             <div style={{padding:"10px 14px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8}}>
-              <p style={{fontSize:10,color:T.gold,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.08em",margin:"0 0 10px"}}>{"Amortization — Loan Balance Over Time"}</p>
+              <p style={{fontSize:11.5,color:T.gold,fontWeight:700,textTransform:"none",letterSpacing:"0.005em",margin:"0 0 10px"}}>{"Amortization — Loan Balance Over Time"}</p>
               <div style={{position:"relative",height:100}}>
                 {amortData.map((d,i)=>{
                   const barH=Math.round(d.bal/loanAmt*100);
                   return(
                     <div key={i} style={{position:"absolute",bottom:0,left:i/amortData.length*100+"%",
                       width:Math.max(1,100/amortData.length*0.85)+"%",
-                      height:barH+"%",background:"rgba(200,169,110,0.4)",borderRadius:"2px 2px 0 0"}}
+                      height:barH+"%",background:"rgba(30,91,71,0.4)",borderRadius:"2px 2px 0 0"}}
                       title={"Year "+d.yr+": "+fmt(d.bal)+" remaining"}/>
                   );
                 })}
               </div>
-              <div style={{display:"flex",justifyContent:"space-between",fontSize:9,color:T.textDim,marginTop:4}}>
+              <div style={{display:"flex",justifyContent:"space-between",fontSize:10.5,color:T.textDim,marginTop:4}}>
                 <span>{"Year 1"}</span>
                 <span>{"Year "+Math.round(parseInt(inp.termYears)/2)}</span>
                 <span>{"Year "+inp.termYears}</span>
@@ -4280,7 +4282,7 @@ function MortgageCalc({lang:L="en"}){
       )}
 
       {(!price||!parse(inp.rate))&&(
-        <div style={{padding:"24px",textAlign:"center",color:T.textDim,fontSize:12}}>
+        <div style={{padding:"24px",textAlign:"center",color:T.textDim,fontSize:13.5}}>
           {"Enter a purchase price and interest rate to see your payment breakdown."}
         </div>
       )}
@@ -4291,7 +4293,7 @@ function MortgageCalc({lang:L="en"}){
 function MortgageSEOBlock(){
   return(
     <div style={{maxWidth:800,margin:"40px auto 0",padding:"0 20px 40px"}}>
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,marginBottom:16,borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,marginBottom:16,borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"How to Analyze a Rental Property Before You Buy"}
       </h2>
       {[
@@ -4303,7 +4305,7 @@ function MortgageSEOBlock(){
       ].map((p,i)=>(
         <p key={i} style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:14}}>{p}</p>
       ))}
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"Frequently Asked Questions"}
       </h2>
       {[
@@ -4320,13 +4322,13 @@ function MortgageSEOBlock(){
       ].map((f,i)=>(
         <div key={i} style={{marginBottom:20,padding:"16px",background:T.bgCard,borderRadius:8,border:"1px solid "+T.border}}>
           <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{f.q}</p>
-          <p style={{fontSize:13,color:T.textMid,lineHeight:1.7,margin:0}}>{f.a}</p>
+          <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,margin:0}}>{f.a}</p>
         </div>
       ))}
       <div style={{marginTop:32,padding:"20px 24px",background:T.bgCard,borderRadius:8,border:"1px solid "+T.border}}>
-        <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{"Why These Calculations Matter"}</p>
-        <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,margin:"0 0 10px"}}>{"Tax calculators provide estimates only. Actual tax results depend on your filing status, income, depreciation history, passive activity limitations, state tax rules, and other factors specific to your situation."}</p>
-        <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,margin:0}}>{"RealtyTaxTools was built by a licensed CPA to help investors understand common real estate tax calculations using IRS rules and publicly available guidance. For complex transactions — including cost segregation studies, 1031 exchanges, depreciation recapture planning, or large property sales — consult a qualified tax professional."}</p>
+        <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{"Why These Calculations Matter"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,margin:"0 0 10px"}}>{"Tax calculators provide estimates only. Actual tax results depend on your filing status, income, depreciation history, passive activity limitations, state tax rules, and other factors specific to your situation."}</p>
+        <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,margin:0}}>{"RealtyTaxTools was built by a licensed CPA to help investors understand common real estate tax calculations using IRS rules and publicly available guidance. For complex transactions — including cost segregation studies, 1031 exchanges, depreciation recapture planning, or large property sales — consult a qualified tax professional."}</p>
       </div>
     </div>
   );
@@ -4412,13 +4414,13 @@ function Exchange1031Calc({lang:L="en"}){
   return(
     <div>
       <div style={{marginBottom:14}}>
-        <h3 style={{margin:"0 0 4px",fontSize:15,fontWeight:400,color:T.gold}}>{"1031 Exchange Calculator"}</h3>
-        <p style={{margin:0,fontSize:12,color:T.textDim}}>{"Defer capital gains by reinvesting in like-kind property. Replacement must be identified within 45 days, closed within 180 days, through a Qualified Intermediary."}</p>
+        <h3 style={{margin:"0 0 6px",fontSize:22,fontWeight:800,letterSpacing:"-0.02em",color:T.text}}>{"1031 Exchange Calculator"}</h3>
+        <p style={{margin:0,fontSize:13.5,color:T.textDim}}>{"Defer capital gains by reinvesting in like-kind property. Replacement must be identified within 45 days, closed within 180 days, through a Qualified Intermediary."}</p>
       </div>
 
       {/* Relinquished Property */}
       <div style={{padding:"10px 14px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,marginBottom:10}}>
-        <p style={{fontSize:10,color:T.gold,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",margin:"0 0 10px"}}>{"Relinquished Property (Property You're Selling)"}</p>
+        <p style={{fontSize:11.5,color:T.gold,fontWeight:700,letterSpacing:"0.005em",textTransform:"none",margin:"0 0 10px"}}>{"Relinquished Property (Property You're Selling)"}</p>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
           <Fld label={"Sale Price"}><Inp value={inp.salePrice} onChange={v=>s("salePrice",v)} placeholder="0" prefix="$"/></Fld>
           <Fld label={"Selling Expenses"} hint={"Commissions, closing costs"} optional optLbl="optional"><Inp value={inp.expenses} onChange={v=>s("expenses",v)} placeholder="0" prefix="$"/></Fld>
@@ -4429,7 +4431,7 @@ function Exchange1031Calc({lang:L="en"}){
         </div>
         {/* Show auto-calculated adjusted basis */}
         {(parse(inp.originalBasis)>0)&&(
-          <div style={{marginTop:8,padding:"6px 10px",background:"rgba(200,169,110,0.06)",borderRadius:5,fontSize:11,color:T.gold}}>
+          <div style={{marginTop:8,padding:"6px 10px",background:"rgba(30,91,71,0.06)",borderRadius:5,fontSize:12.5,color:T.gold}}>
             {"Adjusted basis = "}
             {fmt(parse(inp.originalBasis))}
             {parse(inp.improvements)>0&&" + "+fmt(parse(inp.improvements))+" improvements"}
@@ -4442,7 +4444,7 @@ function Exchange1031Calc({lang:L="en"}){
 
       {/* Tax Context */}
       <div style={{padding:"10px 14px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,marginBottom:10}}>
-        <p style={{fontSize:10,color:T.gold,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",margin:"0 0 10px"}}>{"Your Tax Situation"}</p>
+        <p style={{fontSize:11.5,color:T.gold,fontWeight:700,letterSpacing:"0.005em",textTransform:"none",margin:"0 0 10px"}}>{"Your Tax Situation"}</p>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
           <Fld label={"Filing Status"}><Sel value={inp.fs} onChange={v=>s("fs",v)} options={FS}/></Fld>
           <Fld label={"Estimated AGI (excluding this sale)"} hint={"Used for bracket stacking and NIIT"}><Inp value={inp.agi} onChange={v=>s("agi",v)} placeholder="0" prefix="$"/></Fld>
@@ -4451,8 +4453,8 @@ function Exchange1031Calc({lang:L="en"}){
 
       {/* Replacement Property */}
       <div style={{padding:"10px 14px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,marginBottom:12}}>
-        <p style={{fontSize:10,color:T.gold,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",margin:"0 0 4px"}}>{"Replacement Property"}</p>
-        <p style={{fontSize:10,color:T.textDim,margin:"0 0 10px",fontStyle:"italic"}}>{"Optional — leave blank to see tax if sold normally"}</p>
+        <p style={{fontSize:11.5,color:T.gold,fontWeight:700,letterSpacing:"0.005em",textTransform:"none",margin:"0 0 4px"}}>{"Replacement Property"}</p>
+        <p style={{fontSize:11.5,color:T.textDim,margin:"0 0 10px",fontStyle:"normal"}}>{"Optional — leave blank to see tax if sold normally"}</p>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
           <Fld label={"Replacement Property Price"} optional optLbl="optional"><Inp value={inp.newPrice} onChange={v=>s("newPrice",v)} placeholder="0" prefix="$"/></Fld>
           <Fld label={"Replacement Property Mortgage"} optional optLbl="optional"><Inp value={inp.newMortgage} onChange={v=>s("newMortgage",v)} placeholder="0" prefix="$"/></Fld>
@@ -4466,14 +4468,14 @@ function Exchange1031Calc({lang:L="en"}){
         {/* Eligibility check */}
         {parse(inp.newPrice)>0&&(
           <div style={{padding:"12px 16px",borderRadius:8,marginBottom:12,
-            background:res.eligibility==="full"?"rgba(74,144,96,0.12)":res.eligibility==="partial"?"rgba(200,169,110,0.12)":"rgba(192,112,80,0.12)",
+            background:res.eligibility==="full"?"rgba(74,144,96,0.12)":res.eligibility==="partial"?"rgba(30,91,71,0.12)":"rgba(192,112,80,0.12)",
             border:"1px solid "+(res.eligibility==="full"?T.green:res.eligibility==="partial"?T.goldDim:T.red)}}>
-            <div style={{fontSize:13,fontWeight:700,color:res.eligibility==="full"?T.green:res.eligibility==="partial"?T.gold:T.red,marginBottom:4}}>
-              {res.eligibility==="full"&&"✅  Full Deferral Likely — Replacement meets all requirements"}
+            <div style={{fontSize:14,fontWeight:700,color:res.eligibility==="full"?T.green:res.eligibility==="partial"?T.gold:T.red,marginBottom:4}}>
+              {res.eligibility==="full"&&" Full Deferral Likely — Replacement meets all requirements"}
               {res.eligibility==="partial"&&"⚠️  Partial Taxable Boot — Small amount may be taxable"}
-              {res.eligibility==="boot_risk"&&"❌  Boot Risk — Replacement may not defer all tax"}
+              {res.eligibility==="boot_risk"&&" Boot Risk — Replacement may not defer all tax"}
             </div>
-            <div style={{fontSize:11,color:T.textMid}}>
+            <div style={{fontSize:12.5,color:T.textMid}}>
               {res.eligibility==="full"&&"Replacement price ≥ sale price and equity fully reinvested. All gain deferred."}
               {res.eligibility==="partial"&&"Boot of "+fmt(res.boot)+" may be taxable (~"+fmt(res.bootTax)+"). Consider a higher-priced replacement."}
               {res.eligibility==="boot_risk"&&"Mortgage boot of "+fmt(res.mortgageBoot)+" or cash boot of "+fmt(res.equityBoot)+". Taxable gain not fully deferred."}
@@ -4492,31 +4494,31 @@ function Exchange1031Calc({lang:L="en"}){
             {l:"Equity to Reinvest",v:fmt(res.minNewEquity),sub:"sale proceeds − mortgage"},
           ].map((it,i)=>(
             <div key={i} style={{background:T.bgCard2,border:"1px solid "+(it.hi?T.goldDim:it.green?"rgba(74,144,96,0.4)":T.border),borderRadius:8,padding:"12px 14px"}}>
-              <div style={{fontSize:10,color:T.textDim,letterSpacing:"0.06em",textTransform:"uppercase",marginBottom:2}}>{it.l}</div>
-              <div style={{fontSize:18,color:it.hi?T.gold:it.green?T.green:T.text,fontWeight:300,marginBottom:2}}>{it.v}</div>
-              {it.sub&&<div style={{fontSize:9,color:T.textDim,fontStyle:"italic"}}>{it.sub}</div>}
+              <div style={{fontSize:11.5,color:T.textDim,letterSpacing:"0.005em",textTransform:"none",marginBottom:2}}>{it.l}</div>
+              <div style={{fontSize:18,color:it.hi?T.gold:it.green?T.green:T.text,fontWeight:750,marginBottom:2}}>{it.v}</div>
+              {it.sub&&<div style={{fontSize:10.5,color:T.textDim,fontStyle:"normal"}}>{it.sub}</div>}
             </div>
           ))}
         </div>
 
         {/* Tax breakdown */}
         <div style={{background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,padding:"14px 16px",marginBottom:10}}>
-          <p style={{fontSize:10,color:T.gold,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",margin:"0 0 10px"}}>{"Tax Breakdown if Sold Normally"}</p>
-          <table style={{width:"100%",borderCollapse:"collapse",fontSize:11}}>
+          <p style={{fontSize:11.5,color:T.gold,fontWeight:700,letterSpacing:"0.005em",textTransform:"none",margin:"0 0 10px"}}>{"Tax Breakdown if Sold Normally"}</p>
+          <table style={{width:"100%",borderCollapse:"collapse",fontSize:12.5}}>
             <tbody>
               {res.recaptureTax>0&&<tr style={{borderBottom:"1px solid "+T.border}}>
-                <td style={{padding:"6px 0",color:T.textMid}}>{"§1250 Depreciation Recapture"}<br/><span style={{fontSize:9,color:T.textDim}}>{fmt(res.recapture)+" @ max 25% rate"}</span></td>
+                <td style={{padding:"6px 0",color:T.textMid}}>{"§1250 Depreciation Recapture"}<br/><span style={{fontSize:10.5,color:T.textDim}}>{fmt(res.recapture)+" @ max 25% rate"}</span></td>
                 <td style={{padding:"6px 0",textAlign:"right",color:T.red,fontWeight:500}}>{fmt(res.recaptureTax)}</td>
               </tr>}
               {res.cgT>0&&<tr style={{borderBottom:"1px solid "+T.border}}>
-                <td style={{padding:"6px 0",color:T.textMid}}>{"Long-Term Capital Gains Tax"}<br/><span style={{fontSize:9,color:T.textDim}}>{fmt(res.cgGain)+" stacked on "+fmt(parse(inp.agi))+" other income"}</span></td>
+                <td style={{padding:"6px 0",color:T.textMid}}>{"Long-Term Capital Gains Tax"}<br/><span style={{fontSize:10.5,color:T.textDim}}>{fmt(res.cgGain)+" stacked on "+fmt(parse(inp.agi))+" other income"}</span></td>
                 <td style={{padding:"6px 0",textAlign:"right",color:T.red,fontWeight:500}}>{fmt(res.cgT)}</td>
               </tr>}
               {res.niit>0&&<tr style={{borderBottom:"1px solid "+T.border}}>
                 <td style={{padding:"6px 0",color:T.textMid}}>{"Net Investment Income Tax (3.8%)"}</td>
                 <td style={{padding:"6px 0",textAlign:"right",color:T.red}}>{fmt(res.niit)}</td>
               </tr>}
-              <tr style={{background:"rgba(200,169,110,0.06)"}}>
+              <tr style={{background:"rgba(30,91,71,0.06)"}}>
                 <td style={{padding:"8px 0",color:T.gold,fontWeight:700}}>{"Total Tax if Sold Normally"}</td>
                 <td style={{padding:"8px 0",textAlign:"right",color:T.gold,fontWeight:700,fontSize:15}}>{fmt(res.taxIfSell)}</td>
               </tr>
@@ -4525,36 +4527,36 @@ function Exchange1031Calc({lang:L="en"}){
         </div>
 
         <div style={{padding:"10px 14px",background:"rgba(74,96,144,0.08)",border:"1px solid rgba(74,96,144,0.3)",borderRadius:8,marginBottom:10}}>
-          <p style={{fontSize:11,fontWeight:700,color:T.accent,margin:"0 0 6px"}}>{"📅 1031 Exchange Timeline"}</p>
+          <p style={{fontSize:12.5,fontWeight:700,color:T.accent,margin:"0 0 6px"}}>{"1031 Exchange Timeline"}</p>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>
-            <div style={{fontSize:11,color:T.textMid}}>{"⏱ Identify replacement: "}<strong style={{color:T.text}}>{"45 days from closing"}</strong></div>
-            <div style={{fontSize:11,color:T.textMid}}>{"🏠 Close on replacement: "}<strong style={{color:T.text}}>{"180 days from closing"}</strong></div>
-            <div style={{fontSize:11,color:T.textMid}}>{"🏦 Use Qualified Intermediary: "}<strong style={{color:T.text}}>{"Required — never touch the money"}</strong></div>
-            <div style={{fontSize:11,color:T.textMid}}>{"📋 Like-kind property: "}<strong style={{color:T.text}}>{"Any US real estate held for investment or business use"}</strong></div>
+            <div style={{fontSize:12.5,color:T.textMid}}>{"⏱ Identify replacement: "}<strong style={{color:T.text}}>{"45 days from closing"}</strong></div>
+            <div style={{fontSize:12.5,color:T.textMid}}>{"Close on replacement: "}<strong style={{color:T.text}}>{"180 days from closing"}</strong></div>
+            <div style={{fontSize:12.5,color:T.textMid}}>{"Use Qualified Intermediary: "}<strong style={{color:T.text}}>{"Required — never touch the money"}</strong></div>
+            <div style={{fontSize:12.5,color:T.textMid}}>{"Like-kind property: "}<strong style={{color:T.text}}>{"Any US real estate held for investment or business use"}</strong></div>
           </div>
         </div>
                 {res.boot>0&&<IBox tone="amber">{"⚠ Boot of "+fmt(res.boot)+" may be immediately taxable (~"+fmt(res.bootTax)+"). Mortgage boot: "+fmt(res.mortgageBoot)+" | Cash boot: "+fmt(res.equityBoot)}</IBox>}
         <div style={{background:"rgba(74,144,96,0.08)",border:"1px solid rgba(74,144,96,0.3)",borderRadius:8,padding:"12px 16px",marginBottom:10}}>
-          <p style={{fontSize:11,fontWeight:700,color:T.green,margin:"0 0 8px"}}>{"💰 Compared to Selling Normally"}</p>
+          <p style={{fontSize:12.5,fontWeight:700,color:T.green,margin:"0 0 8px"}}>{"Compared to Selling Normally"}</p>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
             <div style={{background:"rgba(192,112,80,0.08)",borderRadius:6,padding:"8px 12px"}}>
-              <div style={{fontSize:9,color:T.textDim,textTransform:"uppercase",letterSpacing:"0.06em",marginBottom:2}}>{"Sold Normally"}</div>
-              <div style={{fontSize:18,color:T.red,fontWeight:300}}>{fmt(res.taxIfSell)}</div>
-              <div style={{fontSize:9,color:T.textDim,marginTop:2}}>{"due at closing"}</div>
+              <div style={{fontSize:10.5,color:T.textDim,textTransform:"none",letterSpacing:"0.005em",marginBottom:2}}>{"Sold Normally"}</div>
+              <div style={{fontSize:18,color:T.red,fontWeight:750}}>{fmt(res.taxIfSell)}</div>
+              <div style={{fontSize:10.5,color:T.textDim,marginTop:2}}>{"due at closing"}</div>
             </div>
             <div style={{background:"rgba(74,144,96,0.08)",borderRadius:6,padding:"8px 12px"}}>
-              <div style={{fontSize:9,color:T.textDim,textTransform:"uppercase",letterSpacing:"0.06em",marginBottom:2}}>{"With 1031 Exchange"}</div>
-              <div style={{fontSize:18,color:T.green,fontWeight:300}}>{"$0 today"}</div>
-              <div style={{fontSize:9,color:T.textDim,marginTop:2}}>{"deferred until next sale"}</div>
+              <div style={{fontSize:10.5,color:T.textDim,textTransform:"none",letterSpacing:"0.005em",marginBottom:2}}>{"With 1031 Exchange"}</div>
+              <div style={{fontSize:18,color:T.green,fontWeight:750}}>{"$0 today"}</div>
+              <div style={{fontSize:10.5,color:T.textDim,marginTop:2}}>{"deferred until next sale"}</div>
             </div>
           </div>
-          <div style={{marginTop:8,padding:"6px 0",borderTop:"1px solid rgba(74,144,96,0.2)",fontSize:11,color:T.green}}>
-            {"✅ Estimated taxes deferred: "}<strong>{fmt(res.taxIfSell)}</strong>{" — reinvested and compounding"}
+          <div style={{marginTop:8,padding:"6px 0",borderTop:"1px solid rgba(74,144,96,0.2)",fontSize:12.5,color:T.green}}>
+            {"Estimated taxes deferred: "}<strong>{fmt(res.taxIfSell)}</strong>{" — reinvested and compounding"}
           </div>
         </div>
-                <IBox>{"💡 A 1031 exchange defers — not eliminates — tax. When you eventually sell without exchanging, deferred gains become taxable. Many investors exchange indefinitely or until death (stepped-up basis eliminates deferred gain)."}</IBox>
+                <IBox>{"A 1031 exchange defers — not eliminates — tax. When you eventually sell without exchanging, deferred gains become taxable. Many investors exchange indefinitely or until death (stepped-up basis eliminates deferred gain)."}</IBox>
         <SaleReviewCTA source="1031 Exchange calculator"/>
-        <p style={{fontSize:10,color:T.textDim,marginTop:10,lineHeight:1.5}}>{"Estimates only. 1031 exchanges are complex. Always work with an experienced CPA and qualified intermediary (QI)."}</p>
+        <p style={{fontSize:11.5,color:T.textDim,marginTop:10,lineHeight:1.5}}>{"Estimates only. 1031 exchanges are complex. Always work with an experienced CPA and qualified intermediary (QI)."}</p>
       </div>)}
     </div>
   );
@@ -4563,14 +4565,14 @@ function Exchange1031Calc({lang:L="en"}){
 function Exchange1031SEOBlock(){
   return(
     <div style={{maxWidth:800,margin:"40px auto 0",padding:"0 20px 40px"}}>
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,marginBottom:16,borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,marginBottom:16,borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"How a 1031 Exchange Works"}
       </h2>
       <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:14}}>
         {"A 1031 exchange allows real estate investors to defer capital gains tax and depreciation recapture when selling an investment property. Instead of paying tax immediately, the sale proceeds are reinvested into another investment property, allowing the gain to carry forward into the replacement property's basis. For many investors, a properly structured 1031 exchange preserves tens or even hundreds of thousands of dollars that would otherwise be lost to taxes."}
       </p>
 
-      <h3 style={{fontSize:16,fontWeight:500,color:T.gold,margin:"24px 0 10px"}}>
+      <h3 style={{fontSize:16,fontWeight:750,color:T.gold,margin:"24px 0 10px"}}>
         {"Example: How Much Tax Can a 1031 Exchange Defer?"}
       </h3>
       <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:8}}>
@@ -4580,14 +4582,14 @@ function Exchange1031SEOBlock(){
         {"Without a 1031 exchange, you could owe federal long-term capital gains tax, depreciation recapture tax, and potentially the 3.8% Net Investment Income Tax (NIIT). Depending on your income and state, the total tax bill could easily exceed $40,000. A successful 1031 exchange allows you to defer those taxes and keep more capital invested in real estate."}
       </p>
 
-      <h3 style={{fontSize:16,fontWeight:500,color:T.gold,margin:"24px 0 10px"}}>
+      <h3 style={{fontSize:16,fontWeight:750,color:T.gold,margin:"24px 0 10px"}}>
         {"The Qualified Intermediary Requirement"}
       </h3>
       <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:14}}>
         {"One of the most important 1031 exchange rules is that you cannot receive the sale proceeds directly. A Qualified Intermediary (QI) must hold the funds between the sale of the relinquished property and the purchase of the replacement property. If you take possession of the funds — even briefly — the IRS will generally treat the transaction as a taxable sale rather than a valid like-kind exchange."}
       </p>
 
-      <h3 style={{fontSize:16,fontWeight:500,color:T.gold,margin:"24px 0 10px"}}>
+      <h3 style={{fontSize:16,fontWeight:750,color:T.gold,margin:"24px 0 10px"}}>
         {"The 45-Day and 180-Day Deadlines"}
       </h3>
       <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:8}}>
@@ -4600,7 +4602,7 @@ function Exchange1031SEOBlock(){
         {"These are calendar days, not business days. Missing either deadline generally disqualifies the exchange and triggers immediate taxation of the deferred gain."}
       </p>
 
-      <h3 style={{fontSize:16,fontWeight:500,color:T.gold,margin:"24px 0 10px"}}>
+      <h3 style={{fontSize:16,fontWeight:750,color:T.gold,margin:"24px 0 10px"}}>
         {"Understanding Boot"}
       </h3>
       <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:8}}>
@@ -4613,7 +4615,7 @@ function Exchange1031SEOBlock(){
         {"Boot does not invalidate the exchange, but it is generally taxable to the extent of realized gain."}
       </p>
 
-      <h3 style={{fontSize:16,fontWeight:500,color:T.gold,margin:"24px 0 10px"}}>
+      <h3 style={{fontSize:16,fontWeight:750,color:T.gold,margin:"24px 0 10px"}}>
         {"Does a 1031 Exchange Eliminate Taxes?"}
       </h3>
       <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,marginBottom:14}}>
@@ -4621,14 +4623,14 @@ function Exchange1031SEOBlock(){
       </p>
 
       <div style={{background:T.bgCard,border:"1px solid "+T.border,borderRadius:8,padding:"16px",marginBottom:24}}>
-        <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{"Estimate Your Potential Tax Deferral"}</p>
-        <p style={{fontSize:13,color:T.textMid,margin:"0 0 8px"}}>{"Use the 1031 Exchange Calculator above to estimate:"}</p>
+        <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{"Estimate Your Potential Tax Deferral"}</p>
+        <p style={{fontSize:14,color:T.textMid,margin:"0 0 8px"}}>{"Use the 1031 Exchange Calculator above to estimate:"}</p>
         {["Capital gains tax","Depreciation recapture tax","Net Investment Income Tax (NIIT)","Potential tax deferral from a 1031 exchange","After-tax proceeds available for reinvestment"].map((item,i)=>(
-          <p key={i} style={{fontSize:13,color:T.textMid,lineHeight:1.6,marginBottom:2,paddingLeft:12}}>{"• "+item}</p>
+          <p key={i} style={{fontSize:14,color:T.textMid,lineHeight:1.6,marginBottom:2,paddingLeft:12}}>{"• "+item}</p>
         ))}
       </div>
 
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"Frequently Asked Questions"}
       </h2>
       {[
@@ -4655,55 +4657,55 @@ function Exchange1031SEOBlock(){
       ].map((f,i)=>(
         <div key={i} style={{marginBottom:20,padding:"16px",background:T.bgCard,borderRadius:8,border:"1px solid "+T.border}}>
           <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{f.q}</p>
-          <p style={{fontSize:13,color:T.textMid,lineHeight:1.7,margin:0}}>{f.a}</p>
+          <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,margin:0}}>{f.a}</p>
         </div>
       ))}
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"Real-World Example: Tax Deferred Through a 1031 Exchange"}
       </h2>
       <div style={{background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,padding:"20px 24px",marginBottom:16}}>
-        <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"The gain"}</p>
+        <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"The gain"}</p>
         {[
           {label:"Sale price",value:"$480,000"},
           {label:"Adjusted basis",value:"$241,818"},
           {label:"Realized gain",value:"$238,182",bold:true},
         ].map((row,i)=>(
           <div key={i} style={{display:"flex",justifyContent:"space-between",padding:"6px 0",borderBottom:"1px solid "+T.border+"50"}}>
-            <span style={{fontSize:12,color:row.bold?T.gold:T.textMid,fontWeight:row.bold?600:400}}>{row.label}</span>
-            <span style={{fontSize:12,color:row.bold?T.gold:T.text,fontWeight:row.bold?700:500,fontFamily:"monospace"}}>{row.value}</span>
+            <span style={{fontSize:13.5,color:row.bold?T.gold:T.textMid,fontWeight:row.bold?600:400}}>{row.label}</span>
+            <span style={{fontSize:13.5,color:row.bold?T.gold:T.text,fontWeight:row.bold?700:500,fontVariantNumeric:"tabular-nums"}}>{row.value}</span>
           </div>
         ))}
-        <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,marginTop:14,marginBottom:0}}>
+        <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,marginTop:14,marginBottom:0}}>
           {"Without a 1031 exchange, this gain may be subject to long-term capital gains tax, depreciation recapture tax, and Net Investment Income Tax. Depending on income level and state of residence, the combined tax bill could easily exceed "}
           <strong style={{color:T.red}}>{"$40,000–$60,000."}</strong>
         </p>
       </div>
       <div style={{background:T.bgCard2,border:"1px solid "+T.border,borderRadius:8,padding:"20px 24px",marginBottom:16}}>
-        <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"With a properly structured 1031 exchange"}</p>
+        <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 14px"}}>{"With a properly structured 1031 exchange"}</p>
         {[
           {label:"Tax due at closing",value:"$0",green:true},
           {label:"Gain deferred",value:"$238,182",bold:true},
           {label:"Capital preserved for reinvestment",value:"$238,182",bold:true},
         ].map((row,i)=>(
           <div key={i} style={{display:"flex",justifyContent:"space-between",padding:"6px 0",borderBottom:"1px solid "+T.border+"50"}}>
-            <span style={{fontSize:12,color:row.bold?T.gold:T.textMid,fontWeight:row.bold?600:400}}>{row.label}</span>
-            <span style={{fontSize:12,color:row.green?T.green:row.bold?T.gold:T.text,fontWeight:row.bold?700:500,fontFamily:"monospace"}}>{row.value}</span>
+            <span style={{fontSize:13.5,color:row.bold?T.gold:T.textMid,fontWeight:row.bold?600:400}}>{row.label}</span>
+            <span style={{fontSize:13.5,color:row.green?T.green:row.bold?T.gold:T.text,fontWeight:row.bold?700:500,fontVariantNumeric:"tabular-nums"}}>{row.value}</span>
           </div>
         ))}
-        <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,marginTop:14,marginBottom:0}}>
+        <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,marginTop:14,marginBottom:0}}>
           {"Instead of sending tens of thousands of dollars to the IRS, the investor keeps that capital working inside the replacement property. This additional purchasing power is one of the primary reasons many real estate investors use 1031 exchanges throughout their investing careers."}
         </p>
       </div>
-      <div style={{padding:"14px 18px",background:"rgba(74,111,168,0.08)",border:"1px solid #2a3848",borderRadius:8,marginBottom:16}}>
-        <p style={{fontSize:12,fontWeight:600,color:"#6a9fd8",margin:"0 0 6px"}}>{"⚠ CPA Note"}</p>
-        <p style={{fontSize:12,color:T.textMid,margin:0,lineHeight:1.7}}>{"The example above is a simplified illustration. Actual tax results depend on purchase price allocation, depreciation history, state taxes, passive activity limitations, holding period, and individual income level. Consult a licensed CPA and Qualified Intermediary before structuring a 1031 exchange."}</p>
+      <div style={{padding:"14px 18px",background:"rgba(74,111,168,0.08)",border:"1px solid #CFD8D3",borderRadius:8,marginBottom:16}}>
+        <p style={{fontSize:13.5,fontWeight:600,color:"#2D5B8A",margin:"0 0 6px"}}>{"⚠ CPA Note"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,margin:0,lineHeight:1.7}}>{"The example above is a simplified illustration. Actual tax results depend on purchase price allocation, depreciation history, state taxes, passive activity limitations, holding period, and individual income level. Consult a licensed CPA and Qualified Intermediary before structuring a 1031 exchange."}</p>
       </div>
-      <div style={{padding:"12px 16px",background:"rgba(200,169,110,0.05)",border:"1px solid "+T.border,borderRadius:8,marginBottom:20}}>
-        <p style={{fontSize:12,fontWeight:600,color:T.gold,margin:"0 0 6px"}}>{"Why This Matters"}</p>
-        <p style={{fontSize:12,color:T.textMid,margin:0,lineHeight:1.7}}>{"The deferred tax stays invested in the replacement property instead of going to the IRS — continuing to generate rental income and appreciate. Investors who chain multiple 1031 exchanges throughout their career defer the tax on each sale, building significantly more wealth than those who pay tax at every transaction. Under current law, heirs receive a stepped-up basis at death, which can eliminate accumulated deferred gains entirely."}</p>
+      <div style={{padding:"12px 16px",background:"rgba(30,91,71,0.05)",border:"1px solid "+T.border,borderRadius:8,marginBottom:20}}>
+        <p style={{fontSize:13.5,fontWeight:600,color:T.gold,margin:"0 0 6px"}}>{"Why This Matters"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,margin:0,lineHeight:1.7}}>{"The deferred tax stays invested in the replacement property instead of going to the IRS — continuing to generate rental income and appreciate. Investors who chain multiple 1031 exchanges throughout their career defer the tax on each sale, building significantly more wealth than those who pay tax at every transaction. Under current law, heirs receive a stepped-up basis at death, which can eliminate accumulated deferred gains entirely."}</p>
       </div>
 
-      <h2 style={{fontSize:22,fontWeight:400,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
+      <h2 style={{fontSize:22,fontWeight:800,color:T.text,margin:"32px 0 16px",borderBottom:"1px solid "+T.border,paddingBottom:12}}>
         {"Related Calculators"}
       </h2>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:32}}>
@@ -4715,46 +4717,46 @@ function Exchange1031SEOBlock(){
         ].map((c,i)=>(<div key={i} style={{padding:"14px 16px",background:T.bgCard,border:"1px solid "+T.border,borderRadius:8,cursor:"pointer",transition:"border-color 0.15s"}}
           onMouseEnter={e=>e.currentTarget.style.borderColor=T.goldDim}
           onMouseLeave={e=>e.currentTarget.style.borderColor=T.border}>
-          <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 4px"}}>{c.label}</p>
-          <p style={{fontSize:11,color:T.textMid,margin:0}}>{c.sub}</p>
+          <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 4px"}}>{c.label}</p>
+          <p style={{fontSize:12.5,color:T.textMid,margin:0}}>{c.sub}</p>
         </div>))}
       </div>
 
       <div style={{marginTop:32,padding:"20px 24px",background:T.bgCard,borderRadius:8,border:"1px solid "+T.border}}>
-        <p style={{fontSize:13,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{"Why These Calculations Matter"}</p>
-        <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,margin:"0 0 10px"}}>{"Tax calculators provide estimates only. Actual tax results depend on your filing status, income, depreciation history, passive activity limitations, state tax rules, and other factors specific to your situation."}</p>
-        <p style={{fontSize:12,color:T.textMid,lineHeight:1.7,margin:0}}>{"RealtyTaxTools was built by a licensed CPA to help investors understand common real estate tax calculations using IRS rules and publicly available guidance. For complex transactions — including cost segregation studies, 1031 exchanges, depreciation recapture planning, or large property sales — consult a qualified tax professional."}</p>
+        <p style={{fontSize:14,fontWeight:600,color:T.gold,margin:"0 0 8px"}}>{"Why These Calculations Matter"}</p>
+        <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,margin:"0 0 10px"}}>{"Tax calculators provide estimates only. Actual tax results depend on your filing status, income, depreciation history, passive activity limitations, state tax rules, and other factors specific to your situation."}</p>
+        <p style={{fontSize:13.5,color:T.textMid,lineHeight:1.7,margin:0}}>{"RealtyTaxTools was built by a licensed CPA to help investors understand common real estate tax calculations using IRS rules and publicly available guidance. For complex transactions — including cost segregation studies, 1031 exchanges, depreciation recapture planning, or large property sales — consult a qualified tax professional."}</p>
       </div>
     </div>
   );
 }
 
 const CALC_LIST=[
-  {id:"underpayment",icon:"⚖️",color:T.gold,live:true,
+  {id:"underpayment",icon:"",color:T.gold,live:true,
    title:{en:"IRS Underpayment Penalty",vi:"Phạt Thiếu Thuế IRS",es:"Multa IRS por Pago Insuficiente"},
    desc:{en:"Estimate your penalty for underpaying quarterly estimated taxes. Includes Schedule AI for uneven income.",vi:"Ước tính tiền phạt khi không nộp đủ thuế hàng quý. Bao gồm Phụ lục AI (Schedule AI) cho thu nhập không đều.",es:"Estime su multa por pago insuficiente de impuestos trimestrales. Incluye el Anexo AI (Schedule AI) para ingresos irregulares."},
    badge:{en:"Most used",vi:"Phổ biến nhất",es:"Más usado"}},
-  {id:"mortgage",icon:"🏦",color:"#4a6fa8",live:true,
+  {id:"mortgage",icon:"",color:"#2D5B8A",live:true,
    title:{en:"Mortgage Calculator",vi:"Máy Tính Vay Mua Nhà",es:"Calculadora Hipotecaria"},
    desc:{en:"Monthly payment (PITI), total interest, amortization schedule, cash-on-cash return, cap rate.",vi:"Thanh toán hàng tháng (PITI), tổng lãi suất, lịch trả nợ, tỷ suất lợi nhuận.",es:"Pago mensual (PITI), interés total, tabla de amortización, rentabilidad sobre efectivo, tasa de capitalización."},
    badge:{en:"New",vi:"Mới",es:"Nuevo"}},
-  {id:"depreciation",icon:"🏠",color:"#6a9a70",live:true,
+  {id:"depreciation",icon:"",color:"#2A7650",live:true,
    title:{en:"Rental Property Depreciation",vi:"Khấu Hao BĐS Cho Thuê",es:"Depreciación de Propiedad de Alquiler"},
    desc:{en:"Calculate your annual depreciation deduction from your closing disclosure. Upload HUD-1 to auto-fill.",vi:"Tính khấu trừ khấu hao hàng năm. Tải HUD-1 để tự điền.",es:"Calcule su deducción anual de depreciación. Suba su HUD-1 para auto-completar."},
    badge:{en:"Popular",vi:"Phổ biến",es:"Popular"}},
-  {id:"capitalgains",icon:"📈",color:"#7a8aa0",live:true,
+  {id:"capitalgains",icon:"",color:"#56677A",live:true,
    title:{en:"Capital Gains on Property Sale",vi:"Thuế Lợi Vốn Bán Nhà",es:"Ganancias de Capital en Venta"},
    desc:{en:"Estimate federal capital gains tax including depreciation recapture, primary home exclusion, and NIIT.",vi:"Ước tính thuế lợi vốn liên bang bao gồm hoàn lại khấu hao, miễn trừ nhà ở chính và NIIT.",es:"Estime el impuesto sobre ganancias de capital incluyendo recuperación de depreciación, exclusión de residencia y NIIT."},
    badge:{en:"New",vi:"Mới",es:"Nuevo"}},
-  {id:"str",icon:"🏖️",color:"#7a6a9a",live:true,
+  {id:"str",icon:"",color:"#5E4489",live:true,
    title:{en:"Short-Term Rental (Airbnb) Tax",vi:"Thuế Cho Thuê Ngắn Hạn (Airbnb)",es:"Impuesto Alquiler a Corto Plazo"},
    desc:{en:"14-day rule, rental vs personal use allocation, cost segregation, passive loss classification.",vi:"Quy tắc 14 ngày, phân bổ cho thuê vs cá nhân, phân loại tổn thất thụ động.",es:"Regla de 14 días, asignación alquiler vs personal, clasificación de pérdidas pasivas."},
    badge:{en:"New",vi:"Mới",es:"Nuevo"}},
-  {id:"exchange1031",icon:"🔄",color:"#9a8060",live:true,
+  {id:"exchange1031",icon:"",color:"#7A6040",live:true,
    title:{en:"1031 Exchange Calculator",vi:"Máy Tính Trao Đổi 1031",es:"Calculadora Intercambio 1031"},
    desc:{en:"Analyze deferred capital gains, boot exposure, minimum replacement property requirements, and cash needed.",vi:"Phân tích lợi vốn hoãn lại, boot, yêu cầu bất động sản thay thế tối thiểu và tiền mặt cần thiết.",es:"Analice ganancias diferidas, exposición al boot, requisitos mínimos de la propiedad de reemplazo."},
    badge:{en:"New",vi:"Mới",es:"Nuevo"}},
-  {id:"costseg",icon:"🏗️",color:"#8a7060",live:true,
+  {id:"costseg",icon:"",color:"#8A5A40",live:true,
    title:{en:"Cost Segregation Estimator",vi:"Ước Tính Cost Seg",es:"Estimador Cost Seg"},
    desc:{en:"Estimate Year 1 bonus depreciation savings from a cost seg study. See if it pays for itself.",vi:"Ước tính tiết kiệm khấu hao năm đầu từ nghiên cứu phân loại chi phí.",es:"Estime los ahorros de depreciación del Año 1 con un estudio de segregación de costos."},
    badge:{en:"New",vi:"Mới",es:"Nuevo"}},
@@ -4773,31 +4775,61 @@ function CalcWrapper({id,lang}){
   }
 }
 
+// ── HERO LEDGER SLIP — a worked depreciation example ─────────────────────────
+function LedgerSlip({lang,onRun}){
+  const t={
+    en:{title:"Rental depreciation, worked out",price:"Purchase price",land:"Land (20%) — not depreciable",basis:"Depreciable building",life:"Recovery period",yrs:"27.5 years",ded:"Annual deduction",note:"Every year for 27.5 years — without spending a dollar.",run:"Run your own numbers"},
+    vi:{title:"Khấu hao nhà cho thuê, tính sẵn",price:"Giá mua",land:"Đất (20%) — không khấu hao",basis:"Phần nhà được khấu hao",life:"Thời gian khấu hao",yrs:"27,5 năm",ded:"Khấu trừ mỗi năm",note:"Mỗi năm trong 27,5 năm — không tốn thêm đồng nào.",run:"Tính với số liệu của bạn"},
+    es:{title:"Depreciación de alquiler, calculada",price:"Precio de compra",land:"Terreno (20%) — no depreciable",basis:"Edificio depreciable",life:"Período de recuperación",yrs:"27.5 años",ded:"Deducción anual",note:"Cada año durante 27.5 años — sin gastar un dólar.",run:"Calcule sus propios números"},
+  }[lang]||{};
+  const row=(l,v,o={})=>(
+    <div style={{display:"flex",justifyContent:"space-between",gap:16,padding:"11px 0",borderBottom:`1px dashed ${T.border}`,fontSize:14,...o}}>
+      <span style={{color:T.textMid}}>{l}</span><span style={{fontWeight:700,color:T.text,fontVariantNumeric:"tabular-nums"}}>{v}</span>
+    </div>);
+  return(
+    <div className="rt-slip" style={{background:T.bgCard,border:`1px solid ${T.border}`,borderRadius:14,padding:"24px 26px 22px",boxShadow:"0 1px 2px rgba(21,32,28,0.04), 0 12px 32px -12px rgba(21,32,28,0.14)",transform:"rotate(-1.2deg)"}}>
+      <div style={{fontSize:14,fontWeight:700,color:T.gold,marginBottom:6}}>{t.title}</div>
+      {row(t.price,"$350,000")}
+      {row(t.land,"−$70,000")}
+      {row(t.basis,"$280,000")}
+      {row(t.life,t.yrs,{borderBottom:`1.5px solid ${T.text}`})}
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:16,padding:"16px 0 6px"}}>
+        <span style={{fontSize:14,fontWeight:700,color:T.text}}>{t.ded}</span>
+        <span style={{fontSize:"clamp(30px,3.4vw,40px)",fontWeight:800,letterSpacing:"-0.03em",color:T.brass,fontVariantNumeric:"tabular-nums"}}>$10,182</span>
+      </div>
+      <p style={{margin:"0 0 16px",fontSize:14,color:T.textMid,lineHeight:1.5}}>{t.note}</p>
+      <button onClick={onRun} style={{width:"100%",padding:"11px 16px",borderRadius:9,border:`1px solid ${T.gold}`,background:"transparent",color:T.gold,fontSize:14,fontWeight:700,fontFamily:"inherit",cursor:"pointer"}}>{t.run}</button>
+    </div>);
+}
+
 // ── HOME PAGE ─────────────────────────────────────────────────────────────────
 function HomePage({lang,setPage,setActiveCalc}){
   const L=LANG[lang];
   function goCalc(id){setActiveCalc(id);setPage("calculators");}
   return(<div>
     {/* Hero */}
-    <div style={{padding:"72px 0 52px",textAlign:"center",maxWidth:700,margin:"0 auto"}}>
-      <div style={{display:"inline-block",fontSize:10,letterSpacing:"0.4em",textTransform:"uppercase",marginBottom:18,color:T.goldDim,border:`1px solid ${T.border}`,borderRadius:20,padding:"5px 16px"}}>{L.hero.eyebrow}</div>
-      <h1 style={{margin:"0 0 6px",fontSize:"clamp(34px,5.5vw,58px)",fontWeight:300,letterSpacing:"-0.03em",lineHeight:1.05,color:T.text}}>{L.hero.h1a}</h1>
-      <h1 style={{margin:"0 0 22px",fontSize:"clamp(34px,5.5vw,58px)",fontWeight:300,letterSpacing:"-0.03em",lineHeight:1.05,background:`linear-gradient(135deg,${T.gold},${T.goldLight})`,WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>{L.hero.h1b}</h1>
-      <p style={{fontSize:"clamp(13px,2vw,16px)",color:T.textMid,lineHeight:1.7,marginBottom:32,maxWidth:520,margin:"0 auto 32px"}}>{L.hero.sub}</p>
-      <div style={{display:"flex",gap:10,justifyContent:"center",flexWrap:"wrap"}}>
-        <GoldBtn onClick={()=>setPage("calculators")}>{L.hero.cta}</GoldBtn>
-        <OutlineBtn onClick={()=>setPage("shop")}>{L.hero.cta2}</OutlineBtn>
+    <div className="rt-hero" style={{display:"grid",gridTemplateColumns:"minmax(0,1.25fr) minmax(0,1fr)",gap:56,alignItems:"center",padding:"72px 0 56px"}}>
+      <div>
+        <h1 style={{margin:"0 0 20px",fontSize:"clamp(38px,5.6vw,64px)",fontWeight:800,letterSpacing:"-0.035em",lineHeight:1.1,color:T.text}}>
+          {L.hero.h1a}<br/>{L.hero.h1b}
+        </h1>
+        <p style={{fontSize:"clamp(15px,1.6vw,18px)",color:T.textMid,lineHeight:1.6,margin:"0 0 30px",maxWidth:500}}>{L.hero.sub}</p>
+        <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
+          <GoldBtn onClick={()=>setPage("calculators")}>{L.hero.cta}</GoldBtn>
+          <OutlineBtn onClick={()=>setPage("shop")}>{L.hero.cta2}</OutlineBtn>
+        </div>
+        <div style={{display:"flex",gap:18,marginTop:28,flexWrap:"wrap"}}>
+          {L.trust.map((t,i)=><div key={i} style={{display:"flex",alignItems:"center",gap:7,fontSize:14,fontWeight:600,color:T.textMid}}><span aria-hidden="true" style={{color:T.green}}>✓</span>{t}</div>)}
+        </div>
       </div>
-      <div style={{display:"flex",gap:20,justifyContent:"center",marginTop:32,flexWrap:"wrap"}}>
-        {L.trust.map((t,i)=><div key={i} style={{display:"flex",alignItems:"center",gap:6,fontSize:12,color:T.textDim}}><span style={{color:T.green,fontSize:12}}>✓</span>{t}</div>)}
-      </div>
+      <LedgerSlip lang={lang} onRun={()=>goCalc("depreciation")}/>
     </div>
 
     {/* Lead Magnet Banner */}
-    <div style={{maxWidth:700,margin:"0 auto 44px",padding:"20px 24px",background:"linear-gradient(135deg,rgba(200,169,110,0.08),rgba(200,169,110,0.04))",border:"1px solid "+T.goldDim+"60",borderRadius:12,display:"flex",alignItems:"center",gap:20,flexWrap:"wrap"}}>
+    <div style={{margin:"0 0 64px",padding:"22px 26px",background:"#E8F0EC",border:"1px solid #D3E2DA",borderRadius:14,display:"flex",alignItems:"center",gap:20,flexWrap:"wrap"}}>
       <div style={{flex:1,minWidth:200}}>
-        <p style={{fontSize:13,fontWeight:700,color:T.gold,margin:"0 0 4px"}}>{"📘 Free Download: The Real Estate Investor Tax Playbook"}</p>
-        <p style={{fontSize:11,color:T.textMid,margin:0}}>{"26 pages — Depreciation, Cost Segregation, Capital Gains, 1031 Exchanges, STR Taxes & REPS. Written by a licensed CPA."}</p>
+        <p style={{fontSize:15,fontWeight:750,color:T.text,margin:"0 0 4px"}}>{"Free download: The Real Estate Investor Tax Playbook"}</p>
+        <p style={{fontSize:14,color:T.textMid,margin:0,lineHeight:1.5}}>{"26 pages — Depreciation, Cost Segregation, Capital Gains, 1031 Exchanges, STR Taxes & REPS. Written by a licensed CPA."}</p>
       </div>
       <div style={{minWidth:260}}>
         <EmailCapture lang={lang}/>
@@ -4810,15 +4842,14 @@ function HomePage({lang,setPage,setActiveCalc}){
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:12}}>
         {CALC_LIST.map(c=>(
           <div key={c.id} onClick={()=>goCalc(c.id)}
-            style={{background:T.bgCard,border:`1px solid ${T.border}`,borderRadius:10,padding:"18px",cursor:"pointer",transition:"all 0.2s"}}
+            style={{background:T.bgCard,border:`1px solid ${T.border}`,borderRadius:12,padding:"20px 20px 22px",cursor:"pointer",transition:"border-color 0.15s"}}
             onMouseEnter={e=>{e.currentTarget.style.borderColor=T.borderHover;e.currentTarget.style.background=T.bgCardHover;}}
             onMouseLeave={e=>{e.currentTarget.style.borderColor=T.border;e.currentTarget.style.background=T.bgCard;}}>
-            <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:10}}>
-              <span style={{fontSize:22}}>{c.icon}</span>
-              <span style={{fontSize:9,color:T.green,border:"1px solid #1a4020",borderRadius:3,padding:"2px 6px",letterSpacing:"0.06em",textTransform:"uppercase"}}>{c.badge[lang]||c.badge.en}</span>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:10,marginBottom:8}}>
+              <h3 style={{margin:0,fontSize:16,fontWeight:750,letterSpacing:"-0.01em",color:T.text,lineHeight:1.3}}>{c.title[lang]||c.title.en}</h3>
+              {["Most used","Popular"].includes(c.badge.en)&&<span style={{flexShrink:0,fontSize:12.5,fontWeight:700,color:T.brass,background:"#F6EFDF",borderRadius:20,padding:"3px 9px"}}>{c.badge[lang]||c.badge.en}</span>}
             </div>
-            <h3 style={{margin:"0 0 6px",fontSize:13,fontWeight:500,color:T.text}}>{c.title[lang]||c.title.en}</h3>
-            <p style={{margin:0,fontSize:11,color:T.textMid,lineHeight:1.6}}>{c.desc[lang]||c.desc.en}</p>
+            <p style={{margin:0,fontSize:13.5,color:T.textMid,lineHeight:1.55}}>{c.desc[lang]||c.desc.en}</p>
           </div>
         ))}
       </div>
@@ -4827,17 +4858,16 @@ function HomePage({lang,setPage,setActiveCalc}){
     {/* Blog preview */}
     <div style={{marginBottom:52}}>
       <div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",marginBottom:24,flexWrap:"wrap",gap:8}}>
-        <div><h2 style={{margin:"0 0 4px",fontSize:"clamp(18px,3vw,26px)",fontWeight:300,color:T.text}}>{L.blog.title}</h2><p style={{margin:0,color:T.textMid,fontSize:12}}>{L.blog.sub}</p></div>
-        <button onClick={()=>setPage("blog")} style={{fontSize:12,color:T.gold,background:"none",border:"none",cursor:"pointer",fontFamily:"inherit"}}>{L.blog.readMore}</button>
+        <div><h2 style={{margin:"0 0 4px",fontSize:"clamp(22px,3vw,30px)",fontWeight:800,letterSpacing:"-0.025em",color:T.text}}>{L.blog.title}</h2><p style={{margin:0,color:T.textMid,fontSize:15}}>{L.blog.sub}</p></div>
+        <button onClick={()=>setPage("blog")} style={{fontSize:14,fontWeight:700,color:T.gold,background:"none",border:"none",cursor:"pointer",fontFamily:"inherit"}}>{L.blog.readMore}</button>
       </div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:12}}>
         {BLOG_POSTS.map((p,i)=>(
-          <div key={i} onClick={()=>setPage(`blog-${i}`)} style={{background:T.bgCard,border:`1px solid ${T.border}`,borderRadius:10,padding:"18px",cursor:"pointer",transition:"all 0.2s"}}
+          <div key={i} onClick={()=>setPage(`blog-${i}`)} style={{background:T.bgCard,border:`1px solid ${T.border}`,borderRadius:12,padding:"20px 20px 22px",cursor:"pointer",transition:"border-color 0.15s"}}
             onMouseEnter={e=>{e.currentTarget.style.borderColor=T.borderHover;}} onMouseLeave={e=>{e.currentTarget.style.borderColor=T.border;}}>
-            <div style={{fontSize:20,marginBottom:10}}>{p.icon}</div>
-            <h3 style={{margin:"0 0 6px",fontSize:13,fontWeight:500,color:T.text,lineHeight:1.4}}>{p.title[lang]||p.title.en}</h3>
-            <p style={{margin:"0 0 10px",fontSize:11,color:T.textMid,lineHeight:1.6}}>{p.excerpt[lang]||p.excerpt.en}</p>
-            <span style={{fontSize:11,color:T.gold}}>{L.blog.readMore}</span>
+            <h3 style={{margin:"0 0 8px",fontSize:16,fontWeight:750,letterSpacing:"-0.01em",color:T.text,lineHeight:1.35}}>{p.title[lang]||p.title.en}</h3>
+            <p style={{margin:"0 0 12px",fontSize:13.5,color:T.textMid,lineHeight:1.55}}>{p.excerpt[lang]||p.excerpt.en}</p>
+            <span style={{fontSize:14,fontWeight:700,color:T.gold}}>{L.blog.readMore}</span>
           </div>
         ))}
       </div>
@@ -4846,22 +4876,21 @@ function HomePage({lang,setPage,setActiveCalc}){
     {/* Shop preview */}
     <div style={{marginBottom:72}}>
       <div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",marginBottom:24,flexWrap:"wrap",gap:8}}>
-        <div><h2 style={{margin:"0 0 4px",fontSize:"clamp(18px,3vw,26px)",fontWeight:300,color:T.text}}>{L.shop.title}</h2><p style={{margin:0,color:T.textMid,fontSize:12}}>{L.shop.sub}</p></div>
-        <button onClick={()=>setPage("shop")} style={{fontSize:12,color:T.gold,background:"none",border:"none",cursor:"pointer",fontFamily:"inherit"}}>{L.shop.buy}</button>
+        <div><h2 style={{margin:"0 0 4px",fontSize:"clamp(22px,3vw,30px)",fontWeight:800,letterSpacing:"-0.025em",color:T.text}}>{L.shop.title}</h2><p style={{margin:0,color:T.textMid,fontSize:15}}>{L.shop.sub}</p></div>
+        <button onClick={()=>setPage("shop")} style={{fontSize:14,fontWeight:700,color:T.gold,background:"none",border:"none",cursor:"pointer",fontFamily:"inherit"}}>{L.shop.buy}</button>
       </div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:12}}>
         {SHOP_ITEMS.map((it,i)=>(
           <div key={i} style={{background:T.bgCard,border:`1px solid ${i===2?T.goldDim:T.border}`,borderRadius:10,padding:"18px",position:"relative",transition:"all 0.2s"}}
             onMouseEnter={e=>{e.currentTarget.style.borderColor=T.goldDim;}} onMouseLeave={e=>{e.currentTarget.style.borderColor=i===2?T.goldDim:T.border;}}>
-            {i===2&&<div style={{position:"absolute",top:-1,right:16,background:T.gold,color:"#050608",fontSize:9,fontWeight:700,letterSpacing:"0.08em",padding:"3px 10px",borderRadius:"0 0 5px 5px",textTransform:"uppercase"}}>{it.badge[lang]||it.badge.en}</div>}
-            <div style={{fontSize:22,marginBottom:10}}>{it.icon}</div>
-            <h3 style={{margin:"0 0 6px",fontSize:13,fontWeight:500,color:T.text}}>{it.title[lang]||it.title.en}</h3>
-            <p style={{margin:"0 0 14px",fontSize:11,color:T.textMid,lineHeight:1.6}}>{it.desc[lang]||it.desc.en}</p>
+            {i===2&&<div style={{position:"absolute",top:-1,right:16,background:T.gold,color:"#FFFFFF",fontSize:10.5,fontWeight:700,letterSpacing:"0.005em",padding:"3px 10px",borderRadius:"0 0 5px 5px",textTransform:"none"}}>{it.badge[lang]||it.badge.en}</div>}
+            <h3 style={{margin:"0 0 8px",fontSize:16,fontWeight:750,letterSpacing:"-0.01em",color:T.text,lineHeight:1.35}}>{it.title[lang]||it.title.en}</h3>
+            <p style={{margin:"0 0 16px",fontSize:13.5,color:T.textMid,lineHeight:1.55}}>{it.desc[lang]||it.desc.en}</p>
             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}>
-              <span style={{fontSize:20,color:T.gold,fontWeight:300}}>${it.price}</span>
+              <span style={{fontSize:24,color:T.brass,fontWeight:800,letterSpacing:"-0.02em"}}>{it.price>0?"$"+it.price:(lang==="vi"?"Miễn phí":lang==="es"?"Gratis":"Free")}</span>
               <a href={it.gumroad} target="_blank" rel="noopener noreferrer"
-                style={{padding:"7px 14px",borderRadius:5,fontSize:11,fontFamily:"inherit",cursor:"pointer",fontWeight:600,
-                  background:`linear-gradient(135deg,${T.gold},${T.goldLight})`,border:"none",color:"#050608",textDecoration:"none"}}>
+                style={{padding:"9px 16px",borderRadius:8,fontSize:14,fontFamily:"inherit",cursor:"pointer",fontWeight:700,
+                  background:`${T.gold}`,border:"none",color:"#FFFFFF",textDecoration:"none"}}>
                 {L.shop.buy}
               </a>
             </div>
@@ -4881,12 +4910,12 @@ function CalculatorsPage({lang,activeCalc,setActiveCalc}){
     <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:24}}>
       {CALC_LIST.map(c=>(
         <button key={c.id} onClick={()=>setActiveCalc(c.id)}
-          style={{display:"flex",alignItems:"center",gap:6,padding:"7px 14px",borderRadius:6,fontSize:12,
+          style={{display:"flex",alignItems:"center",gap:6,padding:"8px 14px",borderRadius:20,fontSize:13.5,fontWeight:650,
             fontFamily:"inherit",cursor:"pointer",transition:"all 0.15s",
-            background:activeCalc===c.id?"rgba(200,169,110,0.12)":T.bgCard,
+            background:activeCalc===c.id?T.gold:T.bgCard,
             border:`1px solid ${activeCalc===c.id?T.gold:T.border}`,
-            color:activeCalc===c.id?T.gold:T.textMid}}>
-          <span>{c.icon}</span> {c.title[lang]||c.title.en}
+            color:activeCalc===c.id?"#FFFFFF":T.textMid}}>
+          {c.title[lang]||c.title.en}
         </button>
       ))}
     </div>
@@ -4906,19 +4935,19 @@ function BlogListPage({lang,setPage}){
         <div key={i} onClick={()=>setPage(`blog-${i}`)} style={{background:T.bgCard,border:`1px solid ${T.border}`,borderRadius:10,padding:"22px",cursor:"pointer",transition:"all 0.2s"}}
           onMouseEnter={e=>{e.currentTarget.style.borderColor=T.borderHover;}} onMouseLeave={e=>{e.currentTarget.style.borderColor=T.border;}}>
           <div style={{fontSize:28,marginBottom:12}}>{p.icon}</div>
-          <div style={{fontSize:10,color:T.textDim,letterSpacing:"0.1em",textTransform:"uppercase",marginBottom:8}}>{p.date}</div>
-          <h2 style={{margin:"0 0 8px",fontSize:15,fontWeight:400,color:T.text,lineHeight:1.4}}>{p.title[lang]||p.title.en}</h2>
-          <p style={{margin:"0 0 14px",fontSize:12,color:T.textMid,lineHeight:1.6}}>{p.excerpt[lang]||p.excerpt.en}</p>
-          <span style={{fontSize:12,color:T.gold}}>{L.blog.readMore}</span>
+          <div style={{fontSize:11.5,color:T.textDim,letterSpacing:"0.005em",textTransform:"none",marginBottom:8}}>{p.date}</div>
+          <h2 style={{margin:"0 0 8px",fontSize:15,fontWeight:800,color:T.text,lineHeight:1.4}}>{p.title[lang]||p.title.en}</h2>
+          <p style={{margin:"0 0 14px",fontSize:13.5,color:T.textMid,lineHeight:1.6}}>{p.excerpt[lang]||p.excerpt.en}</p>
+          <span style={{fontSize:13.5,color:T.gold}}>{L.blog.readMore}</span>
         </div>
       ))}
     </div>
     <div style={{marginTop:32,padding:"22px",background:T.bgCard,border:`1px solid ${T.border}`,borderRadius:10,textAlign:"center"}}>
-      <p style={{color:T.textMid,fontSize:13,margin:"0 0 14px"}}>{lang==="vi"?"Thêm bài viết sắp ra mắt. Đăng ký để nhận thông báo.":lang==="es"?"Más artículos próximamente. Suscríbase.":"More articles coming soon. Subscribe to be notified."}</p>
+      <p style={{color:T.textMid,fontSize:14,margin:"0 0 14px"}}>{lang==="vi"?"Thêm bài viết sắp ra mắt. Đăng ký để nhận thông báo.":lang==="es"?"Más artículos próximamente. Suscríbase.":"More articles coming soon. Subscribe to be notified."}</p>
       <div style={{maxWidth:400,margin:"0 auto"}}>
-        <div style={{padding:"12px 16px",background:"rgba(200,169,110,0.06)",border:"1px solid "+T.goldDim+"40",borderRadius:8,marginBottom:10,textAlign:"left"}}>
-          <p style={{fontSize:11,color:T.gold,fontWeight:700,margin:"0 0 4px"}}>{"🎁 Free: The Real Estate Investor Tax Playbook (26-page PDF)"}</p>
-          <p style={{fontSize:10,color:T.textDim,margin:0}}>{"Depreciation, cost segregation, capital gains, 1031 exchanges, STR taxes, and REPS — written by a licensed CPA."}</p>
+        <div style={{padding:"12px 16px",background:"rgba(30,91,71,0.06)",border:"1px solid "+T.goldDim+"40",borderRadius:8,marginBottom:10,textAlign:"left"}}>
+          <p style={{fontSize:12.5,color:T.gold,fontWeight:700,margin:"0 0 4px"}}>{"Free: The Real Estate Investor Tax Playbook (26-page PDF)"}</p>
+          <p style={{fontSize:11.5,color:T.textDim,margin:0}}>{"Depreciation, cost segregation, capital gains, 1031 exchanges, STR taxes, and REPS — written by a licensed CPA."}</p>
         </div>
         <EmailCapture lang={lang}/>
       </div>
@@ -4950,8 +4979,8 @@ function EmailCapture({lang="en"}){
   
   if(status==="done") return(
     <div style={{padding:"12px",background:"rgba(74,144,96,0.1)",border:"1px solid rgba(74,144,96,0.3)",borderRadius:6,textAlign:"center"}}>
-      <p style={{fontSize:13,color:"#4a9060",fontWeight:600,margin:"0 0 4px"}}>{"✓ You're on the list!"}</p>
-      <p style={{fontSize:10,color:T.textDim,margin:0}}>{"Check your email — the Tax Playbook PDF is on its way."}</p>
+      <p style={{fontSize:14,color:"#2A7650",fontWeight:600,margin:"0 0 4px"}}>{"✓ You're on the list!"}</p>
+      <p style={{fontSize:11.5,color:T.textDim,margin:0}}>{"Check your email — the Tax Playbook PDF is on its way."}</p>
     </div>
   );
   
@@ -4960,11 +4989,11 @@ function EmailCapture({lang="en"}){
       <input type="email" value={email} onChange={e=>setEmail(e.target.value)}
         onKeyDown={e=>e.key==="Enter"&&handleSubmit()}
         placeholder={lang==="vi"?"Email của bạn":lang==="es"?"Su email":"Your email address"}
-        style={{flex:1,background:"#0a0c0f",border:"1px solid "+T.border,borderRadius:6,
-          padding:"9px 12px",fontSize:12,color:T.text,fontFamily:"inherit",outline:"none"}}/>
+        style={{flex:1,background:"#FFFFFF",border:"1px solid "+T.border,borderRadius:6,
+          padding:"9px 12px",fontSize:13.5,color:T.text,fontFamily:"inherit",outline:"none"}}/>
       <button onClick={handleSubmit} disabled={status==="sending"}
-        style={{padding:"9px 16px",borderRadius:6,cursor:"pointer",fontFamily:"inherit",fontSize:12,fontWeight:700,
-          background:"linear-gradient(135deg,"+T.gold+","+T.goldLight+")",border:"none",color:"#050608",
+        style={{padding:"9px 16px",borderRadius:6,cursor:"pointer",fontFamily:"inherit",fontSize:13.5,fontWeight:700,
+          background:"linear-gradient(135deg,"+T.gold+","+T.goldLight+")",border:"none",color:"#FFFFFF",
           opacity:status==="sending"?0.7:1}}>
         {status==="sending"?"...":lang==="vi"?"Đăng ký":lang==="es"?"Suscribirse":"Get It Free"}
       </button>
@@ -4980,10 +5009,10 @@ function BlogPostPage({lang,idx,setPage}){
   if(!post)return null;
   const content=(post.content[lang]||post.content.en).split("\n").filter(Boolean);
   return(<div style={{padding:"40px 0",maxWidth:720,margin:"0 auto"}}>
-    <button onClick={()=>setPage("blog")} style={{fontSize:12,color:T.textMid,background:"none",border:"none",cursor:"pointer",fontFamily:"inherit",marginBottom:24,padding:0}}>← {lang==="vi"?"Quay lại bài viết":lang==="es"?"Volver a artículos":"Back to articles"}</button>
+    <button onClick={()=>setPage("blog")} style={{fontSize:13.5,color:T.textMid,background:"none",border:"none",cursor:"pointer",fontFamily:"inherit",marginBottom:24,padding:0}}>← {lang==="vi"?"Quay lại bài viết":lang==="es"?"Volver a artículos":"Back to articles"}</button>
     <div style={{fontSize:32,marginBottom:16}}>{post.icon}</div>
-    <div style={{fontSize:10,color:T.textDim,letterSpacing:"0.1em",textTransform:"uppercase",marginBottom:12}}>{post.date}</div>
-    <h1 style={{margin:"0 0 24px",fontSize:"clamp(20px,4vw,32px)",fontWeight:300,color:T.text,lineHeight:1.3}}>{post.title[lang]||post.title.en}</h1>
+    <div style={{fontSize:11.5,color:T.textDim,letterSpacing:"0.005em",textTransform:"none",marginBottom:12}}>{post.date}</div>
+    <h1 style={{margin:"0 0 24px",fontSize:"clamp(20px,4vw,32px)",fontWeight:800,color:T.text,lineHeight:1.3}}>{post.title[lang]||post.title.en}</h1>
     <div style={{fontSize:14,color:T.textMid,lineHeight:1.85}}>
       {content.map((para,i)=>{
         if(para.startsWith("**")&&para.endsWith("**")){
@@ -4996,8 +5025,8 @@ function BlogPostPage({lang,idx,setPage}){
       })}
     </div>
     <div style={{marginTop:32,padding:"18px 20px",background:T.bgCard,border:`1px solid ${T.goldDim}`,borderRadius:10}}>
-      <p style={{margin:"0 0 12px",fontSize:13,color:T.textMid}}>{lang==="vi"?"Sử dụng các máy tính miễn phí của chúng tôi để áp dụng những điều bạn vừa học.":lang==="es"?"Use nuestras calculadoras gratuitas para aplicar lo que acaba de aprender.":"Use our free calculators to apply what you just learned."}</p>
-      <button onClick={()=>setPage("calculators")} style={{fontSize:12,color:T.gold,background:"none",border:`1px solid ${T.goldDim}`,borderRadius:5,cursor:"pointer",fontFamily:"inherit",padding:"7px 14px"}}>{lang==="vi"?"Xem Công Cụ Miễn Phí →":lang==="es"?"Ver Calculadoras Gratuitas →":"View Free Calculators →"}</button>
+      <p style={{margin:"0 0 12px",fontSize:14,color:T.textMid}}>{lang==="vi"?"Sử dụng các máy tính miễn phí của chúng tôi để áp dụng những điều bạn vừa học.":lang==="es"?"Use nuestras calculadoras gratuitas para aplicar lo que acaba de aprender.":"Use our free calculators to apply what you just learned."}</p>
+      <button onClick={()=>setPage("calculators")} style={{fontSize:13.5,color:T.gold,background:"none",border:`1px solid ${T.goldDim}`,borderRadius:5,cursor:"pointer",fontFamily:"inherit",padding:"7px 14px"}}>{lang==="vi"?"Xem Công Cụ Miễn Phí →":lang==="es"?"Ver Calculadoras Gratuitas →":"View Free Calculators →"}</button>
     </div>
   </div>);
 }
@@ -5011,24 +5040,24 @@ function ShopPage({lang}){
       {SHOP_ITEMS.map((it,i)=>(
         <div key={i} style={{background:T.bgCard,border:`1px solid ${i===2?T.goldDim:T.border}`,borderRadius:12,padding:"24px",position:"relative",transition:"all 0.2s"}}
           onMouseEnter={e=>{e.currentTarget.style.borderColor=T.gold;}} onMouseLeave={e=>{e.currentTarget.style.borderColor=i===2?T.goldDim:T.border;}}>
-          {i===2&&<div style={{position:"absolute",top:-1,right:20,background:T.gold,color:"#050608",fontSize:9,fontWeight:700,letterSpacing:"0.08em",padding:"4px 12px",borderRadius:"0 0 6px 6px",textTransform:"uppercase"}}>{it.badge[lang]||it.badge.en}</div>}
+          {i===2&&<div style={{position:"absolute",top:-1,right:20,background:T.gold,color:"#FFFFFF",fontSize:10.5,fontWeight:700,letterSpacing:"0.005em",padding:"4px 12px",borderRadius:"0 0 6px 6px",textTransform:"none"}}>{it.badge[lang]||it.badge.en}</div>}
           <div style={{fontSize:32,marginBottom:14}}>{it.icon}</div>
-          <div style={{fontSize:10,color:T.textDim,letterSpacing:"0.1em",textTransform:"uppercase",marginBottom:8}}>{it.badge[lang]||it.badge.en}</div>
-          <h2 style={{margin:"0 0 8px",fontSize:16,fontWeight:400,color:T.text}}>{it.title[lang]||it.title.en}</h2>
-          <p style={{margin:"0 0 18px",fontSize:12,color:T.textMid,lineHeight:1.7}}>{it.desc[lang]||it.desc.en}</p>
+          <div style={{fontSize:11.5,color:T.textDim,letterSpacing:"0.005em",textTransform:"none",marginBottom:8}}>{it.badge[lang]||it.badge.en}</div>
+          <h2 style={{margin:"0 0 8px",fontSize:16,fontWeight:800,color:T.text}}>{it.title[lang]||it.title.en}</h2>
+          <p style={{margin:"0 0 18px",fontSize:13.5,color:T.textMid,lineHeight:1.7}}>{it.desc[lang]||it.desc.en}</p>
           <div style={{borderTop:`1px solid ${T.border}`,paddingTop:16,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
-            <span style={{fontSize:26,color:T.gold,fontWeight:300}}>${it.price}</span>
+            <span style={{fontSize:26,color:T.gold,fontWeight:750}}>${it.price}</span>
             <a href={it.gumroad} target="_blank" rel="noopener noreferrer"
-              style={{padding:"10px 22px",borderRadius:7,fontSize:13,fontFamily:"inherit",cursor:"pointer",fontWeight:600,letterSpacing:"0.04em",
-                background:`linear-gradient(135deg,${T.gold},${T.goldLight})`,border:"none",color:"#050608",textDecoration:"none"}}>
+              style={{padding:"10px 22px",borderRadius:7,fontSize:14,fontFamily:"inherit",cursor:"pointer",fontWeight:600,letterSpacing:"0.04em",
+                background:`${T.gold}`,border:"none",color:"#FFFFFF",textDecoration:"none"}}>
               {L.shop.buy}
             </a>
           </div>
         </div>
       ))}
     </div>
-    <div style={{marginTop:24,padding:"18px 22px",background:T.accentBg,border:`1px solid #1a2030`,borderRadius:10,textAlign:"center"}}>
-      <p style={{color:T.textMid,fontSize:12,margin:0}}>
+    <div style={{marginTop:24,padding:"18px 22px",background:T.accentBg,border:`1px solid #C9D8E8`,borderRadius:10,textAlign:"center"}}>
+      <p style={{color:T.textMid,fontSize:13.5,margin:0}}>
         {lang==="vi"?"Tất cả sản phẩm được tạo bởi CPA có chứng chỉ. Đảm bảo hài lòng.":lang==="es"?"Todos los productos creados por CPA certificada. Satisfacción garantizada.":"All products created by a licensed CPA specializing in real estate. Satisfaction guaranteed."}
       </p>
     </div>
@@ -5042,14 +5071,14 @@ function AboutPage({lang,setPage}){
   return(<div style={{padding:"40px 0",maxWidth:760,margin:"0 auto"}}>
     <div style={{display:"grid",gridTemplateColumns:"1fr auto",gap:32,alignItems:"start",marginBottom:40,flexWrap:"wrap"}}>
       <div>
-        <div style={{fontSize:10,color:T.textDim,letterSpacing:"0.3em",textTransform:"uppercase",marginBottom:12}}>{L.sub}</div>
-        <h1 style={{margin:"0 0 24px",fontSize:"clamp(20px,4vw,32px)",fontWeight:300,color:T.text,lineHeight:1.3}}>{L.h1}</h1>
+        <div style={{fontSize:11.5,color:T.textDim,letterSpacing:"0.005em",textTransform:"none",marginBottom:12}}>{L.sub}</div>
+        <h1 style={{margin:"0 0 24px",fontSize:"clamp(20px,4vw,32px)",fontWeight:800,color:T.text,lineHeight:1.3}}>{L.h1}</h1>
         <p style={{fontSize:14,color:T.textMid,lineHeight:1.85,marginBottom:14}}>{L.bio1}</p>
         <p style={{fontSize:14,color:T.textMid,lineHeight:1.85,marginBottom:14}}>{L.bio2}</p>
         <p style={{fontSize:14,color:T.textMid,lineHeight:1.85}}>{L.bio3}</p>
       </div>
-      <div style={{width:120,height:120,borderRadius:"50%",background:`linear-gradient(135deg,${T.goldDim},#2a2010)`,
-        display:"flex",alignItems:"center",justifyContent:"center",fontSize:48,flexShrink:0}}>👩‍💼</div>
+      <div style={{width:120,height:120,borderRadius:"50%",background:`linear-gradient(135deg,${T.goldDim},#E6EFEA)`,
+        display:"flex",alignItems:"center",justifyContent:"center",fontSize:48,flexShrink:0}}>‍</div>
     </div>
     <Card>
       <CardTitle>{L.credentials}</CardTitle>
@@ -5057,14 +5086,14 @@ function AboutPage({lang,setPage}){
         {creds.map((c,i)=>(
           <div key={i} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 12px",background:T.bgCard2,borderRadius:7,border:`1px solid ${T.border}`}}>
             <span style={{color:T.green,fontSize:14}}>✓</span>
-            <span style={{fontSize:13,color:T.textMid}}>{c}</span>
+            <span style={{fontSize:14,color:T.textMid}}>{c}</span>
           </div>
         ))}
       </div>
     </Card>
-    <div style={{background:`linear-gradient(135deg,#0c0e08,#080a06)`,border:`1px solid ${T.goldDim}`,borderRadius:12,padding:"24px",textAlign:"center"}}>
-      <p style={{margin:"0 0 6px",fontSize:16,color:T.text,fontWeight:300}}>{L.contact}</p>
-      <p style={{margin:"0 0 18px",fontSize:13,color:T.textMid}}>{L.contactSub}</p>
+    <div style={{background:`linear-gradient(135deg,#F6F5EE,#FFFFFF)`,border:`1px solid ${T.goldDim}`,borderRadius:12,padding:"24px",textAlign:"center"}}>
+      <p style={{margin:"0 0 6px",fontSize:16,color:T.text,fontWeight:750}}>{L.contact}</p>
+      <p style={{margin:"0 0 18px",fontSize:14,color:T.textMid}}>{L.contactSub}</p>
       <GoldBtn onClick={()=>setPage("contact")}>{lang==="vi"?"Liên Hệ Ngay →":lang==="es"?"Contactar →":"Contact Me →"}</GoldBtn>
     </div>
   </div>);
@@ -5126,13 +5155,13 @@ function ContactPage({lang}){
         <div style={{marginTop:4}}>
           <GoldBtn onClick={submit} full disabled={sending}>{sending?"…":L.send}</GoldBtn>
         </div>
-        <p style={{fontSize:11,color:T.textDim,marginTop:12,textAlign:"center"}}>
+        <p style={{fontSize:12.5,color:T.textDim,marginTop:12,textAlign:"center"}}>
           {lang==="vi"?"Thông tin của bạn sẽ không bao giờ được chia sẻ.":lang==="es"?"Su información nunca será compartida.":"Your information will never be shared."}
         </p>
       </Card>
     )}
     <div style={{marginTop:20,padding:"16px",background:T.bgCard,border:`1px solid ${T.border}`,borderRadius:10}}>
-      <p style={{fontSize:12,color:T.textDim,margin:0,textAlign:"center"}}>
+      <p style={{fontSize:13.5,color:T.textDim,margin:0,textAlign:"center"}}>
         {lang==="vi"?"Thời gian phản hồi: 1–2 ngày làm việc":lang==="es"?"Tiempo de respuesta: 1–2 días hábiles":"Response time: 1–2 business days"}
       </p>
     </div>
@@ -5386,12 +5415,12 @@ export default function App(){
   if(_isEmbed){
     return(
       <div style={{background:T.bg,color:T.text,minHeight:"100vh",
-        fontFamily:"'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif",padding:"18px 16px 8px"}}>
+        fontFamily:"'Manrope Variable','Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",padding:"18px 16px 8px"}}>
         <CalcWrapper id={activeCalc} lang={_embedLang}/>
         <div style={{marginTop:14,paddingTop:10,borderTop:`1px solid ${T.border}`,display:"flex",justifyContent:"center"}}>
           <a href={`https://realtytaxtools.com/?calc=${activeCalc}&utm_source=embed`} target="_blank" rel="noopener"
-            style={{fontSize:11,color:T.gold,textDecoration:"none",letterSpacing:"0.04em"}}>
-            ⚖ Powered by RealtyTaxTools.com — Free Real Estate Tax Calculators
+            style={{fontSize:12.5,color:T.gold,textDecoration:"none",letterSpacing:"0.04em"}}>
+            Powered by RealtyTaxTools.com — Free Real Estate Tax Calculators
           </a>
         </div>
       </div>
@@ -5406,31 +5435,31 @@ export default function App(){
  return(
   <>
   <div style={{minHeight:"100vh",background:T.bg,color:T.text,
-        fontFamily:"'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif",
+        fontFamily:"'Manrope Variable','Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",
         opacity:animated?1:0,transition:"opacity 0.5s ease"}}>
       <div style={{position:"fixed",inset:0,zIndex:0,pointerEvents:"none",
-        background:`radial-gradient(ellipse at 10% 20%,rgba(200,169,110,0.04) 0%,transparent 50%),radial-gradient(ellipse at 90% 80%,rgba(74,111,168,0.04) 0%,transparent 50%)`}}/>
+        background:`radial-gradient(ellipse at 10% 20%,rgba(30,91,71,0.04) 0%,transparent 50%),radial-gradient(ellipse at 90% 80%,rgba(74,111,168,0.04) 0%,transparent 50%)`}}/>
 
       {/* NAV */}
-      <nav style={{position:"sticky",top:0,zIndex:100,background:"rgba(7,8,10,0.96)",
+      <nav style={{position:"sticky",top:0,zIndex:100,background:"rgba(255,255,255,0.9)",
         borderBottom:`1px solid ${T.border}`,backdropFilter:"blur(12px)"}}>
-        <div style={{maxWidth:1120,margin:"0 auto",padding:"0 20px",display:"flex",alignItems:"center",justifyContent:"space-between",height:56}}>
-          <div onClick={()=>nav("home")} style={{cursor:"pointer",display:"flex",alignItems:"center",gap:8}}>
-            <div style={{width:26,height:26,borderRadius:5,background:`linear-gradient(135deg,${T.gold},${T.goldDim})`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:13}}>⚖</div>
-            <span style={{fontSize:14,fontWeight:600,color:T.text,letterSpacing:"0.01em"}}>RealtyTaxTools</span>
+        <div className="rt-nav-inner" style={{maxWidth:1120,margin:"0 auto",padding:"0 20px",display:"flex",alignItems:"center",justifyContent:"space-between",height:60}}>
+          <div onClick={()=>nav("home")} role="link" tabIndex={0} onKeyDown={e=>{if(e.key==="Enter")nav("home");}} style={{cursor:"pointer",display:"flex",alignItems:"center",gap:10}}>
+            <div style={{width:28,height:28,borderRadius:7,background:T.gold,display:"flex",alignItems:"center",justifyContent:"center",fontSize:15,fontWeight:800,color:"#F3F5F3"}}>R</div>
+            <span style={{fontSize:16,fontWeight:750,color:T.text,letterSpacing:"-0.01em"}}>RealtyTaxTools</span>
           </div>
-          <div style={{display:"flex",alignItems:"center",gap:4,flexWrap:"wrap"}}>
+          <div className="rt-nav-links" style={{display:"flex",alignItems:"center",gap:2,flexWrap:"wrap"}}>
             {Object.entries(L.nav).map(([k,v])=>(
               k==="blog"
               ? <a key={k} href="/blog"
-                  style={{padding:"5px 12px",borderRadius:5,fontSize:11,fontFamily:"inherit",cursor:"pointer",letterSpacing:"0.06em",textTransform:"uppercase",transition:"all 0.15s",textDecoration:"none",display:"inline-block",
+                  style={{padding:"7px 12px",borderRadius:7,fontSize:13.5,fontWeight:600,whiteSpace:"nowrap",fontFamily:"inherit",cursor:"pointer",letterSpacing:"0.005em",textTransform:"none",transition:"all 0.15s",textDecoration:"none",display:"inline-block",
                     background:"transparent",border:"1px solid transparent",color:T.textMid}}>
                   {v}
                 </a>
               : <button key={k} onClick={()=>nav(k)}
-                  style={{padding:"5px 12px",borderRadius:5,fontSize:11,fontFamily:"inherit",cursor:"pointer",letterSpacing:"0.06em",textTransform:"uppercase",transition:"all 0.15s",
-                    background:(page===k||(!blogMatch&&page===k))?"rgba(200,169,110,0.12)":"transparent",
-                    border:`1px solid ${page===k?T.goldDim:"transparent"}`,
+                  style={{padding:"7px 12px",borderRadius:7,fontSize:13.5,fontWeight:600,whiteSpace:"nowrap",fontFamily:"inherit",cursor:"pointer",letterSpacing:"0.005em",textTransform:"none",transition:"all 0.15s",
+                    background:(page===k||(!blogMatch&&page===k))?"rgba(30,91,71,0.09)":"transparent",
+                    border:"1px solid transparent",
                     color:page===k?T.gold:T.textMid}}>
                   {v}
                 </button>
@@ -5438,8 +5467,8 @@ export default function App(){
             <div style={{display:"flex",gap:3,marginLeft:8,borderLeft:`1px solid ${T.border}`,paddingLeft:8}}>
               {Object.entries(LANG).map(([code,lt])=>(
                 <button key={code} onClick={()=>setLang(code)}
-                  style={{padding:"3px 8px",borderRadius:4,fontSize:10,fontFamily:"inherit",cursor:"pointer",transition:"all 0.15s",
-                    background:lang===code?"rgba(200,169,110,0.12)":"transparent",
+                  style={{padding:"4px 8px",borderRadius:6,fontSize:13.5,fontWeight:700,fontFamily:"inherit",cursor:"pointer",transition:"all 0.15s",
+                    background:lang===code?"rgba(30,91,71,0.12)":"transparent",
                     border:`1px solid ${lang===code?T.goldDim:"transparent"}`,
                     color:lang===code?T.gold:T.textDim}}>
                   {lt.code}
@@ -5466,12 +5495,12 @@ export default function App(){
       <footer style={{borderTop:`1px solid ${T.border}`,padding:"28px 20px",marginTop:20}}>
         <div style={{maxWidth:1120,margin:"0 auto",display:"flex",flexWrap:"wrap",justifyContent:"space-between",alignItems:"center",gap:14}}>
           <div style={{display:"flex",alignItems:"center",gap:8}}>
-            <div style={{width:22,height:22,borderRadius:4,background:`linear-gradient(135deg,${T.gold},${T.goldDim})`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:11}}>⚖</div>
-            <span style={{fontSize:12,color:T.textMid}}>RealtyTaxTools</span>
+            <div style={{width:22,height:22,borderRadius:6,background:T.gold,display:"flex",alignItems:"center",justifyContent:"center",fontSize:12.5,fontWeight:800,color:"#F3F5F3"}}>R</div>
+            <span style={{fontSize:13.5,color:T.textMid}}>RealtyTaxTools</span>
           </div>
-          <p style={{fontSize:10,color:T.textDim,margin:0,maxWidth:480,textAlign:"center"}}>{L.footer.disclaimer}</p>
-          <p style={{fontSize:10,color:T.textDim,margin:0}}>© {new Date().getFullYear()} {L.footer.rights}
-          <button onClick={()=>nav("privacy")} style={{background:"none",border:"none",color:T.textDim,cursor:"pointer",fontSize:10,fontFamily:"inherit",textDecoration:"underline",marginTop:4}}>{"Privacy Policy"}</button></p>
+          <p style={{fontSize:11.5,color:T.textDim,margin:0,maxWidth:480,textAlign:"center"}}>{L.footer.disclaimer}</p>
+          <p style={{fontSize:11.5,color:T.textDim,margin:0}}>© {new Date().getFullYear()} {L.footer.rights}
+          <button onClick={()=>nav("privacy")} style={{background:"none",border:"none",color:T.textDim,cursor:"pointer",fontSize:11.5,fontFamily:"inherit",textDecoration:"underline",marginTop:4}}>{"Privacy Policy"}</button></p>
         </div>
       </footer>
          </div>
@@ -5484,8 +5513,8 @@ function PricingPage({lang="en",setPage}){
   return(
     <div style={{maxWidth:900,margin:"0 auto",padding:"40px 20px"}}>
       <div style={{textAlign:"center",marginBottom:40}}>
-        <p style={{fontSize:11,color:T.goldDim,fontWeight:700,letterSpacing:"0.15em",textTransform:"uppercase",margin:"0 0 10px"}}>{"SIMPLE PRICING"}</p>
-        <h1 style={{fontSize:32,fontWeight:300,color:T.text,margin:"0 0 12px",lineHeight:1.2}}>
+        <p style={{fontSize:12.5,color:T.goldDim,fontWeight:700,letterSpacing:"0.005em",textTransform:"none",margin:"0 0 10px"}}>{"SIMPLE PRICING"}</p>
+        <h1 style={{fontSize:32,fontWeight:800,color:T.text,margin:"0 0 12px",lineHeight:1.2}}>
           {"Free tools. One workbook."}<br/>
           <span style={{color:T.gold}}>{"No subscriptions."}</span>
         </h1>
@@ -5499,9 +5528,9 @@ function PricingPage({lang="en",setPage}){
 
         {/* Free tier */}
         <div style={{padding:"28px 24px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:12}}>
-          <p style={{fontSize:11,color:T.textDim,fontWeight:700,letterSpacing:"0.12em",textTransform:"uppercase",margin:"0 0 8px"}}>{"FREE FOREVER"}</p>
+          <p style={{fontSize:12.5,color:T.textDim,fontWeight:700,letterSpacing:"0.005em",textTransform:"none",margin:"0 0 8px"}}>{"FREE FOREVER"}</p>
           <div style={{fontSize:40,color:T.text,fontWeight:200,margin:"0 0 4px"}}>{"$0"}</div>
-          <p style={{fontSize:12,color:T.textDim,margin:"0 0 24px"}}>{"No account needed"}</p>
+          <p style={{fontSize:13.5,color:T.textDim,margin:"0 0 24px"}}>{"No account needed"}</p>
           <div style={{display:"flex",flexDirection:"column",gap:10,marginBottom:28}}>
             {[
               "IRS Underpayment Penalty Calculator",
@@ -5515,27 +5544,27 @@ function PricingPage({lang="en",setPage}){
               "Free Agent Tax Guide (PDF download)",
             ].map((f,i)=>(
               <div key={i} style={{display:"flex",gap:8,alignItems:"flex-start"}}>
-                <span style={{color:T.green,fontSize:13,flexShrink:0,marginTop:1}}>{"✓"}</span>
-                <span style={{fontSize:12,color:T.textMid,lineHeight:1.4}}>{f}</span>
+                <span style={{color:T.green,fontSize:14,flexShrink:0,marginTop:1}}>{"✓"}</span>
+                <span style={{fontSize:13.5,color:T.textMid,lineHeight:1.4}}>{f}</span>
               </div>
             ))}
           </div>
           <button onClick={()=>setPage("calculators")}
-            style={{width:"100%",padding:"11px",borderRadius:8,cursor:"pointer",fontFamily:"inherit",fontSize:12,fontWeight:600,
+            style={{width:"100%",padding:"11px",borderRadius:8,cursor:"pointer",fontFamily:"inherit",fontSize:13.5,fontWeight:600,
               background:"transparent",border:"1px solid "+T.border,color:T.textMid}}>
             {"Open Free Calculators →"}
           </button>
         </div>
 
         {/* Paid workbook */}
-        <div style={{padding:"28px 24px",background:"linear-gradient(145deg,#0d120e,#090e0a)",
+        <div style={{padding:"28px 24px",background:"linear-gradient(145deg,#F2F7F4,#FFFFFF)",
           border:"2px solid "+T.goldDim+"80",borderRadius:12,position:"relative",overflow:"hidden"}}>
           <div style={{position:"absolute",top:14,right:14,padding:"3px 10px",
             background:"linear-gradient(135deg,"+T.gold+","+T.goldLight+")",borderRadius:20,
-            fontSize:9,fontWeight:700,color:"#050608",letterSpacing:"0.08em"}}>{"BEST VALUE"}</div>
-          <p style={{fontSize:11,color:T.goldDim,fontWeight:700,letterSpacing:"0.12em",textTransform:"uppercase",margin:"0 0 8px"}}>{"WORKBOOK"}</p>
+            fontSize:10.5,fontWeight:700,color:"#FFFFFF",letterSpacing:"0.005em"}}>{"BEST VALUE"}</div>
+          <p style={{fontSize:12.5,color:T.goldDim,fontWeight:700,letterSpacing:"0.005em",textTransform:"none",margin:"0 0 8px"}}>{"WORKBOOK"}</p>
           <div style={{fontSize:40,color:T.gold,fontWeight:200,margin:"0 0 4px"}}>{"$97"}</div>
-          <p style={{fontSize:12,color:T.textDim,margin:"0 0 24px"}}>{"One-time · Instant download"}</p>
+          <p style={{fontSize:13.5,color:T.textDim,margin:"0 0 24px"}}>{"One-time · Instant download"}</p>
           <div style={{display:"flex",flexDirection:"column",gap:10,marginBottom:28}}>
             {[
               {t:"Everything in Free, plus:",bold:true},
@@ -5551,20 +5580,20 @@ function PricingPage({lang="en",setPage}){
             ].map((f,i)=>(
               <div key={i} style={{display:"flex",gap:8,alignItems:"flex-start"}}>
                 {f.bold
-                  ?<span style={{fontSize:11,color:T.gold,fontWeight:700}}>{f.t}</span>
-                  :<><span style={{color:T.gold,fontSize:13,flexShrink:0,marginTop:1}}>{"✓"}</span>
-                   <span style={{fontSize:12,color:T.textMid,lineHeight:1.4}}>{f.t}</span></>
+                  ?<span style={{fontSize:12.5,color:T.gold,fontWeight:700}}>{f.t}</span>
+                  :<><span style={{color:T.gold,fontSize:14,flexShrink:0,marginTop:1}}>{"✓"}</span>
+                   <span style={{fontSize:13.5,color:T.textMid,lineHeight:1.4}}>{f.t}</span></>
                 }
               </div>
             ))}
           </div>
           <a href="https://realtytaxtools.gumroad.com/l/xldteyv" target="_blank" rel="noopener noreferrer"
             style={{display:"block",width:"100%",padding:"12px",borderRadius:8,cursor:"pointer",fontFamily:"inherit",
-              fontSize:13,fontWeight:700,textAlign:"center",textDecoration:"none",boxSizing:"border-box",
-              background:"linear-gradient(135deg,"+T.gold+","+T.goldLight+")",color:"#050608"}}>
+              fontSize:14,fontWeight:700,textAlign:"center",textDecoration:"none",boxSizing:"border-box",
+              background:"linear-gradient(135deg,"+T.gold+","+T.goldLight+")",color:"#FFFFFF"}}>
             {"Get the Workbook — $97 →"}
           </a>
-          <p style={{fontSize:10,color:T.textDim,textAlign:"center",marginTop:8}}>
+          <p style={{fontSize:11.5,color:T.textDim,textAlign:"center",marginTop:8}}>
             {"Secure checkout via Gumroad · Instant PDF + Excel download"}
           </p>
         </div>
@@ -5572,7 +5601,7 @@ function PricingPage({lang="en",setPage}){
 
       {/* FAQ */}
       <div style={{marginBottom:40}}>
-        <h2 style={{fontSize:18,fontWeight:400,color:T.gold,marginBottom:20,textAlign:"center"}}>{"Common Questions"}</h2>
+        <h2 style={{fontSize:18,fontWeight:800,color:T.gold,marginBottom:20,textAlign:"center"}}>{"Common Questions"}</h2>
         <div style={{display:"grid",gap:12}}>
           {[
             {q:"Are the calculators really free?",
@@ -5595,12 +5624,12 @@ function PricingPage({lang="en",setPage}){
 
       {/* Social proof / trust */}
       <div style={{padding:"24px",background:T.bgCard2,border:"1px solid "+T.border,borderRadius:10,textAlign:"center"}}>
-        <p style={{fontSize:13,color:T.textMid,margin:"0 0 16px",lineHeight:1.6}}>
+        <p style={{fontSize:14,color:T.textMid,margin:"0 0 16px",lineHeight:1.6}}>
           {"Built by a licensed CPA who has analyzed hundreds of real estate closings. Every calculator reflects actual IRS rules — not generic formulas."}
         </p>
         <div style={{display:"flex",justifyContent:"center",gap:24,flexWrap:"wrap"}}>
-          {["🏦 IRS Publication 551","📋 MACRS depreciation tables","⚖️ IRC §469 passive rules","📊 Schedule E compliant"].map((t,i)=>(
-            <span key={i} style={{fontSize:10,color:T.textDim,fontWeight:600}}>{t}</span>
+          {["IRS Publication 551","MACRS depreciation tables","IRC §469 passive rules","Schedule E compliant"].map((t,i)=>(
+            <span key={i} style={{fontSize:11.5,color:T.textDim,fontWeight:600}}>{t}</span>
           ))}
         </div>
       </div>
@@ -5614,11 +5643,11 @@ function FAQItem({q,a}){
     <div style={{border:"1px solid "+T.border,borderRadius:8,overflow:"hidden"}}>
       <div onClick={()=>setOpen(o=>!o)}
         style={{padding:"12px 16px",cursor:"pointer",display:"flex",justifyContent:"space-between",alignItems:"center",
-          background:open?"rgba(200,169,110,0.04)":T.bgCard2}}>
-        <span style={{fontSize:12,color:T.text,fontWeight:500}}>{q}</span>
+          background:open?"rgba(30,91,71,0.04)":T.bgCard2}}>
+        <span style={{fontSize:13.5,color:T.text,fontWeight:500}}>{q}</span>
         <span style={{color:T.goldDim,fontSize:14,flexShrink:0,marginLeft:8}}>{open?"▾":"▸"}</span>
       </div>
-      {open&&<div style={{padding:"12px 16px",fontSize:12,color:T.textMid,lineHeight:1.6,borderTop:"1px solid "+T.border+"40"}}>{a}</div>}
+      {open&&<div style={{padding:"12px 16px",fontSize:13.5,color:T.textMid,lineHeight:1.6,borderTop:"1px solid "+T.border+"40"}}>{a}</div>}
     </div>
   );
 }
@@ -5628,8 +5657,8 @@ function FAQItem({q,a}){
 function PrivacyPage(){
   return(
     <div style={{maxWidth:760,margin:"0 auto",padding:"40px 20px 60px"}}>
-      <h1 style={{fontSize:24,fontWeight:400,color:T.gold,marginBottom:8}}>{"Privacy Policy"}</h1>
-      <p style={{fontSize:12,color:T.textDim,marginBottom:32}}>{"Last updated: December 4, 2026"}</p>
+      <h1 style={{fontSize:24,fontWeight:800,color:T.gold,marginBottom:8}}>{"Privacy Policy"}</h1>
+      <p style={{fontSize:13.5,color:T.textDim,marginBottom:32}}>{"Last updated: December 4, 2026"}</p>
       {[
         {title:"Overview",text:"RealtyTaxTools.com ('we','us','our') operates as a free real estate tax calculator and educational resource. This Privacy Policy explains how we handle information when you use our website."},
         {title:"Information We Collect",text:"We collect minimal information. When you use our calculators, the numbers you enter are processed locally in your browser and are not transmitted to or stored on our servers — unless you choose to submit a contact or Sale Tax Review request (sent through Formspree) or upload a closing statement to the PDF analyzer (described below). If you subscribe to our email list, we collect your email address only. If you purchase the workbook, the transaction is processed by Gumroad, which has its own privacy policy."},
@@ -5644,7 +5673,7 @@ function PrivacyPage(){
       ].map((s,i)=>(
         <div key={i} style={{marginBottom:24}}>
           <h2 style={{fontSize:14,fontWeight:700,color:T.text,marginBottom:8}}>{s.title}</h2>
-          <p style={{fontSize:13,color:T.textMid,lineHeight:1.7,margin:0}}>{s.text}</p>
+          <p style={{fontSize:14,color:T.textMid,lineHeight:1.7,margin:0}}>{s.text}</p>
         </div>
       ))}
     </div>
