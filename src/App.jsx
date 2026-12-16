@@ -617,7 +617,7 @@ Consult a qualified CPA before claiming REPS. The rules are complex, the documen
 const SHOP_ITEMS=[
   {icon:"",price:47,gumroad:"https://realtytaxtools.gumroad.com/l/xldteyv",
    title:{en:"The Rental Property Tax Workbook — From Closing to Schedule E",vi:"Sổ Tay Thuế BĐS Cho Thuê — Từ Ký Kết Đến Schedule E",es:"Libro de Trabajo Fiscal — Del Cierre al Schedule E"},
-   desc:{en:"8-sheet Excel workbook: HUD-1 closing statement analyzer, depreciation schedule (27.5/15/7/5yr + bonus), 30-year adjusted basis tracker, improvements log, Schedule E summary, 16-point mistake checker, and CPA handoff sheet. Built by a CPA.",vi:"8 trang Excel: Phân tích HUD-1, lịch khấu hao (27.5/15/7/5 năm + bonus), theo dõi cơ sở 30 năm, nhật ký cải tiến, tóm tắt Schedule E, 16 kiểm tra lỗi và trang bàn giao CPA.",es:"8 hojas Excel: Analizador HUD-1, programa de depreciación, rastreador de base 30 años, registro de mejoras, resumen Schedule E, verificador de errores y hoja para CPA."},
+   desc:{en:"10-tab Excel workbook that tracks one rental from closing to sale: closing statement analyzer, depreciation with 2026 bonus rules, improvements log, 30-year basis schedule, Schedule E for any year, a Dashboard with an \"if you sold\" tax estimate, mistake checker and CPA handoff sheet. Includes a filled-in example. Built by a CPA.",vi:"Sổ Excel 10 tab theo dõi một căn nhà cho thuê từ lúc mua đến lúc bán: phân tích bản kê khai đóng giao dịch, khấu hao theo quy định 2026, nhật ký cải tạo, lịch cơ sở 30 năm, Schedule E mọi năm, Dashboard ước tính thuế khi bán, kiểm tra lỗi và trang bàn giao CPA. Kèm bản ví dụ điền sẵn.",es:"Libro Excel de 10 pestañas que sigue una propiedad de alquiler desde el cierre hasta la venta: analizador del cierre, depreciación con reglas 2026, registro de mejoras, base de 30 años, Schedule E de cualquier año, panel con estimación de impuestos si vende, verificador de errores y hoja para su CPA. Incluye un ejemplo completo."},
    badge:{en:"⭐ Most Popular",vi:"Phổ biến nhất",es:"Más Popular"}},
   {icon:"",price:0,gumroad:"https://realtytaxtools.gumroad.com/l/wjhazn",
    title:{en:"The Investor Agent Advantage — Free Agent Guide",vi:"Lợi Thế Cho Môi Giới Nhà Đầu Tư — Hướng Dẫn Miễn Phí",es:"La Ventaja del Agente Inversor — Guía Gratuita"},
@@ -4828,8 +4828,8 @@ function HomePage({lang,setPage,setActiveCalc}){
     {/* Lead Magnet Banner */}
     <div style={{margin:"0 0 64px",padding:"22px 26px",background:"#E8F0EC",border:"1px solid #D3E2DA",borderRadius:14,display:"flex",alignItems:"center",gap:20,flexWrap:"wrap"}}>
       <div style={{flex:1,minWidth:200}}>
-        <p style={{fontSize:15,fontWeight:750,color:T.text,margin:"0 0 4px"}}>{"Free download: The Real Estate Investor Tax Playbook"}</p>
-        <p style={{fontSize:14,color:T.textMid,margin:0,lineHeight:1.5}}>{"26 pages — Depreciation, Cost Segregation, Capital Gains, 1031 Exchanges, STR Taxes & REPS. Written by a licensed CPA."}</p>
+        <p style={{fontSize:15,fontWeight:750,color:T.text,margin:"0 0 4px"}}>{"Free download: 2026 Rental Property Tax Cheat Sheet"}</p>
+        <p style={{fontSize:14,color:T.textMid,margin:0,lineHeight:1.5}}>{"2 pages, updated for 2026 — what goes in basis vs. loan costs, depreciation and bonus rules, 1031 deadlines, STR rules, and estimated-tax dates. Written by a licensed CPA."}</p>
       </div>
       <div style={{minWidth:260}}>
         <EmailCapture lang={lang}/>
@@ -4946,8 +4946,8 @@ function BlogListPage({lang,setPage}){
       <p style={{color:T.textMid,fontSize:14,margin:"0 0 14px"}}>{lang==="vi"?"Thêm bài viết sắp ra mắt. Đăng ký để nhận thông báo.":lang==="es"?"Más artículos próximamente. Suscríbase.":"More articles coming soon. Subscribe to be notified."}</p>
       <div style={{maxWidth:400,margin:"0 auto"}}>
         <div style={{padding:"12px 16px",background:"rgba(30,91,71,0.06)",border:"1px solid "+T.goldDim+"40",borderRadius:8,marginBottom:10,textAlign:"left"}}>
-          <p style={{fontSize:12.5,color:T.gold,fontWeight:700,margin:"0 0 4px"}}>{"Free: The Real Estate Investor Tax Playbook (26-page PDF)"}</p>
-          <p style={{fontSize:11.5,color:T.textDim,margin:0}}>{"Depreciation, cost segregation, capital gains, 1031 exchanges, STR taxes, and REPS — written by a licensed CPA."}</p>
+          <p style={{fontSize:12.5,color:T.gold,fontWeight:700,margin:"0 0 4px"}}>{"Free: 2026 Rental Property Tax Cheat Sheet (2-page PDF)"}</p>
+          <p style={{fontSize:11.5,color:T.textDim,margin:0}}>{"Basis, depreciation, 1031 deadlines, STR rules and estimated-tax dates on two pages — written by a licensed CPA."}</p>
         </div>
         <EmailCapture lang={lang}/>
       </div>
@@ -4964,27 +4964,29 @@ function EmailCapture({lang="en"}){
     if(!email||!email.includes("@")) return;
     setStatus("sending");
     try{
-      // Try ConvertKit form (replace FORM_ID with your actual ConvertKit form ID)
-      const CONVERTKIT_FORM_ID = "9521295"; // Set this in ConvertKit
-      const res = await fetch("https://app.convertkit.com/forms/"+CONVERTKIT_FORM_ID+"/subscriptions",{
+      // Kit (ConvertKit) form 9521295 — sent exactly like Kit's own embedded HTML form
+      // (form-encoded POST). "no-cors" avoids the browser's cross-site block; the reply is unreadable but the signup goes through.
+      const CONVERTKIT_FORM_ID = "9521295";
+      await fetch("https://app.convertkit.com/forms/"+CONVERTKIT_FORM_ID+"/subscriptions",{
         method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({email_address:email})
-      }).catch(()=>null);
+        mode:"no-cors",
+        body:new URLSearchParams({email_address:email.trim()})
+      });
       setStatus("done");
     }catch(e){
-      setStatus("done"); // Still show success - email saved client side
+      setStatus("error");
     }
   }
   
   if(status==="done") return(
     <div style={{padding:"12px",background:"rgba(74,144,96,0.1)",border:"1px solid rgba(74,144,96,0.3)",borderRadius:6,textAlign:"center"}}>
       <p style={{fontSize:14,color:"#2A7650",fontWeight:600,margin:"0 0 4px"}}>{"✓ You're on the list!"}</p>
-      <p style={{fontSize:11.5,color:T.textDim,margin:0}}>{"Check your email — the Tax Playbook PDF is on its way."}</p>
+      <p style={{fontSize:12.5,color:T.textDim,margin:0}}>{lang==="vi"?"Kiểm tra email (cả mục Spam/Quảng cáo) — xác nhận đăng ký để nhận PDF.":lang==="es"?"Revise su email (también Spam/Promociones) — confirme su suscripción para recibir el PDF.":"Check your email (and Spam/Promotions) — confirm your subscription and the PDF is on its way."}</p>
     </div>
   );
   
   return(
+    <div>
     <div style={{display:"flex",gap:8}}>
       <input type="email" value={email} onChange={e=>setEmail(e.target.value)}
         onKeyDown={e=>e.key==="Enter"&&handleSubmit()}
@@ -4997,6 +4999,8 @@ function EmailCapture({lang="en"}){
           opacity:status==="sending"?0.7:1}}>
         {status==="sending"?"...":lang==="vi"?"Đăng ký":lang==="es"?"Suscribirse":"Get It Free"}
       </button>
+    </div>
+    {status==="error"&&<p style={{fontSize:12.5,color:T.red,margin:"6px 0 0"}}>{"Couldn't connect — check your internet and try again, or email realtytaxtools@gmail.com."}</p>}
     </div>
   );
 }
