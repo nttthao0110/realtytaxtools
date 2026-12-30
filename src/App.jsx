@@ -123,7 +123,7 @@ const LANG={
     shop:{title:"Resources & Templates",sub:"CPA-built tools you can use today",buy:"Get it →"},
     about:{
       title:"About", sub:"Your real estate tax specialist",
-      h1:"Hi, I'm a CPA Specializing in Real Estate Tax.",
+      h1:"Hi, I'm Thao Nguyen — a CPA specializing in real estate tax.",
       bio1:"With years of experience working exclusively with real estate investors, landlords, and agents, I built this site because I kept seeing the same problems: investors overpaying taxes, agents missing deductions, and landlords getting blindsided by IRS penalties.",
       bio2:"I own rental properties myself and my husband is a real estate agent — so this isn't just academic. These tools are built from real-world experience with the exact situations you face.",
       bio3:"Everything on this site is free to use. The calculators are built to professional standards. The guides are written in plain language. My goal is simple: help you keep more of what you earn.",
@@ -160,7 +160,7 @@ const LANG={
     shop:{title:"Tài Liệu & Mẫu Biểu",sub:"Công cụ do CPA tạo ra, dùng được ngay",buy:"Mua ngay →"},
     about:{
       title:"Giới Thiệu", sub:"Chuyên gia thuế bất động sản của bạn",
-      h1:"Xin chào, tôi là CPA chuyên về thuế bất động sản.",
+      h1:"Xin chào, tôi là Thao Nguyen — CPA chuyên về thuế bất động sản.",
       bio1:"Với nhiều năm kinh nghiệm làm việc với các nhà đầu tư, chủ nhà cho thuê và môi giới bất động sản, tôi xây dựng trang web này vì tôi liên tục thấy những vấn đề giống nhau: nhà đầu tư nộp thừa thuế, môi giới bỏ sót khấu trừ, và chủ nhà bị IRS phạt bất ngờ.",
       bio2:"Tôi sở hữu bất động sản cho thuê và chồng tôi là môi giới bất động sản — vì vậy đây không chỉ là lý thuyết. Các công cụ này được xây dựng từ kinh nghiệm thực tế.",
       bio3:"Tất cả mọi thứ trên trang này đều miễn phí sử dụng. Mục tiêu của tôi đơn giản: giúp bạn giữ lại nhiều hơn những gì bạn kiếm được.",
@@ -196,7 +196,7 @@ const LANG={
     shop:{title:"Recursos y Plantillas",sub:"Herramientas creadas por CPA, úselas hoy",buy:"Obtener →"},
     about:{
       title:"Sobre Mí", sub:"Su especialista en impuestos inmobiliarios",
-      h1:"Hola, soy CPA especializada en impuestos inmobiliarios.",
+      h1:"Hola, soy Thao Nguyen — CPA especializada en impuestos inmobiliarios.",
       bio1:"Con años de experiencia trabajando exclusivamente con inversores, propietarios y agentes inmobiliarios, creé este sitio porque seguía viendo los mismos problemas: inversores pagando impuestos de más, agentes perdiendo deducciones y propietarios sorprendidos por multas del IRS.",
       bio2:"Soy propietaria de inmuebles en alquiler y mi esposo es agente inmobiliario — así que esto no es solo teoría. Estas herramientas están construidas desde la experiencia real.",
       bio3:"Todo en este sitio es gratuito. Mi objetivo es simple: ayudarle a conservar más de lo que gana.",
@@ -1061,14 +1061,30 @@ function UnderpaymentCalc({lang}){
       qRequired=cumReq.map((cr,i)=>Math.max(0,cr-(i>0?cumReq[i-1]:0)));
     }
     const perQWH=wh/4;
-    let totalPenalty=0;
+    // Form 2210 regular method: each payment first pays off earlier unpaid installments (oldest first);
+    // any overpayment carries forward to the next quarter. An unpaid past-due amount accrues interest until a
+    // later payment covers it, or until the return due date (April 15) if never covered.
+    const DUE=[...QDATES], RETURN_DUE=new Date(currentYear+1,3,15);
+    const dayDiff=(a,b)=>Math.max(0,Math.round((b-a)/86400000));
+    const pen=[0,0,0,0], open=[];
+    let carry=0;
     const quarters=QQ.map((q,i)=>{
-      const required=qRequired[i], paid=qPaid[i], whCredit=perQWH;
-      const shortfall=Math.max(0,required-paid-whCredit);
-      const penalty=q.past?Math.round(shortfall*(IRS_RATE/365)*q.days):0;
-      totalPenalty+=penalty;
-      return{...q,required,paid,whCredit,shortfall,penalty};
+      const required=qRequired[i], paid=qPaid[i], whCredit=perQWH, carryIn=carry;
+      let avail=paid+whCredit+carry; carry=0;
+      while(avail>0.005&&open.length){
+        const o=open[0], x=Math.min(avail,o.amt);
+        pen[o.i]+=x*(IRS_RATE/365)*dayDiff(DUE[o.i],DUE[i]);
+        o.amt-=x; avail-=x; if(o.amt<=0.005)open.shift();
+      }
+      let shortfall=0;
+      if(avail>=required){carry=avail-required;}
+      else{shortfall=required-avail; if(q.past)open.push({i,amt:shortfall});}
+      return{...q,required,paid,whCredit,carryIn,shortfall,penalty:0};
     });
+    open.forEach(o=>{pen[o.i]+=o.amt*(IRS_RATE/365)*dayDiff(DUE[o.i],RETURN_DUE);});
+    // past quarters show what is still unpaid after later payments are applied
+    quarters.forEach((q,i)=>{if(q.past){const o=open.find(x=>x.i===i);q.shortfall=o?o.amt:0;}});
+    const totalPenalty=quarters.reduce((a,q,i)=>{q.penalty=q.past?Math.round(pen[i]):0;return a+q.penalty;},0);
     const nextQ=quarters.find(q=>!q.past&&q.shortfall>0)||quarters.find(q=>!q.past);
     const catchUp=quarters.filter(q=>q.past&&q.shortfall>0).reduce((a,q)=>a+q.shortfall,0);
     setRes({netIncome,wh,seTax,totalTax,incomeTax,safeHarborAmount,shPct,priorSafeHarbor,currentSafeHarbor,totalPaid,totalPenalty,quarters,nextQ,catchUp,unevenIncome:inp.unevenIncome,incomeType:inp.incomeType});
@@ -1409,7 +1425,7 @@ function UnderpaymentCalc({lang}){
               : res.quarters.map((q,i)=>{
                   if(q.shortfall===0&&q.past)return null;
                   const actualReq=res.totalTax>0?res.totalTax/4:0;
-                  const actualShortfall=Math.max(0,actualReq-q.paid-q.whCredit);
+                  const actualShortfall=Math.max(0,actualReq-q.paid-q.whCredit-(q.carryIn||0));
                   return(
                     <div key={i} style={{borderRadius:8,border:`1px solid ${q.past&&q.shortfall>0?"#F0CFC3":q.shortfall>0?"#CFE6D8":T.border}`,overflow:"hidden",opacity:q.shortfall===0&&!q.past?0.6:1}}>
                       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 14px",
@@ -4489,7 +4505,7 @@ function Exchange1031Calc({lang:L="en"}){
             {l:"Adjusted Basis",v:fmt(res.adjBasis),sub:"purchase + impr − depr"},
             {l:"Realized Gain",v:fmt(res.realizedGain),sub:"amount realized − basis",hi:true},
             {l:"Tax if Sold Normally",v:fmt(res.taxIfSell),hi:true,sub:"recapture + LTCG + NIIT"},
-            {l:"Tax Deferred via 1031",v:fmt(res.taxIfSell),sub:"if fully exchanged",green:true},
+            {l:"Tax Deferred via 1031",v:fmt(Math.max(0,res.taxIfSell-res.bootTax)),sub:res.bootTax>0?"after tax on boot":"if fully exchanged",green:true},
             {l:"Min. Replacement Price",v:fmt(res.minNewPrice),sub:"to defer all gain"},
             {l:"Equity to Reinvest",v:fmt(res.minNewEquity),sub:"sale proceeds − mortgage"},
           ].map((it,i)=>(
@@ -4546,12 +4562,12 @@ function Exchange1031Calc({lang:L="en"}){
             </div>
             <div style={{background:"rgba(74,144,96,0.08)",borderRadius:6,padding:"8px 12px"}}>
               <div style={{fontSize:10.5,color:T.textDim,textTransform:"none",letterSpacing:"0.005em",marginBottom:2}}>{"With 1031 Exchange"}</div>
-              <div style={{fontSize:18,color:T.green,fontWeight:750}}>{"$0 today"}</div>
-              <div style={{fontSize:10.5,color:T.textDim,marginTop:2}}>{"deferred until next sale"}</div>
+              <div style={{fontSize:18,color:res.bootTax>0?T.red:T.green,fontWeight:750}}>{res.bootTax>0?fmt(res.bootTax)+" now":"$0 today"}</div>
+              <div style={{fontSize:10.5,color:T.textDim,marginTop:2}}>{res.bootTax>0?"tax on boot at closing — the rest is deferred":"deferred until next sale"}</div>
             </div>
           </div>
           <div style={{marginTop:8,padding:"6px 0",borderTop:"1px solid rgba(74,144,96,0.2)",fontSize:12.5,color:T.green}}>
-            {"Estimated taxes deferred: "}<strong>{fmt(res.taxIfSell)}</strong>{" — reinvested and compounding"}
+            {"Estimated taxes deferred: "}<strong>{fmt(Math.max(0,res.taxIfSell-res.bootTax))}</strong>{" — reinvested and compounding"}
           </div>
         </div>
                 <IBox>{"A 1031 exchange defers — not eliminates — tax. When you eventually sell without exchanging, deferred gains become taxable. Many investors exchange indefinitely or until death (stepped-up basis eliminates deferred gain)."}</IBox>
@@ -4964,14 +4980,11 @@ function EmailCapture({lang="en"}){
     if(!email||!email.includes("@")) return;
     setStatus("sending");
     try{
-      // Kit (ConvertKit) form 9521295 — sent exactly like Kit's own embedded HTML form
-      // (form-encoded POST). "no-cors" avoids the browser's cross-site block; the reply is unreadable but the signup goes through.
-      const CONVERTKIT_FORM_ID = "9521295";
-      await fetch("https://app.convertkit.com/forms/"+CONVERTKIT_FORM_ID+"/subscriptions",{
-        method:"POST",
-        mode:"no-cors",
-        body:new URLSearchParams({email_address:email.trim()})
-      });
+      // Signup goes through our own /api/subscribe, which adds the email to Kit form 9521295
+      // and returns the real result — so the success message only shows when Kit accepted it.
+      const r=await fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email.trim()})});
+      let d=null; try{d=await r.json();}catch(_){}
+      if(!r.ok||!d||!d.ok) throw new Error((d&&d.error)||"signup_failed");
       setStatus("done");
     }catch(e){
       setStatus("error");
@@ -5000,7 +5013,7 @@ function EmailCapture({lang="en"}){
         {status==="sending"?"...":lang==="vi"?"Đăng ký":lang==="es"?"Suscribirse":"Get It Free"}
       </button>
     </div>
-    {status==="error"&&<p style={{fontSize:12.5,color:T.red,margin:"6px 0 0"}}>{"Couldn't connect — check your internet and try again, or email realtytaxtools@gmail.com."}</p>}
+    {status==="error"&&<p style={{fontSize:12.5,color:T.red,margin:"6px 0 0"}}>{"Sign-up didn't go through — please try again, or email realtytaxtools@gmail.com."}</p>}
     </div>
   );
 }
@@ -5062,13 +5075,22 @@ function ShopPage({lang}){
     </div>
     <div style={{marginTop:24,padding:"18px 22px",background:T.accentBg,border:`1px solid #C9D8E8`,borderRadius:10,textAlign:"center"}}>
       <p style={{color:T.textMid,fontSize:13.5,margin:0}}>
-        {lang==="vi"?"Tất cả sản phẩm được tạo bởi CPA có chứng chỉ. Đảm bảo hài lòng.":lang==="es"?"Todos los productos creados por CPA certificada. Satisfacción garantizada.":"All products created by a licensed CPA specializing in real estate. Satisfaction guaranteed."}
+        {lang==="vi"?"Tất cả sản phẩm được tạo bởi CPA có chứng chỉ. Tải xuống ngay sau khi mua. Nếu tệp bị lỗi, hãy email cho chúng tôi để được sửa.":lang==="es"?"Todos los productos creados por CPA certificada. Descarga inmediata. Si un archivo tiene un error, escríbanos y lo corregimos.":"All products created by a licensed CPA specializing in real estate. Instant download. If a file has a problem, email us and we'll fix it."}
       </p>
     </div>
   </div>);
 }
 
 // ── ABOUT PAGE ────────────────────────────────────────────────────────────────
+// Photo: upload a square photo named thao.jpg to the public/ folder and it appears here.
+// Until then, an initials badge shows instead.
+function AboutPhoto(){
+  const [ok,setOk]=useState(true);
+  const box={width:132,height:132,borderRadius:"50%",flexShrink:0,border:"3px solid #fff",boxShadow:"0 0 0 1px "+T.border};
+  return ok
+    ?<img src="/thao.jpg" alt="Thao Nguyen, CPA" width="132" height="132" onError={()=>setOk(false)} style={{...box,objectFit:"cover"}}/>
+    :<div aria-label="Thao Nguyen, CPA" style={{...box,background:T.gold,color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontSize:44,fontWeight:800,letterSpacing:"0.02em"}}>TN</div>;
+}
 function AboutPage({lang,setPage}){
   const L=LANG[lang].about;
   const creds=[L.cred1,L.cred2,L.cred3,L.cred4];
@@ -5081,8 +5103,7 @@ function AboutPage({lang,setPage}){
         <p style={{fontSize:14,color:T.textMid,lineHeight:1.85,marginBottom:14}}>{L.bio2}</p>
         <p style={{fontSize:14,color:T.textMid,lineHeight:1.85}}>{L.bio3}</p>
       </div>
-      <div style={{width:120,height:120,borderRadius:"50%",background:`linear-gradient(135deg,${T.goldDim},#E6EFEA)`,
-        display:"flex",alignItems:"center",justifyContent:"center",fontSize:48,flexShrink:0}}>‍</div>
+      <AboutPhoto/>
     </div>
     <Card>
       <CardTitle>{L.credentials}</CardTitle>
@@ -5619,7 +5640,7 @@ function PricingPage({lang="en",setPage}){
             {q:"What if my question isn't in the workbook?",
              a:"The free calculators cover most scenarios. For complex situations (cost segregation, passive activity rules, REPS), the blog articles walk through the analysis step by step."},
             {q:"Do you offer refunds?",
-             a:"Yes — if the workbook doesn't work as described, contact us within 7 days for a full refund. No questions asked."},
+             a:"Because the files are delivered instantly as a download, all sales are final. If a file won't open or you find an error, email realtytaxtools@gmail.com and we'll fix it or send you a working copy."},
           ].map((item,i)=>(
             <FAQItem key={i} q={item.q} a={item.a}/>
           ))}
