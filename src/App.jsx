@@ -4845,7 +4845,7 @@ function HomePage({lang,setPage,setActiveCalc}){
     <div style={{margin:"0 0 64px",padding:"22px 26px",background:"#E8F0EC",border:"1px solid #D3E2DA",borderRadius:14,display:"flex",alignItems:"center",gap:20,flexWrap:"wrap"}}>
       <div style={{flex:1,minWidth:200}}>
         <p style={{fontSize:15,fontWeight:750,color:T.text,margin:"0 0 4px"}}>{"Free download: 2026 Rental Property Tax Cheat Sheet"}</p>
-        <p style={{fontSize:14,color:T.textMid,margin:0,lineHeight:1.5}}>{"2 pages, updated for 2026 — what goes in basis vs. loan costs, depreciation and bonus rules, 1031 deadlines, STR rules, and estimated-tax dates. Written by a licensed CPA."}</p>
+        <p style={{fontSize:14,color:T.textMid,margin:0,lineHeight:1.5}}>{"3 pages, updated for 2026 — what goes in basis vs. loan costs, depreciation and bonus rules, 1031 deadlines, STR rules, and estimated-tax dates. Written by a licensed CPA."}</p>
       </div>
       <div style={{minWidth:260}}>
         <EmailCapture lang={lang}/>
@@ -4962,8 +4962,8 @@ function BlogListPage({lang,setPage}){
       <p style={{color:T.textMid,fontSize:14,margin:"0 0 14px"}}>{lang==="vi"?"Thêm bài viết sắp ra mắt. Đăng ký để nhận thông báo.":lang==="es"?"Más artículos próximamente. Suscríbase.":"More articles coming soon. Subscribe to be notified."}</p>
       <div style={{maxWidth:400,margin:"0 auto"}}>
         <div style={{padding:"12px 16px",background:"rgba(30,91,71,0.06)",border:"1px solid "+T.goldDim+"40",borderRadius:8,marginBottom:10,textAlign:"left"}}>
-          <p style={{fontSize:12.5,color:T.gold,fontWeight:700,margin:"0 0 4px"}}>{"Free: 2026 Rental Property Tax Cheat Sheet (2-page PDF)"}</p>
-          <p style={{fontSize:11.5,color:T.textDim,margin:0}}>{"Basis, depreciation, 1031 deadlines, STR rules and estimated-tax dates on two pages — written by a licensed CPA."}</p>
+          <p style={{fontSize:12.5,color:T.gold,fontWeight:700,margin:"0 0 4px"}}>{"Free: 2026 Rental Property Tax Cheat Sheet (3-page PDF)"}</p>
+          <p style={{fontSize:11.5,color:T.textDim,margin:0}}>{"Basis, depreciation, 1031 deadlines, STR rules and estimated-tax dates in 3 pages — written by a licensed CPA."}</p>
         </div>
         <EmailCapture lang={lang}/>
       </div>
